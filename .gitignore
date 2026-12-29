@@ -1,0 +1,56 @@
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+
+# Python / local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+p001_experiments/.venv/
+
+# JavaScript dependencies
+node_modules/
+
+# Local credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets.json
+credentials.json
+
+# Raw / sensitive health data and large local datasets
+data/
+p001_experiments/DAY 1/data/
+p001_experiments/P001_DAY1_mentor/
+p002_experiments/data_p002 copy/
+p002_experiments/article/
+
+# Working copies and temporary archives
+working files/
+p001_experiments/DAY 1/archive/
+p001_experiments/DAY 2/ARCHIVE/
+
+# Rebuildable presentation sources and QA renders
+p002_experiments/RUNNER_TASK/DELIVERY/validation/rendered_pages/
+p002_experiments/RUNNER_TASK/DELIVERY/validation/visual-pdf-qa/
+p002_experiments/RUNNER_TASK/DELIVERY/validation/brief-pdf-qa/
+p002_experiments/RUNNER_TASK/DELIVERY/validation/visual-screenshots/
+p002_experiments/RUNNER_TASK/DELIVERY/validation/RAW_COLLECTION_FORM_recalc_verify.xlsx/
+p002_experiments/RUNNER_TASK/DELIVERY/validation/legacy/
+p002_experiments/RUNNER_TASK/DELIVERY/reference/
+BGI Kimi/
+
+# Heavy intermediate experiment artifacts (keep code and final synthesis)
+p001_experiments/DAY 1/EXP-03_06_stability/
+p001_experiments/DAY 1/EXP-15_classical_models/
+p001_experiments/DAY 1/EXP-04_seed_stability/
+p001_experiments/DAY 1/EXP-03_eval_baselines/
+p001_experiments/DAY 1/EXP-08_light_tuning/
+p001_experiments/DAY 1/analysis/
+p002_experiments/APP_p002/_ref_crops/
