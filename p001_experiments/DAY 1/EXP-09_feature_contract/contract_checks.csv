@@ -1,0 +1,4 @@
+﻿task,locked_features,n_windows,sleep_as_of_ok,sleep_hours_since_wake_min,constant_missing_locked,n_constant_missing_locked,passed
+1,107,239,True,0.25,"intensity_midhigh_min_prev1d,intensity_midhigh_min_prev3d,intensity_midhigh_min_prev7d,rhr_median_prev1d,rhr_median_prev3d,rhr_median_prev7d",6,True
+2,53,5364,True,0.0,,0,True
+3,30,204,True,0.13333333333333333,,0,True

@@ -1,0 +1,4 @@
+﻿task,locked_features,locked_groups,n_windows,plan_load_used,constant_missing_locked
+1,107,context+activity+daily+sleep,239,False,6
+2,53,context+activity,5364,False,0
+3,30,context,204,False,0

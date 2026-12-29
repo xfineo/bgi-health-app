@@ -1,0 +1,14 @@
+{
+  "required_files_present": 62,
+  "figure_count": 128,
+  "script_output_rows": 128,
+  "needs_review_rows": 0,
+  "changed_hash_rows": 86,
+  "identical_hash_rows": 3,
+  "identical_pixel_rows": 78,
+  "different_pixel_rows": 11,
+  "identical_result_table_rows": 22,
+  "changed_result_table_rows": 0,
+  "readme_bytes": 20972,
+  "run_all_compiles": true
+}

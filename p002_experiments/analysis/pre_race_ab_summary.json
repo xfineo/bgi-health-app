@@ -1,0 +1,108 @@
+{
+  "protocol": "Raw certificates+TCX vs the same features plus collected official course metadata; same T-7d cutoff and forward races",
+  "n_predictions": 8,
+  "development_predictions": 5,
+  "final_test_predictions": 1,
+  "m3_note": "Official fields are used only when present and non-constant in each fit split; otherwise M3 is not identifiable.",
+  "metrics": [
+    {
+      "split": "development_forward",
+      "model": "m0_previous_sec",
+      "n": 5,
+      "mae_min": 9.1,
+      "bias_min": 0.84,
+      "median_ae_min": 5.183333333333334,
+      "max_ae_min": 19.516666666666666
+    },
+    {
+      "split": "development_forward",
+      "model": "m1_median3_sec",
+      "n": 5,
+      "mae_min": 7.373333333333333,
+      "bias_min": -2.606666666666667,
+      "median_ae_min": 3.933333333333333,
+      "max_ae_min": 21.166666666666668
+    },
+    {
+      "split": "development_forward",
+      "model": "m2_raw_ridge",
+      "n": 4,
+      "mae_min": 9.529431118208027,
+      "bias_min": -0.25872913728899977,
+      "median_ae_min": 9.788160255497026,
+      "max_ae_min": 13.443742121254763
+    },
+    {
+      "split": "development_forward",
+      "model": "m3_raw_plus_official_ridge",
+      "n": 0,
+      "mae_min": NaN,
+      "bias_min": NaN,
+      "median_ae_min": NaN,
+      "max_ae_min": NaN
+    },
+    {
+      "split": "final_forward_test",
+      "model": "m0_previous_sec",
+      "n": 1,
+      "mae_min": 23.65,
+      "bias_min": -23.65,
+      "median_ae_min": 23.65,
+      "max_ae_min": 23.65
+    },
+    {
+      "split": "final_forward_test",
+      "model": "m1_median3_sec",
+      "n": 1,
+      "mae_min": 19.6,
+      "bias_min": -19.6,
+      "median_ae_min": 19.6,
+      "max_ae_min": 19.6
+    },
+    {
+      "split": "final_forward_test",
+      "model": "m2_raw_ridge",
+      "n": 1,
+      "mae_min": 3.1075803511314612,
+      "bias_min": -3.1075803511314612,
+      "median_ae_min": 3.1075803511314612,
+      "max_ae_min": 3.1075803511314612
+    },
+    {
+      "split": "final_forward_test",
+      "model": "m3_raw_plus_official_ridge",
+      "n": 0,
+      "mae_min": NaN,
+      "bias_min": NaN,
+      "median_ae_min": NaN,
+      "max_ae_min": NaN
+    },
+    {
+      "split": "development_forward_common",
+      "model": "m0_previous_sec",
+      "n": 4,
+      "mae_min": 6.495833333333334,
+      "bias_min": 5.929166666666666,
+      "median_ae_min": 4.558333333333334,
+      "max_ae_min": 15.733333333333333
+    },
+    {
+      "split": "development_forward_common",
+      "model": "m1_median3_sec",
+      "n": 4,
+      "mae_min": 3.925,
+      "bias_min": 2.033333333333333,
+      "median_ae_min": 3.8583333333333334,
+      "max_ae_min": 5.183333333333334
+    },
+    {
+      "split": "development_forward_common",
+      "model": "m2_raw_ridge",
+      "n": 4,
+      "mae_min": 9.529431118208027,
+      "bias_min": -0.25872913728899977,
+      "median_ae_min": 9.788160255497026,
+      "max_ae_min": 13.443742121254763
+    }
+  ]
+}

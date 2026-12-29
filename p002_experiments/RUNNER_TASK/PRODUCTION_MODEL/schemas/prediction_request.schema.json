@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "prediction_request.schema.json",
+  "title": "Runner prediction request",
+  "type": "object",
+  "required": ["request_id", "subject_id", "session_mode", "session_plan", "tracking_capabilities", "prediction_time", "feature_version", "features", "context"],
+  "properties": {
+    "request_id": {"type": "string", "minLength": 1},
+    "subject_id": {"type": "string", "minLength": 1},
+    "activity_id": {"type": ["string", "null"]},
+    "session_mode": {"enum": ["free_run", "planned_route", "race"]},
+    "session_plan": {"$ref": "session_plan.schema.json"},
+    "tracking_capabilities": {
+      "type": "object",
+      "required": ["gps", "heart_rate", "map", "altitude"],
+      "properties": {
+        "gps": {"type": "boolean"},
+        "heart_rate": {"type": "boolean"},
+        "map": {"type": "boolean"},
+        "altitude": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "prediction_time": {"type": "string", "format": "date-time"},
+    "feature_version": {"type": "string", "minLength": 1},
+    "features": {"type": "object"},
+    "context": {"type": "object"}
+  },
+  "additionalProperties": true
+}

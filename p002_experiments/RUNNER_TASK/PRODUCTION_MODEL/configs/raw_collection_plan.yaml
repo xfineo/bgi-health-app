@@ -1,0 +1,86 @@
+version: runner-raw-collection-v1-spec
+principles:
+  preserve_original_files: true
+  preserve_original_timestamps_and_timezone: true
+  missing_values_are_not_zero: true
+  no_synthetic_labels: true
+  activity_race_linkage_required: true
+  prediction_time_availability_required: true
+  plan_version_required_for_goal_changes: true
+  commercial_consent_separate_from_model_training_consent: true
+  no_dangerous_maximal_hr_test_required: true
+current_raw:
+  tcx_activities: 393
+  race_labels:
+    full_marathon: 9
+    half_marathon: 1
+    trail: 5
+  matched_race_tcx: 13
+  official_gpx: missing
+  daily_sleep_rhr_rmssd_steps: missing
+  persistent_realtime_stream: partial
+  recovery_stream: missing
+  readiness_label: missing
+priorities:
+  P0_contract:
+    - subject_consent_and_profile
+    - subject_activity_race_session_ids
+    - original_file_hash_and_version
+    - session_mode_and_plan_version
+  P1_baseline_and_eta:
+    - more_race_tcx_with_official_net_and_splits
+    - official_gpx_checkpoints_start_and_cutoff_times
+    - continuous_timestamped_gps_hr_speed_altitude_cadence
+    - device_sampling_firmware_disconnect_and_quality_events
+  P2_goal_navigation:
+    - user_goal_history_and_plan_versions
+    - live_checkpoint_create_move_complete_delete_events
+    - actual_arrival_goal_completion_pace_hr_and_rpe
+  P3_training_hr_fatigue:
+    - continuous_42_day_training_history
+    - preferred_16_week_training_blocks
+    - sleep_rhr_hrv_steps_stress_rpe_illness_injury
+    - optional_segment_weather_and_technical_surface
+  P4_recovery_readiness:
+    - at_least_30_minutes_post_exercise_hr
+    - quiet_state_and_next_exercise_time
+    - user_confirmed_readiness_and_next_similar_session_outcome
+formats:
+  activity: [tcx, fit]
+  course: [gpx]
+  certificate: [image, pdf, csv]
+  manifest: [csv, json]
+  stream: [json, csv]
+units:
+  time: iso8601_utc_with_original_timezone
+  distance: meter
+  duration: second
+  speed: meter_per_second
+  pace: second_per_kilometer
+  heart_rate: bpm
+  altitude: meter
+protocol_design_not_evidence:
+  warm_start_same_type_races: 3
+  independent_forward_races_reserved: 1
+  recent_training_window_days: 42
+  preferred_training_block_weeks: 16
+  recovery_window_minutes: 30
+functions:
+  F01: [race_labels]
+  F02: [activity_ledger, daily_context]
+  F03: [target_plan, checkpoints, historical_splits]
+  F04: [activity_stream, lap_metadata]
+  F05: [activity_stream, checkpoint_rules]
+  F06: [timestamped_heart_rate]
+  F07: [pace_heart_rate_history, optional_context]
+  F08: [prediction_log, outcome_log]
+  F09: [recovery_stream, next_exercise_time]
+  F10: [recovery_context, readiness_label]
+  F11: [frozen_model_inputs, scenario_context]
+  F12: [athlete_profile, activity_ledger, session_plan]
+  F13: [navigation_request, current_stream, goal_history]
+privacy:
+  separate_functional_and_model_training_consent: true
+  support_retention_deletion_and_withdrawal: true
+  use_controlled_channel_for_sensitive_health_data: true
+  demo_profile_assumptions_require_user_confirmation: true

@@ -1,0 +1,15 @@
+{
+  "simple": {
+    "file": "P001_DAY2_简易汇报.pptx",
+    "pages": 14
+  },
+  "technical": {
+    "file": "P001_DAY2_实验闭环.pptx",
+    "pages": 16
+  },
+  "atlas": {
+    "file": "P001_DAY2_图集.pptx",
+    "pages": 15,
+    "figures": 14
+  }
+}

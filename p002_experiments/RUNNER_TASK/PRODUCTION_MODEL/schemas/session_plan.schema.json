@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session_plan.schema.json",
+  "title": "Runner session plan",
+  "type": "object",
+  "required": ["session_id", "subject_id", "session_mode", "plan_version", "goal_type", "goal_mode", "checkpoints"],
+  "properties": {
+    "session_id": {"type": "string", "minLength": 1},
+    "subject_id": {"type": "string", "minLength": 1},
+    "session_mode": {"enum": ["free_run", "planned_route", "race"]},
+    "plan_version": {"type": "integer", "minimum": 1},
+    "goal_type": {"enum": ["easy", "recovery", "daily", "long", "tempo", "interval", "route_complete", "race"]},
+    "goal_mode": {"enum": ["none", "distance", "duration", "pace", "route", "checkpoint", "intensity"]},
+    "target_duration_sec": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "target_distance_m": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "target_T_sec": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "target_finish_elapsed_sec": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "route_id": {"type": ["string", "null"]},
+    "race_id": {"type": ["string", "null"]},
+    "checkpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["checkpoint_id", "checkpoint_type", "checkpoint_origin", "plan_version"],
+        "properties": {
+          "checkpoint_id": {"type": "string", "minLength": 1},
+          "checkpoint_type": {"enum": ["user_defined", "user_ad_hoc", "official_timed", "official_cutoff", "aid_stop"]},
+          "checkpoint_origin": {"enum": ["preplanned", "live_user", "live_gps_drop", "official"]},
+          "plan_version": {"type": "integer", "minimum": 1},
+          "distance_km": {"type": ["number", "null"], "minimum": 0},
+          "location": {"type": ["object", "null"]},
+          "position_source": {"type": ["string", "null"]},
+          "target_elapsed_sec": {"type": ["number", "null"], "exclusiveMinimum": 0},
+          "target_intensity": {"type": ["object", "null"]},
+          "cutoff_elapsed_sec": {"type": ["number", "null"], "exclusiveMinimum": 0},
+          "rule_status": {"type": ["string", "null"]}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

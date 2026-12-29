@@ -1,0 +1,13 @@
+﻿cutoff,model,model_label,cohort,role,n_races,mae_min,bias_min,median_ae_min,max_ae_min,mae_pace_sec_km
+T-7d,M0_previous_full,上一场全马净成绩,road_full,development_forward_validation,5,9.433,1.627,5.183,19.517,13.414
+T-7d,M0_previous_full,上一场全马净成绩,road_full,final_forward_test,1,23.65,-23.65,23.65,23.65,33.63
+T-7d,M0_previous_full,上一场全马净成绩,road_full,all_evaluated,6,11.803,-2.586,10.458,23.65,16.783
+T-7d,M1_median3_full,近3场全马净成绩中位数,road_full,development_forward_validation,5,7.373,-2.607,3.933,21.167,10.485
+T-7d,M1_median3_full,近3场全马净成绩中位数,road_full,final_forward_test,1,19.6,-19.6,19.6,19.6,27.871
+T-7d,M1_median3_full,近3场全马净成绩中位数,road_full,all_evaluated,6,9.411,-5.439,4.558,21.167,13.382
+T-28d,M0_previous_full,上一场全马净成绩,road_full,development_forward_validation,4,14.779,14.779,17.133,19.667,21.016
+T-28d,M0_previous_full,上一场全马净成绩,road_full,final_forward_test,1,23.65,-23.65,23.65,23.65,33.63
+T-28d,M0_previous_full,上一场全马净成绩,road_full,all_evaluated,5,16.553,7.093,18.533,23.65,23.538
+T-28d,M1_median3_full,近3场全马净成绩中位数,road_full,development_forward_validation,4,2.525,0.142,2.383,5.183,3.59
+T-28d,M1_median3_full,近3场全马净成绩中位数,road_full,final_forward_test,1,19.6,-19.6,19.6,19.6,27.871
+T-28d,M1_median3_full,近3场全马净成绩中位数,road_full,all_evaluated,5,5.94,-3.807,3.783,19.6,8.446

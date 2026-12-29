@@ -1,0 +1,11 @@
+﻿field,non_null_days,total_days,coverage
+rhr_median,0,745,0.0
+sleep_duration_min,0,745,0.0
+night_rmssd_median,0,745,0.0
+steps_actual,0,745,0.0
+sport_minutes,366,745,0.4912751677852349
+intensity_midhigh_min,366,745,0.4912751677852349
+night_hr_mean,0,745,0.0
+stress_mean,0,745,0.0
+spo2_mean,0,745,0.0
+body_temp_mean,0,745,0.0

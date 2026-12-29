@@ -1,0 +1,6 @@
+﻿check,value,detail
+road_full_official_distance_constant,True,unique official distances: [42.195]
+road_full_certificate_distance_constant,True,unique certificate distances: [42.195]
+official_dates_change_full_marathon_order,False,True only if official dates change a full-marathon history set
+official_course_fields_used_in_prediction,False,Road distance is constant and certificate climb is mostly missing; M3 is not identifiable
+main_label_overwritten_by_official_distance,False,Table A keeps certificate net time for every race

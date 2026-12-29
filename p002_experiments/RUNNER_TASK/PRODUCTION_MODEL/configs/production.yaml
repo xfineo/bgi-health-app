@@ -1,0 +1,80 @@
+version: runner-model-v1-spec
+status: raw_ready_baseline
+production_ready: false
+modes:
+  - free_run
+  - planned_route
+  - race
+capabilities:
+  cumulative: true
+  gps_map: shared
+  heart_rate: shared
+  pace: shared
+  fatigue: shared
+  post_activity_review: shared
+  goal_eta: when_target_exists
+  plan_buffer: when_target_time_exists
+  official_cutoff_buffer: when_official_rule_exists
+history:
+  race_n: 3
+  daily_sessions: 5
+  load_days: 42
+  training_block_weeks: 16
+baselines:
+  performance:
+    - previous_same_type
+    - recent_3_median
+    - cumulative_pace
+    - previous_segment_pace
+    - historical_segment_curve
+  heart_rate:
+    - persistence
+    - historical_curve
+    - recent5_median
+    - damped_trend
+navigation:
+  candidates:
+    - current
+    - historical_reference
+    - required
+    - conservative
+    - challenge
+  sensitivity_speed_delta: 0.05
+  preserve_all_candidates: true
+  allow_no_feasible_solution: true
+  hr_horizon_minutes: 30
+  rolling_reprediction_required_beyond_horizon: true
+models:
+  ridge:
+    alpha_candidates: [0.1, 1, 10, 100]
+    max_new_features: 3
+  huber:
+    epsilon: 1.35
+    alpha: 0.0001
+    max_iter: 1000
+  extra_trees:
+    n_estimators_candidates: [48, 256]
+    min_samples_leaf_candidates: [6, 12, 24]
+    max_depth_candidates: [13, null]
+    max_features_candidates: [0.8, 1.0]
+    random_state: 42
+evidence:
+  levels: [S0, S1, S2, S3, S4]
+  insufficient_data_is_valid_response: true
+  no_feasible_solution_is_valid_response: true
+  fallback_must_be_logged: true
+release:
+  initial_stages: [P0, P1]
+  final_test_runs_once: true
+  activity_equal_weight: true
+  preserve_old_predictions: true
+external_references:
+  personal_health_agent:
+    usage: concept_only
+    runtime_dependency: false
+    copy_code: false
+    copy_prompts: false
+    copy_sample_data: false
+    implementation: independent_commercial_implementation
+    deterministic_core_first: true
+    optional_agent_layer_only_after_model_validation: true

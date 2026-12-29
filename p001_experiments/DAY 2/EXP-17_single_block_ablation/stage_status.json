@@ -1,0 +1,14 @@
+{
+  "experiment": "EXP-17",
+  "status": "completed",
+  "trains_models": true,
+  "n_fits": 324,
+  "n_seeds": 3,
+  "tree_count": {
+    "1": 256,
+    "2": 256,
+    "3": 48
+  },
+  "candidate_blocks": [],
+  "task3_report_only": true
+}

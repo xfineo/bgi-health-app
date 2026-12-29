@@ -1,0 +1,2000 @@
+好的，现在目录结构变成 `DAY 1/` + `DAY 2/`，后续统一从项目根用 `.venv/bin/python "DAY 1/EXP-XX_.../脚本.py"` 跑。EXP-02 也过了，而且和 PPT 完全对上。下面把三个实验的记录按新路径改好，可直接复制。
+
+## 总览
+
+| 实验 | 结果 | 与 PPT 是否一致 |
+|---|---|---|
+| EXP-00 | `EXP-00 passed`，Python 3.12.6 + 7 个库版本 | 一致 |
+| EXP-01 | 任务1 239/239；任务2 5364/379；任务3 204/204 | 总数一致；任务3 主分析 168 需再拆 |
+| EXP-02 | 三任务 MAE diff 0.0、point diff 0.0 | 一致（930 / 18,420 / 120 点） |
+
+---
+
+## EXP-00 环境、输入指纹与归档边界
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-00_env_manifest/check_env.py"
+```
+
+**结果：**
+```text
+EXP-00 passed
+{"python": "3.12.6", "libraries": {"numpy": "2.5.4", "pandas": "2.3.3", "scikit-learn": "1.9.1", "scipy": "1.18.1", "matplotlib": "3.11.2", "joblib": "1.6.0", "threadpoolctl": "3.7.0"}}
+```
+
+**输出文件：**
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-00_env_manifest"
+find "DAY 1/EXP-00_env_manifest" -maxdepth 2 \( -name "environment.json" -o -name "input_manifest.csv" \)
+cat "DAY 1/EXP-00_env_manifest/environment.json"
+cat "DAY 1/EXP-00_env_manifest/input_manifest.csv"
+```
+
+**核对点：** 3 个核心输入 SHA256 通过；版本与 PPT 一致；`sleep_events` 仍是占位，不能宣称外部依赖完整恢复。
+
+---
+
+## EXP-01 样本、标签与因果审计
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-01_sample_audit/run_audit.py"
+```
+
+**结果：**
+```text
+EXP-01 task 1: 239 windows, 239 sessions
+EXP-01 task 2: 5364 windows, 379 sessions
+EXP-01 task 3: 204 windows, 204 sessions
+EXP-01 passed
+```
+
+**与 PPT 对账：**
+
+| 任务 | 脚本输出 | PPT 切分合计 | 说明 |
+|---|---|---|---|
+| 任务1 | 239 窗 / 239 场 | 174+34+31 = 239 场 / 239 窗 | 一致 |
+| 任务2 | 5364 窗 / 379 场 | 288+47+44 = 379 场；4004+746+614 = 5364 窗 | 一致 |
+| 任务3 | 204 窗 / 204 场 | 窗口 151+43+10 = 204；主分析 149+15+4 = 168 场 | 窗口一致；204-168=36 场为非主分析/辅助，需拆 |
+
+**输出文件：**
+```bash
+cd "<PROJECT>"
+find "DAY 1/EXP-01_sample_audit" -maxdepth 2 -type f -print
+```
+
+**核对切分、主分析、跨切分会话：**
+```bash
+cd "<PROJECT>"
+for f in "DAY 1/EXP-01_sample_audit"/task_*/sample_audit.csv; do
+  echo "===== $f"
+  head -3 "$f"
+  wc -l "$f"
+done
+
+.venv/bin/python - <<'PY'
+import pandas as pd, glob
+for f in sorted(glob.glob("DAY 1/EXP-01_sample_audit/**/sample_audit.csv", recursive=True)):
+    df = pd.read_csv(f)
+    print("====", f, df.shape)
+    print("cols:", list(df.columns))
+    for c in ["split","subset","is_main","main","task","window_count","cross_split_sessions"]:
+        if c in df.columns:
+            print(c, df[c].value_counts(dropna=False).to_dict())
+PY
+```
+
+**要确认：**
+- 任务1 切分是否 174/34/31；
+- 任务2 场次 288/47/44，窗口 4004/746/614；
+- 任务3 主分析 149/15/4，窗口 151/43/10；多出的 36 场是什么；
+- `cross_split_sessions` 三任务均为 0。
+
+---
+
+## EXP-02 v1 归档模型与评估复现
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-02_v1_reproduce/run_reproduce.py"
+```
+
+**结果：**
+```text
+EXP-02 task 1: mae diff 0.0, point diff 0.0
+EXP-02 task 2: mae diff 0.0, point diff 0.0
+EXP-02 task 3: mae diff 0.0, point diff 0.0
+EXP-02 passed
+```
+
+**输出文件：**
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-02_v1_reproduce"
+cat "DAY 1/EXP-02_v1_reproduce/archived_test_recheck.csv"
+cat "DAY 1/EXP-02_v1_reproduce/archived_model_reload.csv"
+ls -la "DAY 1/EXP-02_v1_reproduce"/task_*
+```
+
+**核对点：** 三任务 MAE 重算差 0、模型回读最大绝对差 0；预测点数应为 930 / 18,420 / 120（可从 `task_*/test_points.csv` 行数看）。
+
+```bash
+cd "<PROJECT>"
+for f in "DAY 1/EXP-02_v1_reproduce"/task_*/test_points.csv; do
+  echo "== $f"
+  wc -l "$f"
+done
+```
+
+---
+
+EXP-03 记录（可直接复制）
+运行：
+bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-03_eval_baselines/run_eval.py"
+结果：
+text
+EXP-03 task 1: v1 MAE 9.571, strongest historical_curve 9.833
+EXP-03 task 2: v1 MAE 11.369, strongest historical_curve 12.793
+EXP-03 task 3: v1 MAE 15.638, strongest historical_curve 12.444
+EXP-03 done
+输出文件：
+bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-03_eval_baselines"
+cat "DAY 1/EXP-03_eval_baselines/run.json"
+cat "DAY 1/EXP-03_eval_baselines/metrics_comparison.csv"
+cat "DAY 1/EXP-03_eval_baselines/session_win_rate.csv"
+cat "DAY 1/EXP-03_eval_baselines/worst_sessions.csv"
+cat "DAY 1/EXP-03_eval_baselines/error_slices.csv"
+结论： 任务1 v1 仅比历史曲线好 0.26；任务2 好 1.42；任务3 历史恢复曲线反而更好（12.44 vs 15.64）。previous_minute_posthoc_by_step.csv 是事后参照，不可部署，不进主对比。
+
+EXP-04 也跑通了（`EXP-04 done`）。这批输出很重要，因为它直接检验了 PPT 里“种子波动是否稳定在 0.1 bpm 内”的说法。
+
+## 1. 先算种子波动
+
+| 任务 | 阶段 | seed 0 | seed 1 | seed 42 | 均值 | 极差 | 是否 <0.1 |
+|---|---|---:|---:|---:|---:|---:|---|
+| 任务1 | 验证 | 10.460 | 10.281 | 10.194 | 10.312 | **0.266** | 否 |
+| 任务1 | 历史开发 | 9.777 | 9.408 | 9.553 | 9.579 | **0.369** | 否 |
+| 任务2 | 验证 | 9.849 | 9.852 | 9.865 | 9.855 | **0.016** | 是 |
+| 任务2 | 历史开发 | 11.324 | 11.334 | 11.367 | 11.342 | **0.043** | 是 |
+| 任务3 | 验证 | 12.872 | 12.175 | 12.644 | 12.564 | **0.697** | 否 |
+| 任务3 | 历史开发 | 14.655 | 15.632 | 15.481 | 15.256 | **0.977** | 否 |
+
+## 2. 这说明什么
+
+1. **任务2 非常稳**：两阶段极差都 <0.05 bpm。结合滚动切分约 -0.8～-1.4 bpm 的优势，任务2 是目前唯一可以较有底气说“稳定有效”的结论。
+2. **任务1 不稳定**：验证极差 0.266、开发极差 0.369，都超过 0.1。EXP-03 里 v1 只比历史曲线好 0.26 bpm，正好和种子波动同量级，所以**不能宣称任务1 稳定优于强基线**。
+3. **任务3 更不稳定**：验证极差 0.697、开发极差 0.977，且开发只有 4 场。v1 归档 15.638 也明显偏离这里种子的均值/范围（seed0 14.655、seed1 15.632、seed42 15.481），说明任务3 的单个 v1 数值对种子/配置非常敏感，不能当结论。
+4. **PPT 说“判断是否稳定在 0.1 bpm 内”**：实际结果只有任务2 达标；任务1/3 不达标。这不是图造假，而是实验结果本身给出了“部分不稳定”的证据，汇报时要如实说。
+
+## 3. 记录与核对文件
+
+运行：
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-04_seed_stability/run_seeds.py"
+```
+
+结果：
+```text
+EXP-04 task 1 seed 0 validation: 10.460
+...
+EXP-04 task 3 seed 42 historical_development: 15.481
+EXP-04 done
+```
+
+查看汇总 CSV，确认脚本写出的极差/标准差与你看到的一致：
+```bash
+cd "<PROJECT>"
+cat "DAY 1/EXP-04_seed_stability/seed_summary.csv"
+cat "DAY 1/EXP-04_seed_stability/seed_metrics.csv"
+find "DAY 1/EXP-04_seed_stability/task_1" -maxdepth 2 -type f -print
+```
+
+重点看 `seed_summary.csv` 是否有 `mean/std/min/max/range` 列；如果没有极差列，就用上面手算的表格补充说明。
+
+
+
+EXP-05 重跑输出和 `rerun_exp05.log` 完全一致，18 行 + `EXP-05 done`，可复现。
+
+## EXP-05 记录（可直接复制）
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-05_tree_count/run_trees.py"
+```
+
+**结果：**
+```text
+EXP-05 task 1 seed 0 validation: 10.201
+EXP-05 task 1 seed 0 historical_development: 9.489
+EXP-05 task 1 seed 1 validation: 10.092
+EXP-05 task 1 seed 1 historical_development: 9.456
+EXP-05 task 1 seed 42 validation: 10.119
+EXP-05 task 1 seed 42 historical_development: 9.354
+EXP-05 task 2 seed 0 validation: 9.785
+EXP-05 task 2 seed 0 historical_development: 11.290
+EXP-05 task 2 seed 1 validation: 9.771
+EXP-05 task 2 seed 1 historical_development: 11.295
+EXP-05 task 2 seed 42 validation: 9.782
+EXP-05 task 2 seed 42 historical_development: 11.329
+EXP-05 task 3 seed 0 validation: 12.899
+EXP-05 task 3 seed 0 historical_development: 15.533
+EXP-05 task 3 seed 1 validation: 12.774
+EXP-05 task 3 seed 1 historical_development: 15.598
+EXP-05 task 3 seed 42 validation: 12.756
+EXP-05 task 3 seed 42 historical_development: 15.560
+EXP-05 done
+```
+
+**输出文件：**
+```bash
+cat "DAY 1/EXP-05_tree_count/tree_count_comparison.csv"
+cat "DAY 1/EXP-05_tree_count/tree256_metrics.csv"
+```
+
+**结论：** 任务2 256 棵验证/开发都略好且稳定；任务1 验证改善 0.174 但小于 48 棵 seed 极差 0.265，开发好 0.146，方向一致但证据不算硬；任务3 变差，不 adopt。PPT 没有 EXP-05 专图，这部分是 CSV 证据，不存在“图对不上”的问题；`adopt_256` 的判定规则建议看 `run_trees.py` 确认是否只看验证集。
+
+
+
+EXP-06 也跑通了，`EXP-06 done`，而且 `rolling_summary.csv`、`fold_manifest.csv` 与 PPT 两张滚动图完全对得上，不是无中生有。
+
+## 1. 与 PPT 对账
+
+| fold | 任务 | 模型 MAE | 最强基线 | ΔMAE | 开发场次 | 与 PPT |
+|---|---|---:|---|---:|---:|---|
+| F0_original | 1 | 9.553 | historical_curve 9.833 | **-0.280** | 31 | 一致 |
+| F1_back_6m | 1 | 9.812 | historical_curve 9.552 | **+0.260** | 61 | 一致 |
+| F2_back_12m | 1 | 10.530 | historical_curve 9.673 | **+0.856** | 93 | 一致 |
+| F0_original | 2 | 11.367 | historical_curve 12.793 | **-1.427** | 44 / 614 窗 | 一致 |
+| F1_back_6m | 2 | 10.429 | historical_curve 11.222 | **-0.793** | 86 / 1285 窗 | 一致 |
+| F2_back_12m | 2 | 10.266 | historical_curve 11.668 | **-1.402** | 138 / 2097 窗 | 一致 |
+| F0_original | 3 | 15.481 | historical_curve 12.444 | **+3.037** | 4 | 一致 |
+| F1_back_6m | 3 | 13.181 | historical_curve 13.321 | **-0.139** | 16 | 一致 |
+| F2_back_12m | 3 | 13.480 | historical_median 19.390 | **-5.910** | 40，验证仅 2 场 | 一致 |
+
+`fold_manifest.csv` 也确认了：
+- 任务2 开发窗口 614 / 1285 / 2097；
+- 任务3 F2 回退 12 个月验证集只剩 2 场；
+- 每个 fold 的最强基线是脚本按 fold 重新选的，不是硬套原切分。
+
+## 2. 一个需要说明的小差异
+
+EXP-06 的 F0 模型 MAE 与 EXP-03 归档 v1 略有不同：
+- 任务1：9.553 vs EXP-03 的 9.571；
+- 任务2：11.367 vs 11.369；
+- 任务3：15.481 vs EXP-03 的 15.638。
+
+原因大概率是 **EXP-06 是重新拟合 ExtraTrees（某个 seed）**，不是直接加载归档 v1 点表。任务3 差异大，也符合 EXP-04 里任务3 种子极差约 0.98 的结论。汇报时注明“EXP-06 是滚动重训口径，F0 与归档 v1 不要求逐点相同”，避免被误解为复现失败。
+
+## 3. EXP-06 记录（可直接复制）
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-06_rolling_splits/run_rolling.py"
+```
+
+**结果：**
+```text
+EXP-06 F0_original ('2022-11-14', '2025-09-03', '2026-04-10', '2026-11-16')
+  task 1: model 9.553 vs historical_curve 9.833
+  task 2: model 11.367 vs historical_curve 12.793
+  task 3: model 15.481 vs historical_curve 12.444
+EXP-06 F1_back_6m ('2022-11-14', '2025-03-03', '2025-10-10', '2026-11-16')
+  task 1: model 9.812 vs historical_curve 9.552
+  task 2: model 10.429 vs historical_curve 11.222
+  task 3: model 13.181 vs historical_curve 13.321
+EXP-06 F2_back_12m ('2022-11-14', '2024-09-03', '2025-04-10', '2026-11-16')
+  task 1: model 10.530 vs historical_curve 9.673
+  task 2: model 10.266 vs historical_curve 11.668
+  task 3: model 13.480 vs historical_median 19.390
+EXP-06 done
+```
+
+**输出文件：**
+```bash
+cat "DAY 1/EXP-06_rolling_splits/rolling_summary.csv"
+cat "DAY 1/EXP-06_rolling_splits/fold_manifest.csv"
+```
+
+**结论：**
+- 任务1：3 个切分只赢 1 次，**不能写稳定优于简单基线**；
+- 任务2：3 个切分全赢，约 0.8–1.4 bpm，**目前最稳结论**；
+- 任务3：F0 只有 4 场且输；F1 16 场略赢 0.14；F2 40 场但对照变成 historical_median、验证只剩 2 场，**只作观察，不能横比**。
+
+
+EXP-07归入EXP-03
+
+
+EXP-08 最终记录（可复制）
+运行：
+bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-08_light_tuning/run_tuning.py"
+校验：
+bash
+.venv/bin/python "DAY 1/EXP-08_light_tuning/validate_results.py"
+输出：
+text
+EXP-08 validation passed: 21 validation fits, 9 rolling comparisons, 3 final configs.
+结果摘要：
+text
+EXP-08 task 1 locked trees=256: val MAE=10.119
+EXP-08 task 1 max_features_1.0 trees=256: val MAE=9.950
+  F0_original: candidate=9.453 locked=9.354 delta=+0.099
+  F1_back_6m: candidate=9.599 locked=9.721 delta=-0.122
+  F2_back_12m: candidate=9.963 locked=10.330 delta=-0.367
+
+EXP-08 task 2 locked trees=256: val MAE=9.782
+EXP-08 task 2 leaf_6 trees=256: val MAE=9.772
+  F0_original: candidate=11.323 locked=11.329 delta=-0.006
+  F1_back_6m: candidate=10.386 locked=10.383 delta=+0.003
+  F2_back_12m: candidate=10.217 locked=10.210 delta=+0.007
+
+EXP-08 task 3 locked trees=48: val MAE=12.644
+EXP-08 task 3 leaf_6 trees=48: val MAE=12.591
+  F0_original: candidate=15.728 locked=15.481 delta=+0.246
+  F1_back_6m: candidate=13.166 locked=13.181 delta=-0.015
+  F2_back_12m: candidate=13.087 locked=13.480 delta=-0.392
+EXP-08 done
+结论： 三任务都没有在三个滚动切分上稳定赢 locked；任务2 验证改善 0.010 小于种子波动；任务1/3 原切分反向。保留 locked 配置，不替换。PPT 导览“EXP-08 尚未展开”应更新为“已完成，无稳定收益，保留 locked”。
+
+
+
+
+
+
+
+
+
+下面是一份可直接放进汇报/实验记录的 **EXP-09 特征契约与 as-of 审计报告**。它覆盖逐步操作、实际输出、产物、结果解读、与 PPT/W001 的差异、发现的问题和下一步。
+
+---
+
+# EXP-09 特征契约与 as-of 审计报告
+
+## 1. 实验目的
+
+确认 P001 的手工特征是否满足三件事：
+
+1. **特征分层清楚**：context → activity → daily → sleep；
+2. **锁定特征可追溯**：每个任务用了哪些组、多少列、多少窗口；
+3. **as-of 可用**：只使用预测时刻及以前可获得的信息，尤其睡眠、日级背景、整场 plan 字段不能泄漏未来。
+
+EXP-09 不是模型性能实验，不产出 MAE；它产出特征契约、可用性矩阵和特征字典。
+
+---
+
+## 2. 环境与输入
+
+- 解释器：项目 `.venv`，Python 3.12.6；
+- 依赖：pandas 2.3.3、numpy 2.5.4、scikit-learn 1.9.1 等，与 EXP-00 一致；
+- 运行目录：`<PROJECT>`；
+- 输入：`minute_hr_activity.csv`、`daily_features.csv`、任务覆盖表、`DAY 1/code` 下样本与特征构造代码；
+- 关键代码：
+  - `DAY 1/code/train_task/p001_running_samples.py`
+  - `DAY 1/code/train_task/p001_running_engine.py`
+  - `DAY 1/EXP-09_feature_contract/run_contract.py`
+
+---
+
+## 3. 逐步操作
+
+### Step 1：查看目录与文件
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-09_feature_contract"
+find "DAY 1/EXP-09_feature_contract" -maxdepth 2 -type f -print
+```
+
+实际文件：
+
+```text
+feature_availability_matrix.csv
+feature_dictionary.csv
+locked_feature_sets.csv
+README.md
+run_contract.py
+```
+
+### Step 2：读取契约说明和现成结果
+
+```bash
+cd "<PROJECT>"
+cat "DAY 1/EXP-09_feature_contract/README.md"
+cat "DAY 1/EXP-09_feature_contract/locked_feature_sets.csv"
+cat "DAY 1/EXP-09_feature_contract/feature_availability_matrix.csv"
+head -20 "DAY 1/EXP-09_feature_contract/feature_dictionary.csv"
+wc -l "DAY 1/EXP-09_feature_contract/feature_dictionary.csv"
+```
+
+### Step 3：重跑 EXP-09
+
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-09_feature_contract/run_contract.py"
+```
+
+实际输出：
+
+```text
+EXP-09 done
+```
+
+运行后三份 CSV 被重新生成，时间戳更新为 11:03，内容与运行前一致。
+
+### Step 4：核对特征字典结构
+
+```bash
+cd "<PROJECT>"
+.venv/bin/python - <<'PY'
+import pandas as pd
+df = pd.read_csv("DAY 1/EXP-09_feature_contract/feature_dictionary.csv")
+print("shape:", df.shape)
+print("cols:", df.columns.tolist())
+print(df.groupby(["task","group"]).size())
+print(pd.crosstab(df["group"], df["in_locked_v1"]))
+print(df.groupby(["group","in_locked_v1"])["missing_rate_all"].agg(["min","max","mean","count"]))
+PY
+```
+
+### Step 5：审计 sleep 是否 as-of
+
+```bash
+cd "<PROJECT>"
+sed -n '140,170p' "DAY 1/code/train_task/p001_running_samples.py"
+sed -n '240,282p' "DAY 1/code/train_task/p001_running_samples.py"
+sed -n '286,312p' "DAY 1/code/train_task/p001_running_samples.py"
+sed -n '245,250p' "DAY 1/code/train_task/p001_running_engine.py"
+```
+
+### Step 6：审计任务1 daily 组是否混入当日睡眠
+
+```bash
+cd "<PROJECT>"
+.venv/bin/python - <<'PY'
+import pandas as pd
+df = pd.read_csv("DAY 1/EXP-09_feature_contract/feature_dictionary.csv")
+print(df[(df.task==1) & (df.group=="daily")][["feature","in_locked_v1","missing_rate_all"]].to_string())
+PY
+```
+
+---
+
+## 4. 主要结果
+
+### 4.1 运行结果
+
+```text
+EXP-09 done
+```
+
+产物可复现：
+
+```text
+DAY 1/EXP-09_feature_contract/feature_dictionary.csv        # 335 数据行 + 表头
+DAY 1/EXP-09_feature_contract/feature_availability_matrix.csv
+DAY 1/EXP-09_feature_contract/locked_feature_sets.csv
+```
+
+`feature_dictionary.csv` 共 336 行（含表头），7 列：`task, feature, group, in_locked_v1, as_of_rule, missing_rate_all, missing_rate_train`。
+
+### 4.2 锁定特征集
+
+| 任务 | 锁定特征数 | 锁定组 | 窗口数 | plan_load_used |
+|---|---:|---|---:|---|
+| 任务1 | 107 | context + activity + daily + sleep | 239 | False |
+| 任务2 | 53 | context + activity | 5,364 | False |
+| 任务3 | 30 | context | 204 | False |
+
+窗口数与 EXP-01 的 239 / 5,364 / 204 一致；`plan_load_used=False`，说明没有使用整场 `plan_*`。
+
+### 4.3 特征字典结构
+
+| 任务 | context | activity | daily | sleep |
+|---|---:|---:|---:|---:|
+| 任务1 | 30 | 17 | 36 | 24 |
+| 任务2 | 30 | 23 | 36 | 24 |
+| 任务3 | 30 | 25 | 36 | 24 |
+
+锁定情况：
+
+- context：90 个全部进入锁定；
+- activity：40 个进入锁定，25 个未进入；
+- daily：36 个进入锁定（任务1），72 个未进入；
+- sleep：24 个进入锁定（任务1），48 个未进入。
+
+### 4.4 字段可用性矩阵
+
+| 字段 | 非空 / 总数 | as-of | used_in_v1 |
+|---|---:|---|---|
+| `minute.hr_bpm` | 729,307 / 865,130 | 该分钟结束后可得 | True |
+| `minute.steps` | 346,163 / 865,130 | 该分钟结束后可得 | True |
+| `minute.distance_m` | 346,163 / 865,130 | 该分钟结束后可得；v1 未用，EXP-10 只累计到预测截点 | False |
+| `minute.altitude_m` | 346,163 / 865,130 | 该分钟结束后可得；v1 未用 | False |
+| `daily.rhr_median` | 1,447 / 1,465 | 日表字段，v1 只用预测日前窗口 | True |
+| `daily.sleep_duration_min` | 1,376 / 1,465 | 起床时刻之后才可用 | True |
+| `daily.night_rmssd_median` | 75 / 1,465 | 覆盖过低，不进入本轮模型 | False |
+| `HRmax` | 0 / 0 | 无可靠来源，禁止 220−年龄；EXP-11 停止 HRR | False |
+
+### 4.5 缺失率概览
+
+按 group 和是否锁定：
+
+| group | 锁定 | 最小缺失 | 最大缺失 | 平均缺失 | 特征数 |
+|---|---|---:|---:|---:|---:|
+| context | True | 0.000 | 0.230 | 0.010 | 90 |
+| activity | True | 0.000 | 0.071 | 0.004 | 40 |
+| daily | True | 0.000 | 1.000 | 0.171 | 36 |
+| sleep | True | 0.000 | 0.506 | 0.091 | 24 |
+
+### 4.6 sleep 特征审计结论
+
+P001 的 sleep 特征来自 `daily_features.csv` 自带睡眠，不是共享 `sleep_events.csv`。代码确认：
+
+- `load_sleep()` 校验：
+  - `wake > bed`；
+  - `(wake - bed)` 与 `sleep_duration_min` 相差 ≤5 分钟；
+  - 起床日期等于 `local_date`；
+  - 返回前按 `wake_min` 排序：`out.sort_values('wake_min').reset_index(drop=True)`。
+- `sleep_features(cutoff, day, lo)`：
+  - `k = np.searchsorted(s.wake_min, cutoff, side='right')`；
+  - `avail = s.iloc[:k]`，只保留 `wake_min <= cutoff`；
+  - `same = avail[avail.day == day]`，`prev = avail[avail.day == day - 1]`；
+  - `last = avail.iloc[-1]`；
+  - `sleep_hours_since_wake = (cutoff - last.wake_min) / 60`；
+  - `mean3/7` 也只从 `avail` 计算；
+  - 质量标记 `sleep_q_*` 取 `last`。
+- 预测当地日：
+  - `d = (r.c + TZ) // DAY`，`sleep_features(r.c, d, lo)`；
+  - `lo` 限制不借用切分边界之前的日期。
+- 断言：
+  - `sleep_hours_since_wake.dropna().min() >= 0`；
+  - `sleep_dur_last.notna().mean() > 0.9`。
+
+因此：**同日睡眠只在已起床后可用；凌晨开练自动使用前一夜睡眠；没有使用预测时刻之后的睡眠。** 任务1 的 24 个 sleep 特征是合法 as-of 的。
+
+### 4.7 任务1 daily 组审计
+
+任务1 的 daily 36 个特征全部是前窗口统计：
+
+```text
+sport_minutes_prev1d/3d/7d
+sport_n_events_prev1d/3d/7d
+steps_actual_prev1d/3d/7d
+active_hours_prev1d/3d/7d
+intensity_midhigh_min_prev1d/3d/7d
+rhr_median_prev1d/3d/7d
+```
+
+以及对应 `_n` 列。没有 `sleep_*`，没有当日字段，不会和 sleep 组重复或泄漏同日未来睡眠。
+
+---
+
+## 5. 与 PPT/W001 的对照
+
+W001 第 9 页旧口径：
+
+- 任务1 锻炼：ExtraTrees，层级 0–2（context+activity+daily）；
+- 任务1 走路：ExtraTrees，层级 0–1；
+- 任务2 锻炼：ExtraTrees，仅层级 0；
+- 任务2 走路：Ridge，层级 0–1；
+- 任务3：Ridge，仅层级 0；
+- 睡眠因无可靠“预测前可用时间”全部记缺失，sleep 与 daily 同分 `reused_from=daily`。
+
+P001 EXP-09 口径：
+
+- 任务1：context+activity+daily+sleep，107 特征；
+- 任务2：context+activity，53 特征；
+- 任务3：context，30 特征；
+- 使用 `daily_features.csv` 自带睡眠，按 `wake_time <= 预测时刻` 过滤；
+- 不使用共享 `sleep_events.csv`；
+- 不使用整场 `plan_*`。
+
+**结论：P001 与 W001 是不同口径，不能混用。** W001 的“sleep 全缺失、与 daily 同分”不能套到 P001；P001 的任务1 确实锁定了 24 个 sleep 特征，而且 as-of 审计通过。
+
+---
+
+## 6. 发现的问题与风险
+
+### 问题 1：任务1 有 6 个锁定特征恒缺失
+
+任务1 daily 组中：
+
+- `intensity_midhigh_min_prev1d/3d/7d`：missing_rate_all = 1.0；
+- `rhr_median_prev1d/3d/7d`：missing_rate_all = 1.0。
+
+即 107 个锁定特征中，**6 个在全窗口完全缺失，有效约 101 个**。ExtraTrees 能容忍 NaN，不影响运行和复现，但汇报“107 特征”时应注明这一点。若要修，需要检查 `self.daily` 的索引/字段来源；修完后 EXP-03～06 都要重跑，不能只改数字。
+
+### 问题 2：`data.md` 覆盖率与 CSV 口径不一致
+
+`DAY 1/code/data_dist/data.md` 写“当日睡眠训练/验证/测试覆盖 49.4%/约30%/约42%”，而 `feature_dictionary.csv` 中任务1 `sleep_dur_same` 的训练缺失率是 0.454（覆盖率约 54.6%）。可能是分母不同（窗口 vs 天数）或旧版本。建议以重跑后的 CSV 为准，并在 README 标注口径。
+
+### 问题 3：README 措辞容易被误解
+
+README 写“共享 `sleep_events.csv` 与 P001 对不上，所以不用”，但 `locked_feature_sets.csv` 又写 `context+activity+daily+sleep`。建议改成：
+
+> 共享 `sleep_events.csv` 与 P001 日表睡眠键不匹配，不使用；改用 P001 日表自带睡眠，按起床时刻过滤，只使用预测时刻前已结束的睡眠。
+
+### 问题 4：EXP-09 输出是 `done`，不是 `passed`
+
+脚本成功重跑并生成三份 CSV，但没有像 EXP-00/01/02/08 那样打印 `passed`。如果要纳入“强校验”，建议给 `run_contract.py` 增加断言：锁定特征数 107/53/30、窗口数 239/5364/204、`sleep_hours_since_wake >= 0`、`sleep_dur_last` 覆盖率 >0.9 等。
+
+---
+
+## 7. 结论
+
+1. **EXP-09 可复现**：`run_contract.py` 输出 `EXP-09 done`，三份 CSV 重新生成且数值一致。
+2. **锁定特征清楚**：任务1 107（context+activity+daily+sleep）、任务2 53（context+activity）、任务3 30（context）；窗口数 239/5364/204；不使用整场 plan。
+3. **as-of 审计通过**：sleep 按 `wake_time <= 预测时刻` 过滤，`wake_min` 已排序，`day` 取预测当地日，daily 组无当日字段，任务1 sleep 无未来泄漏。
+4. **与 W001 口径不同**：W001 的“sleep 全缺失/与 daily 同分”是旧口径；P001 任务1 实际锁定 24 个 sleep 特征。
+5. **存在小问题**：任务1 有 6 个恒缺失特征，有效约 101；`data.md` 覆盖率口径待核；README 措辞需修正；建议增加强校验断言。
+
+---
+
+## 8. 下一步
+
+1. 把 EXP-09 README 的 sleep 措辞修正，并记录“6 个恒缺失特征”说明。
+2. 可选：查 `self.daily` 为什么 `rhr_median_prev*`、`intensity_midhigh_min_prev*` 全缺失；若修，重跑 EXP-03～06。
+3. 进入 **EXP-10 任务2 因果负荷**：
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-10_task2_causal_load"
+find "DAY 1/EXP-10_task2_causal_load" -maxdepth 2 -type f -print
+```
+
+预期核对：验证改善约 0.110 bpm，历史开发只剩约 0.036 bpm，无滚动切分，结论先不替换锁定特征。
+
+
+
+
+EXP-10 已重跑通过，`EXP-10 done`，结果与 PPT 和 README 完全一致，而且 as-of 切片用的是 `np.searchsorted(minutes, r.c, side="right")`，只累计到预测截点 `r.c`，没有用未来分钟。这一项可以归档为“验证期刚过线、后期几乎没兑现，暂不替换锁定特征”。
+
+## 1. 与 PPT 对账
+
+| 变体 | split | MAE | Bias | P90 AE | 特征数 |
+|---|---|---:|---:|---:|---:|
+| locked | validation | **9.8648** | 1.5144 | 14.6074 | 53 |
+| locked + causal load | validation | **9.7551** | 1.7033 | 14.4191 | 60 |
+| locked | historical_development | **11.3665** | 4.0701 | 17.3661 | 53 |
+| locked + causal load | historical_development | **11.3310** | 3.9082 | 17.4705 | 60 |
+
+- 验证集改善：**0.1097 ≈ 0.110 bpm**（PPT 一致）
+- 历史开发集改善：**0.0356 ≈ 0.036 bpm**（PPT 一致）
+- 特征数：53 → 60，新增 7 个因果负荷特征，与 `causal_load_features.csv` 列数一致。
+
+## 2. 因果负荷特征
+
+`causal_load_features.csv` 字段：
+
+| 字段 | 含义 | 说明 |
+|---|---|---|
+| `load_elapsed_min` | 本次运动已进行分钟数 | `r.c - r.start + 1` |
+| `load_distance_m` | 截至截点累计距离 | `lo:hi` 内 `distance_m` 的 `nansum`，全缺失则 NaN |
+| `load_distance_coverage` | 累计窗口距离覆盖率 | `np.isfinite(d).mean()` |
+| `load_climb_m` | 截至截点累计爬升 | `altitude_m` 的累计 |
+| `load_steps` | 截至截点累计步数 | `steps` 的 `nansum` |
+| `load_distance_5m` | 近 5 分钟距离 | 截点前 5 分钟窗口 |
+| `load_speed_mps` | 速度 | 注意命名疑似 m/min，不是 m/s |
+
+## 3. as-of 审计
+
+`run_load.py` 关键行：
+
+```python
+lo = np.searchsorted(minutes, r.start)
+hi = np.searchsorted(minutes, r.c, side="right")
+d = dist[lo:hi]
+s = steps[lo:hi]
+"load_elapsed_min": r.c - r.start + 1,
+"load_distance_m": np.nansum(d) if np.isfinite(d).any() else np.nan,
+"load_distance_coverage": float(np.isfinite(d).mean()) if len(d) else np.nan,
+"load_steps": np.nansum(s) if np.isfinite(s).any() else np.nan,
+```
+
+- `r.start` 到 `r.c` 是本场会话起始到预测截点，`side="right"` 包含截点分钟；
+- 没有用 `r.c` 之后的分钟，没有整场总量；
+- 缺失保持 NaN，没有填 0（`np.isfinite(d).any()` 判断）；
+- 和 EXP-09 的“distance/altitude v1 未用、EXP-10 只累计到预测截点”一致。
+
+## 4. 需要记录的两个小问题
+
+### 问题 1：`load_speed_mps` 命名疑似错误
+
+示例行：
+
+```text
+load_elapsed_min=4, load_distance_m=506.0, load_distance_5m=506.0, load_speed_mps=126.5
+```
+
+506 / 4 = 126.5，所以 `load_speed_mps` 实际是 **m/min**，不是 m/s。代码里可能是 `dist_5 / elapsed` 或类似，没有除以 60。不影响 ExtraTrees 使用（单调变换），但字段名会误导。建议在 README/特征字典注明“实际单位 m/min”，或改名为 `load_speed_m_per_min`；改名前不要动模型结果。
+
+### 问题 2：第 1 步部分负荷为 NaN
+
+第 1 行 `load_elapsed_min=1`，`load_distance_m`、`load_climb_m`、`load_steps` 为空，`load_distance_coverage=0.0`。这是因为截点只有 1 分钟且该分钟距离/步数缺失，代码正确返回 NaN。ExtraTrees 能处理；但汇报“新增 7 个特征”时，实际有效覆盖随步长变化，第 1 步部分特征不可用。
+
+## 5. 逐步 MAE 图与数据
+
+`locked_by_step.csv` 和 `locked_plus_causal_load_by_step.csv` 都是 30 行、`sessions=44`（任务2 开发 44 场），可重绘 `figures/mae_by_step.png`。前 4 步：
+
+| step | locked MAE | +causal load MAE | 差值 |
+|---:|---:|---:|---:|
+| 1 | 8.389 | 8.247 | -0.142 |
+| 2 | 8.793 | 8.785 | -0.008 |
+| 3 | 8.906 | 8.918 | **+0.012** |
+| 4 | 8.785 | 8.810 | **+0.025** |
+
+说明改善主要来自前几步，后段并不一起下降；`figures/README.md` 写“若后段没有一起下降，说明新负荷没有解决长步长误差”，这与总 MAE 只从 11.367→11.331（改善 0.036）一致。
+
+## 6. EXP-10 可复制记录
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-10_task2_causal_load/run_load.py"
+```
+
+**结果：**
+```text
+EXP-10 locked validation: 9.865
+EXP-10 locked historical_development: 11.367
+EXP-10 locked_plus_causal_load validation: 9.755
+EXP-10 locked_plus_causal_load historical_development: 11.331
+EXP-10 done
+```
+
+**产物：**
+```text
+task2_load_ablation.csv
+locked_by_step.csv
+locked_plus_causal_load_by_step.csv
+causal_load_features.csv
+figures/mae_by_step.png
+```
+
+**结论：** 验证集改善 0.110 bpm，刚过 0.1 线；历史开发集只剩 0.036 bpm；没有滚动切分；改善集中在前期步长，后段未一起下降；暂不替换锁定特征，因果负荷记为待复核候选。`load_speed_mps` 实际单位疑似 m/min，建议注明。
+
+## 7. 下一步：EXP-11 HRR 审计
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-11_hrr_audit"
+find "DAY 1/EXP-11_hrr_audit" -maxdepth 2 -type f -print
+```
+
+EXP-11 对应 PPT 里“最大心率没有可靠来源，所以 HRR 停做”；EXP-09 的可用性矩阵也写了 `HRmax` 无可靠来源、禁止默认 220−年龄。贴目录后确认是不是只有审计说明/无模型，跑一遍确认。
+
+
+EXP-11 已重跑通过，输出 `EXP-11 audit done; HRR modeling skipped`，与 PPT“最大心率没有可靠来源，所以 HRR 停做”一致。这一项是**审计实验，不训练模型、不产出 MAE**，归档为“HRR 不做，RHR/RMSSD 只记录候选状态”。
+
+## 1. 运行与结果
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-11_hrr_audit/run_audit.py"
+```
+
+**输出：**
+```text
+EXP-11 audit done; HRR modeling skipped
+```
+
+**`hrr_feature_report.csv`：**
+
+| item | non_null | n | usable | note |
+|---|---:|---:|---|---|
+| `daily.rhr_median` | 1,447 | 1,465 | True | 覆盖高，可作个人状态候选，但本轮未改锁定特征 |
+| `minute.rest_bpm` | 28,994 | 865,130 | False | 分钟表静息心率覆盖不足，不能直接当每分钟 HRR 分母 |
+| `HRmax` | 0 | 0 | False | 没有带日期的可靠最大心率来源；协议禁止默认 220−年龄 |
+| `daily.night_rmssd_median` | 75 | 1,465 | False | 覆盖过低，不进入模型 |
+
+**结论：** 没有可靠 HRmax → 不做 HRR 百分比特征；`night_rmssd_median` 覆盖过低不进模型；`daily.rhr_median` 覆盖高但本轮未改锁定特征。
+
+## 2. 与 PPT / EXP-09 对照
+
+- PPT：“最大心率没有可靠来源，所以 HRR 停做。” → **一致**。
+- EXP-09 可用性矩阵：`daily.night_rmssd_median` 75/1,465、`HRmax` 0/0、`daily.rhr_median` 1,447/1,465 → **一致**。
+- EXP-11 没有模型训练、没有 MAE，不能当“特征有效”证据，只能当“为什么不做 HRR”的审计证据。
+
+## 3. 需要记录的问题
+
+### 问题 1：`minute.rest_bpm` 覆盖与字段说明差异大
+- EXP-11：`28,994 / 865,130`（约 3.35%）。
+- `字段说明_data_w001.md`：`rest_bpm` 非空 `113,491 / 1,162,814`（约 9.76%）。
+
+P001 分钟表行数本来就少（865,130 vs 1,162,814），但非空比例也差很多。需要确认 P001 的 `MINUTE` 指向哪份文件、是否过滤了静息心率行。**不影响“覆盖不足”的结论，但汇报数字时要注明口径。**
+
+### 问题 2：`HRmax` 是硬编码 0/0，不是数据驱动审计
+`run_audit.py` 里 `HRmax` 行直接写 `non_null=0, n=0`，没有检查 `daily_features.csv` / 分钟表是否存在 HRmax 列。作为“已知无来源”的声明可以接受，但严格说是**协议声明**而非数据校验。建议在 README 写明“HRmax 无来源是已知事实，脚本未从数据反查”。
+
+### 问题 3：`daily.rhr_median` 可用，但任务1 特征里全缺失
+EXP-11 说 `daily.rhr_median` 1,447/1,465 可用；但 EXP-09 里任务1 的 `rhr_median_prev1d/3d/7d` 全部 `missing_rate_all=1.0`。这说明 `self.daily` 的字段加载/索引可能有问题，或者 `DAILY_FIELDS` 用的列名和 `daily_features.csv` 不一致。**这是 EXP-09 已发现、EXP-11 再次印证的矛盾**：原始日表有 RHR，但特征构造后全 NaN。建议优先查 `self.daily` 是怎么建的；修完需要重跑 EXP-03～06，不能只改数字。
+
+### 问题 4：`rhr_source_audit.md` 内容过于简略
+只有两句话，和 README 重复。可以作为占位，但正式报告建议把“为什么不能用 220−年龄”“为什么分钟 rest_bpm 不能当 HRR 分母”写清楚，避免后续被问。
+
+## 4. EXP-11 可复制记录
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-11_hrr_audit/run_audit.py"
+```
+
+**输出：**
+```text
+EXP-11 audit done; HRR modeling skipped
+```
+
+**产物：**
+```text
+hrr_feature_report.csv
+rhr_source_audit.md
+README.md
+```
+
+**结论：** HRR 停做（无可靠 HRmax，禁止 220−年龄）；`night_rmssd_median` 75/1465 不进模型；`daily.rhr_median` 覆盖高但本轮未改锁定特征；`minute.rest_bpm` 覆盖不足不能当 HRR 分母。审计可复现，但与字段说明的 `rest_bpm` 覆盖口径、以及 `rhr_median` 在特征构造中全缺失的矛盾需要记录。
+
+## 5. 下一步：EXP-12 任务1 曲线
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-12_task1_curves"
+find "DAY 1/EXP-12_task1_curves" -maxdepth 2 -type f -print
+```
+
+EXP-12 对应 PPT 里任务1 的曲线/异常轨迹部分（开练前预测、下降集中在骑行、整体高估等）。贴目录后确认入口脚本再跑。先把 `rest_bpm` 口径差异和 `rhr_median` 全缺失这两条记进问题清单，后面统一处理，不要现在改特征导致 EXP-03～06 全部重跑。
+
+
+
+# EXP-12 任务 1 历史开练曲线与强基线对照报告
+
+## 1. 实验目的
+
+任务 1 的持久性基线（停在开练前心率）误差极大，不能作为唯一对照。EXP-12 要回答：
+
+> 不用本场未来配速时，历史开练后 30 分钟曲线能做到哪一步？v1 ExtraTrees 是否真正超过这条强基线？
+
+不是新模型训练，而是**任务 1 的强基线补充与逐场胜负评估**。
+
+---
+
+## 2. 环境与输入
+
+- 解释器：项目 `.venv`，Python 3.12.6，依赖与 EXP-00 一致；
+- 运行目录：`<PROJECT>`；
+- 依赖前置：EXP-02 的 `task_1/test_points.csv`、EXP-03 的 `metrics_comparison.csv` 已存在；
+- 输入：`minute_hr_activity.csv`、`daily_features.csv`、任务 1 样本重建；
+- 脚本：`DAY 1/EXP-12_task1_curves/run_curves.py`。
+
+---
+
+## 3. 逐步操作
+
+### Step 1：查看目录
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-12_task1_curves"
+find "DAY 1/EXP-12_task1_curves" -maxdepth 2 -type f -print
+```
+
+实际文件：
+
+```text
+run_curves.py
+task1_curve_baselines.csv
+v1_vs_historical_curve.csv
+README.md
+figures/mae_by_step.png
+figures/README.md
+```
+
+### Step 2：读取说明与现有结果
+
+```bash
+cd "<PROJECT>"
+cat "DAY 1/EXP-12_task1_curves/README.md"
+cat "DAY 1/EXP-12_task1_curves/task1_curve_baselines.csv"
+cat "DAY 1/EXP-12_task1_curves/v1_vs_historical_curve.csv"
+cat "DAY 1/EXP-12_task1_curves/figures/README.md"
+cat "DAY 1/EXP-12_task1_curves/run_curves.py"
+```
+
+### Step 3：重跑 EXP-12
+
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-12_task1_curves/run_curves.py"
+```
+
+实际输出：
+
+```text
+           method       mae       bias    p90_ae
+    v1_extratrees  9.570608   2.778945 21.434203
+ historical_curve  9.832986   7.446350 23.076667
+   recent5_median 14.455543  -6.684533 24.623333
+historical_median 12.233005   1.032134 23.870000
+      persistence 57.104932 -56.917866 72.850000
+EXP-12 done
+```
+
+---
+
+## 4. 主要结果
+
+### 4.1 强基线对比（任务 1 测试集）
+
+| 方法 | MAE | Bias | P90 AE |
+|---|---:|---:|---:|
+| **v1 ExtraTrees** | **9.5706** | **+2.7789** | 21.4342 |
+| 历史开练曲线 `historical_curve` | 9.8330 | +7.4463 | 23.0767 |
+| 历史中位数 `historical_median` | 12.2330 | +1.0321 | 23.8700 |
+| 近 5 分钟中位数 `recent5_median` | 14.4555 | -6.6845 | 24.6233 |
+| 持久性 `persistence` | 57.1049 | -56.9179 | 72.8500 |
+
+### 4.2 v1 与历史曲线逐场胜负
+
+`v1_vs_historical_curve.csv`：
+
+| sessions | wins | losses | ties | median_delta |
+|---:|---:|---:|---:|---:|
+| 31 | 17 | 14 | 0 | -0.5903 |
+
+- v1 在 31 场中赢 17 场、输 14 场，胜率约 54.8%；
+- 中位差 -0.5903 bpm，说明赢的场次优势中位数约 0.59 bpm；
+- 整体均值只赢 **0.2624 bpm**，与 EXP-03 的 9.571 vs 9.833 一致；
+- 说明有少数场次历史曲线大幅胜出，拉高均值；不是每场都稳定赢。
+
+### 4.3 与 PPT / EXP-03 / EXP-06 对照
+
+| 来源 | 任务 1 v1 | 历史曲线 | 差值 |
+|---|---:|---:|---:|
+| EXP-03 | 9.571 | 9.833 | -0.262 |
+| EXP-12 | 9.5706 | 9.8330 | -0.2624 |
+| PPT | 9.57 | 9.83 | 一致 |
+| EXP-06 F0 | 9.553 | 9.833 | -0.280（重训口径） |
+| EXP-06 F1 | 9.812 | 9.552 | +0.260（翻转） |
+| EXP-06 F2 | 10.530 | 9.673 | +0.856（翻转） |
+
+**结论：EXP-12 只能证明“原切分上 v1 略好于历史曲线”，不能证明跨期稳定。** 与 EXP-06 的“任务1 三个切分只赢 1 次”一致。
+
+### 4.4 偏差结构
+
+- v1 Bias **+2.78**：整体高估；
+- 历史曲线 Bias **+7.45**：高估更明显，但 MAE 仍接近 v1；
+- `historical_median` Bias +1.03 最小，但 MAE 12.23 明显差；
+- `recent5_median` Bias -6.68，低估；
+- `persistence` Bias -56.92，严重低估，因为不知道开练后心率会上升。
+
+所以 PPT 里“整体高估，可以通过基准下移”在任务1 也部分成立：v1 有 +2.78 的高估，但简单下移是否改善 MAE 需要单独实验，不能拍脑袋减常数。
+
+### 4.5 图与数据来源
+
+`figures/mae_by_step.png` 由 `plot_metric_curves` 用 `v1_stats["by_step"]` 和四个基线 `stats["by_step"]` 生成；对应逐步数据在 `task1_curve_baselines.csv` 背后的点表/统计里。图不是无中生有，脚本能重绘。
+
+---
+
+## 5. 发现的问题与注意点
+
+### 问题 1：`metrics_comparison.csv` 被读取但未使用
+`run_curves.py` 里：
+
+```python
+metrics = pd.read_csv(PACKAGE / "EXP-03_eval_baselines" / "metrics_comparison.csv")
+```
+
+但后面没有实际使用 `metrics` 变量。它只起“确认 EXP-03 已跑”的作用。不是错误，但可删或加断言明确依赖，避免被误解为用了 EXP-03 的数字。
+
+### 问题 2：EXP-12 的 v1 数值来自 EXP-02 点表，不是重训
+`v1 = pd.read_csv(PACKAGE / "EXP-02_v1_reproduce" / "task_1" / "test_points.csv")`，所以 9.5706 与 EXP-03 一致。EXP-06 F0 是重训口径，9.553 略有差异，属正常，不要混写。
+
+### 问题 3：没有包含“前一分钟参照”
+PPT 任务1 表里有“前一分钟参照”（事后参照，10.99/7.35/…），EXP-12 没有包含它。这是合理的，因为它不是可部署基线；但汇报时如果拿 PPT 对比，要注明“EXP-12 只做可部署基线，不含事后参照”。
+
+### 问题 4：历史曲线是 refit 拟合
+`baseline_suite(f, y, x, refit, test)` 在 `refit`（训练+验证合并）上拟合，在 `test` 上评估。这与“方案锁定后合并训练验证重新拟合”的口径一致；但和 EXP-03 的基线拟合集是否完全相同需要确认。数字一致说明大概率同口径，但建议在 README 写明“历史曲线只用拟合集里已发生的开练后心率，不含本场未来配速”。
+
+---
+
+## 6. 结论
+
+1. **EXP-12 可复现**：`EXP-12 done`，输出与 `task1_curve_baselines.csv` 一致。
+2. **v1 略好于历史曲线**：9.5706 vs 9.8330，差 0.2624 bpm，与 EXP-03/PPT 一致。
+3. **但优势不稳定**：逐场 17 胜 14 负，中位差 -0.59；EXP-06 滚动切分只赢 1/3，回退 6/12 个月翻转。
+4. **历史曲线是任务1 必须超过的强基线**；持久性 57.10 不能作为唯一对照。
+5. **Bias 结构**：v1 +2.78、历史曲线 +7.45，整体高估；但简单基准下移需要单独验证。
+6. **EXP-12 图有数据支撑**，由点表和绘图函数生成，不是无中生有。
+
+---
+
+## 7. EXP-12 可复制记录
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-12_task1_curves/run_curves.py"
+```
+
+**输出：**
+```text
+           method       mae       bias    p90_ae
+    v1_extratrees  9.570608   2.778945 21.434203
+ historical_curve  9.832986   7.446350 23.076667
+   recent5_median 14.455543  -6.684533 24.623333
+historical_median 12.233005   1.032134 23.870000
+      persistence 57.104932 -56.917866 72.850000
+EXP-12 done
+```
+
+**产物：**
+```text
+task1_curve_baselines.csv
+v1_vs_historical_curve.csv
+figures/mae_by_step.png
+```
+
+**结论：** v1 仅比历史开练曲线好 0.26 bpm，逐场 17 胜 14 负；跨期滚动切分翻转，不能宣称稳定优于强基线；持久性不能作为唯一对照；Bias +2.78 显示整体高估，下移基准需单独实验验证。
+
+---
+
+## 8. 下一步：EXP-13 恢复基线
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-13_recovery_baselines"
+find "DAY 1/EXP-13_recovery_baselines" -maxdepth 2 -type f -print
+```
+
+EXP-13 对应任务 3 恢复基线，PPT 预期：
+
+- 任务3 v1 15.64 vs 历史恢复曲线 12.44，**历史曲线反而更好**；
+- 任务3 原切分开发只有 4 场；
+- 回退 12 个月对照变成历史中位数，不能直接横比。
+
+贴目录后确认入口脚本再跑。
+
+# EXP-13 任务 3 恢复基线对照报告
+
+## 1. 实验目的
+
+任务 3（运动后恢复）历史开发主分析只有 **4 场**。EXP-13 不是训练新恢复模型，而是：
+
+> 在同样的 4 场上，把 v1 ExtraTrees 与持久性、历史恢复曲线、历史中位数、近 5 分钟中位数等简单基线放在一起比较，判断任务 3 是否有资格谈模型收益。
+
+结论预期：**样本太少，只能观察，不能据此替换模型。**
+
+---
+
+## 2. 环境与输入
+
+- 解释器：项目 `.venv`，Python 3.12.6，依赖与 EXP-00 一致；
+- 运行目录：`<PROJECT>`；
+- 依赖：EXP-02 的 `task_3/test_points.csv` 已存在；
+- 输入：`minute_hr_activity.csv`、`daily_features.csv`、任务 3 样本重建；
+- 脚本：`DAY 1/EXP-13_recovery_baselines/run_recovery.py`。
+
+---
+
+## 3. 逐步操作
+
+### Step 1：查看目录
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-13_recovery_baselines"
+find "DAY 1/EXP-13_recovery_baselines" -maxdepth 2 -type f -print
+```
+
+实际文件：
+
+```text
+run_recovery.py
+recovery_baseline_report.csv
+recovery_cohort_manifest.csv
+README.md
+figures/mae_by_step.png
+figures/README.md
+```
+
+### Step 2：读取说明与现有结果
+
+```bash
+cd "<PROJECT>"
+cat "DAY 1/EXP-13_recovery_baselines/README.md"
+cat "DAY 1/EXP-13_recovery_baselines/recovery_baseline_report.csv"
+cat "DAY 1/EXP-13_recovery_baselines/recovery_cohort_manifest.csv"
+cat "DAY 1/EXP-13_recovery_baselines/figures/README.md"
+cat "DAY 1/EXP-13_recovery_baselines/run_recovery.py"
+```
+
+### Step 3：重跑 EXP-13
+
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-13_recovery_baselines/run_recovery.py"
+```
+
+实际输出：
+
+```text
+EXP-13 done
+```
+
+运行后 `recovery_baseline_report.csv`、`recovery_cohort_manifest.csv` 重新生成，内容与运行前一致。
+
+---
+
+## 4. 主要结果
+
+### 4.1 恢复基线对比（任务 3 历史开发主分析，4 场）
+
+| 方法 | MAE | Bias | P90 AE | 场次 |
+|---|---:|---:|---:|---:|
+| **历史恢复曲线 `historical_curve`** | **12.4444** | **-2.0944** | **21.0067** | 4 |
+| 持久性 `persistence` | 15.3694 | -6.0028 | 24.0700 | 4 |
+| v1 ExtraTrees | 15.6384 | -10.5581 | 26.0832 | 4 |
+| 近 5 分钟中位数 `recent5_median` | 17.8278 | -14.7861 | 30.0700 | 4 |
+| 历史中位数 `historical_median` | 24.5000 | -24.1861 | 39.2700 | 4 |
+
+### 4.2 关键发现
+
+1. **历史恢复曲线最好**：12.44，比 v1 好 3.19 bpm，且 Bias 仅 -2.09，P90 也最低。
+2. **v1 连持久性都没赢**：v1 15.638 vs 持久性 15.369，差 0.27 bpm。虽然样本只有 4 场，但方向不利于 v1。
+3. **v1 明显低估**：Bias -10.56，比持久性 -6.00 更负；历史曲线 -2.09 最接近 0。
+4. **历史中位数 24.5 最差**，说明“用历史中位水平”不适合恢复任务，因为恢复心率会随时间下降。
+5. **近 5 分钟中位数 17.83**，也不如历史恢复曲线。
+
+### 4.3 与 PPT / EXP-03 / EXP-06 对照
+
+| 来源 | 任务3 v1 | 历史恢复曲线 | 说明 |
+|---|---:|---:|---|
+| EXP-03 | 15.638 | 12.444 | 一致 |
+| EXP-13 | 15.638 | 12.444 | 一致 |
+| PPT | 15.64 | 12.44 | 一致 |
+| EXP-06 F0 | 15.481 | 12.444 | 重训口径，略低 |
+| EXP-06 F1 | 13.181 | 13.321 | 16 场，v1 略好 0.14 |
+| EXP-06 F2 | 13.480 | historical_median 19.390 | 40 场，对照变历史中位数，不能横比 |
+
+所以 EXP-13 与归档 v1 完全对齐；EXP-06 的 F0 差异来自重训。**任务 3 在 4 场上不能下模型结论。**
+
+### 4.4 样本队列
+
+`recovery_cohort_manifest.csv`：
+
+| split | sessions |
+|---|---:|
+| `train_main` | 149 |
+| `validation_main` | 15 |
+| `development_main` | 4 |
+| `development_base` | 10 |
+
+- 主分析开发仅 4 场；
+- 开发基础队列 10 场，其中 6 场是非主分析/辅助；
+- 与 EXP-01 的“任务3 主分析 149/15/4，总 204 场”口径一致，说明主分析与基础队列有区别。
+
+---
+
+## 5. 图与数据来源
+
+`figures/mae_by_step.png` 由 `plot_metric_curves` 使用 `v1_stats["by_step"]` 和四个基线的逐步 MAE 生成；曲线抖动来自 4 场样本。`figures/README.md` 明确写“只能说明恢复任务需要简单曲线对照，不能支持复杂模型胜出”。图不是无中生有，但样本量不足以支撑稳定曲线解读。
+
+---
+
+## 6. 发现的问题与注意点
+
+### 问题 1：v1 连持久性都没赢
+
+README 表格只列了 v1、持久性、历史恢复曲线，容易让读者以为 v1 至少强于持久性；但 CSV 显示持久性 15.369 低于 v1 15.638。汇报时应明确写：
+
+> 在这 4 场上，v1 不仅输给历史恢复曲线（12.44），也略输给持久性（15.37）；但样本只有 4 场，不能据此下稳定结论。
+
+### 问题 2：4 场样本 + 种子波动
+
+EXP-04 任务3 历史开发 seed 极差约 0.977 bpm，v1 单值 15.638 本身就在波动范围内；4 场上任何 0.2–0.3 bpm 差异都没有统计意义。不要把“v1 比持久性差 0.27”当确定结论，只能记为“方向不利”。
+
+### 问题 3：协议 caveat
+
+README 写“不做结束确认延迟的效果宣称”；`run_recovery.py` 也没有模拟实时系统中“等待确认结束”的延迟。任务 3 的离线预测在推断的会话结束时给出，实际部署需另做回测；这一点应在报告中保留。
+
+### 问题 4：`development_base=10` 与 `development_main=4`
+
+队列清单显示开发基础队列 10 场、主分析 4 场；EXP-13 只用 `test` 掩码（主分析 4 场）。要确认 `development_base` 的 6 场是什么（辅助会话/非主分析），不要和主分析混在一起报 MAE。
+
+### 问题 5：`run_recovery.py` 没有 `threadpool_limits` 包裹 v1 读取
+
+`v1` 读取和 `point_metrics` 在 `with threadpool_limits(limits=1)` 之外，但 v1 不涉及重训，影响不大；基线拟合和预测在 `with` 内。不是错误，只是风格不一致。
+
+---
+
+## 7. 结论
+
+1. **EXP-13 可复现**：`EXP-13 done`，输出与 CSV 一致。
+2. **历史恢复曲线最好**：12.444，Bias -2.09；v1 15.638，Bias -10.56，明显低估。
+3. **v1 在 4 场上也略输持久性**（15.369），方向不利。
+4. **样本太少**：主分析开发仅 4 场，EXP-04 种子波动约 0.98，不能据此替换模型或调参。
+5. **队列口径**：训练/验证/开发主分析 149/15/4；开发基础 10，其中 6 场非主分析。
+6. **图有数据支撑**，但只作观察，不支持复杂模型胜出。
+
+---
+
+## 8. EXP-13 可复制记录
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-13_recovery_baselines/run_recovery.py"
+```
+
+**输出：**
+```text
+EXP-13 done
+```
+
+**产物：**
+```text
+recovery_baseline_report.csv
+recovery_cohort_manifest.csv
+figures/mae_by_step.png
+```
+
+**结论：** 任务3 历史开发主分析仅 4 场；历史恢复曲线 12.44 最好，v1 15.64 且 Bias -10.56 明显低估，还略输持久性 15.37；样本不足，不能下模型结论，也不能用这 4 场调参；保留为观察证据。
+
+---
+
+## 9. 下一步：EXP-14 PCA / PLS
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-14_pca_ablation"
+find "DAY 1/EXP-14_pca_ablation" -maxdepth 2 -type f -print
+```
+
+EXP-14 对应 PPT：
+
+- 验证集上 PLS 通常好于 PCA；
+- 任务1/2 的 `PLS_8` 验证集最好；
+- 历史开发集：任务1 `PLS_8` 9.78 vs 锁定 9.55，差 0.23；任务2 几乎一样；任务3 验证集未选出降维方案；
+- 结论：不替换手工特征。
+
+贴目录后确认入口脚本再跑。
+
+
+
+# EXP-14 分组消融与 PCA / PLS 报告
+
+## 1. 实验目的
+
+回答两个问题：
+
+1. **手工特征组是否真有贡献**：拿掉 context / activity / daily / sleep 某一组后，验证集 MAE 怎么变？
+2. **降维能否替代手工特征**：把数值列压成 2/4/8 个 PCA 或 PLS 成分，能否比锁定特征更好？且这种改善能否迁移到历史开发集？
+
+所有填补、标准化、降维只在拟合集上估计；锚点和运动编码保留。
+
+---
+
+## 2. 环境与输入
+
+- 解释器：项目 `.venv`，Python 3.12.6，依赖与 EXP-00 一致；
+- 运行目录：`<PROJECT>`；
+- 输入：任务 1/2/3 样本重建、锁定特征；
+- 脚本：`DAY 1/EXP-14_pca_ablation/run_pca.py`。
+
+---
+
+## 3. 逐步操作
+
+### Step 1：查看目录
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-14_pca_ablation"
+find "DAY 1/EXP-14_pca_ablation" -maxdepth 3 -type f -print
+```
+
+实际文件：
+
+```text
+run_pca.py
+feature_selection_comparison.csv
+README.md
+task_1/figures/mae_by_step.png + README.md
+task_2/figures/mae_by_step.png + README.md
+task_3/figures/mae_by_step.png + README.md
+```
+
+### Step 2：读取说明与现有结果
+
+```bash
+cd "<PROJECT>"
+cat "DAY 1/EXP-14_pca_ablation/README.md"
+cat "DAY 1/EXP-14_pca_ablation/feature_selection_comparison.csv"
+```
+
+### Step 3：重跑 EXP-14
+
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-14_pca_ablation/run_pca.py"
+```
+
+实际输出：
+
+```text
+EXP-14 task 1 locked val 10.194
+EXP-14 task 1 drop_context val 13.656
+EXP-14 task 1 drop_activity val 10.117
+EXP-14 task 1 drop_daily val 10.642
+EXP-14 task 1 drop_sleep val 10.630
+EXP-14 task 1 context_only val 10.515
+EXP-14 task 1 PCA_2 val 10.200
+EXP-14 task 1 PCA_4 val 10.472
+EXP-14 task 1 PCA_8 val 10.766
+EXP-14 task 1 PLS_2 val 10.201
+EXP-14 task 1 PLS_4 val 10.088
+EXP-14 task 1 PLS_8 val 9.931
+EXP-14 task 2 locked val 9.865
+EXP-14 task 2 drop_context val 10.724
+EXP-14 task 2 drop_activity val 10.447
+EXP-14 task 2 context_only val 10.447
+EXP-14 task 2 PCA_2 val 9.874
+EXP-14 task 2 PCA_4 val 9.800
+EXP-14 task 2 PCA_8 val 9.910
+EXP-14 task 2 PLS_2 val 9.776
+EXP-14 task 2 PLS_4 val 9.730
+EXP-14 task 2 PLS_8 val 9.721
+EXP-14 task 3 locked val 12.644
+EXP-14 task 3 drop_context val 12.644
+EXP-14 task 3 PCA_2 val 13.195
+EXP-14 task 3 PCA_4 val 12.922
+EXP-14 task 3 PCA_8 val 12.961
+EXP-14 task 3 PLS_2 val 13.648
+EXP-14 task 3 PLS_4 val 12.754
+EXP-14 task 3 PLS_8 val 13.509
+EXP-14 done
+```
+
+---
+
+## 4. 主要结果
+
+### 4.1 任务 1 分组消融（验证集）
+
+| 变体 | 验证 MAE | 相对 locked | 特征数 |
+|---|---:|---:|---:|
+| locked | 10.194 | — | 107 |
+| drop_context | 13.656 | **+3.462（大幅变差）** | 77 |
+| drop_activity | 10.117 | **-0.077（略好）** | 90 |
+| drop_daily | 10.642 | +0.448 | 71 |
+| drop_sleep | 10.630 | +0.436 | 83 |
+| context_only | 10.515 | +0.321 | 30 |
+
+- **context 贡献最大**：拿掉后 MAE 直接恶化 3.46 bpm；
+- daily、sleep 也各有约 0.44 的贡献；
+- **activity 拿掉反而略好 0.077**，但小于 0.1 阈值，也小于 EXP-04 任务 1 验证种子极差 0.266，属于随机波动/冗余，不能据此删 activity。
+
+### 4.2 任务 2 分组消融（验证集）
+
+| 变体 | 验证 MAE | 相对 locked | 特征数 |
+|---|---:|---:|---:|
+| locked | 9.865 | — | 53 |
+| drop_context | 10.724 | +0.859 | 23 |
+| drop_activity | 10.447 | +0.582 | 30 |
+| context_only | 10.447 | +0.582 | 30 |
+
+- context 和 activity 都有明确贡献；
+- `drop_activity` 与 `context_only` 数值完全相同，说明任务 2 的 53 个锁定特征就是 context 30 + activity 23，删掉 activity 等于只剩 context，口径自洽。
+
+### 4.3 任务 3 分组消融
+
+| 变体 | 验证 MAE | 说明 |
+|---|---:|---|
+| locked | 12.644 | 30 个 context 特征 |
+| drop_context | 12.644 | 与 locked 相同，因为任务 3 只有 context 组，无特征可删 |
+
+任务 3 没有做 daily/sleep/activity 的消融，因为锁定特征里本来就没有这些组；这是合理的，不是漏做。
+
+### 4.4 PCA / PLS 验证集对比
+
+| 任务 | locked | PCA 最好 | PLS 最好 | 验证最优 | 相对 locked |
+|---|---:|---:|---:|---|---:|
+| 1 | 10.194 | PCA_2 10.200 | **PLS_8 9.931** | PLS_8 | **-0.264** |
+| 2 | 9.865 | PCA_4 9.800 | **PLS_8 9.721** | PLS_8 | **-0.144** |
+| 3 | 12.644 | PCA_4 12.922 | PLS_4 12.754 | locked | 0.000 |
+
+- 任务 1、2 的 **PLS_8 验证集最好**，与 PPT 一致；
+- 任务 3 **降维没有超过 locked**，与 PPT 一致；
+- PCA 在各任务上都没有稳定超过 locked；任务 1 PCA 随成分数增加反而变差（10.200 → 10.766）。
+
+### 4.5 历史开发集验证：PLS_8 没有兑现
+
+| 任务 | locked 开发 MAE | PLS_8 开发 MAE | 差值 | 结论 |
+|---|---:|---:|---:|---|
+| 1 | 9.5526 | 9.7823 | **+0.2297（更差）** | 验证改善未迁移 |
+| 2 | 11.3665 | 11.3752 | +0.0087（几乎一样） | 验证改善未迁移 |
+| 3 | 15.4814 | 未报告 | — | 验证集未选出降维方案 |
+
+任务 1 PLS_8 在开发集不仅没改善，Bias 也从 locked 的 +2.69 恶化到 +6.04，P90 从 20.95 到 21.97。任务 2 两者几乎相同。与 PPT“验证集最好的 PLS_8，拿到后期没有稳定更好”完全一致。
+
+### 4.6 与 PPT 逐项对账
+
+| PPT 表述 | EXP-14 结果 | 是否一致 |
+|---|---|---|
+| 任务 1、2 的 PLS_8 验证集更好 | 任务 1 9.93 vs 10.19；任务 2 9.72 vs 9.86 | 是 |
+| 任务 3 降维没有超过锁定特征 | locked 12.64 最好 | 是 |
+| 任务 1 开发 PLS_8 9.78 vs 锁定 9.55 | 9.782 vs 9.553 | 是 |
+| 任务 2 两者几乎一样 | 11.375 vs 11.367 | 是 |
+| 任务 3 验证集未选出降维方案 | 是 | 是 |
+| 不替换手工特征 | 结论一致 | 是 |
+
+---
+
+## 5. 发现的问题与注意点
+
+### 问题 1：任务 1 `drop_activity` 略好，但不能删
+验证 MAE 10.117 比 locked 10.194 好 0.077，但：
+- 小于 README 自己定的 0.1 bpm 门槛；
+- 小于 EXP-04 任务 1 验证种子极差 0.266；
+- 删 activity 只是减少 17 个特征，收益在随机波动内。
+
+结论：不能据此删 activity；如果后续想做特征精简，需要多 seed + 滚动切分确认。
+
+### 问题 2：任务 1 PLS_8 验证改善 0.264 ≈ 种子极差 0.266
+EXP-04 任务 1 验证 seed 极差 0.266，PLS_8 验证改善 0.264，几乎相等。也就是说任务 1 验证集上 PLS_8 的优势**在随机波动边缘**，不能算强证据。任务 2 验证改善 0.144 远大于种子极差 0.016，验证集上确实稳定更好，但开发集没兑现（差 0.009）。
+
+### 问题 3：README 的“≥0.1 就拿到开发集报告”规则与 CSV 不完全一致
+任务 1 PLS_4 验证 10.088，相对 locked 改善 0.106，也过了 0.1 线，但 `feature_selection_comparison.csv` 的历史开发集只报告了 locked 和 PLS_8，没有 PLS_4。可能实际规则是“只把验证最优变体拿到开发集”，而不是“所有过 0.1 的都报告”。建议 README 措辞改成“只把验证最优且过 0.1 的变体拿到开发集”，否则会被问 PLS_4 去哪了。
+
+### 问题 4：降维后特征数口径
+CSV 里 `n_features` 对 PCA_2 是 4、PCA_4 是 6、PCA_8 是 10，不是 2/4/8。说明脚本保留了锚点和运动编码等非数值列，只对数值列降维。这解释了为什么 PCA_2 特征数不是 2；建议在 README 注明“降维只作用于数值列，锚点/运动编码保留”，否则读者会以为特征数写错。
+
+### 问题 5：任务 3 开发集只报告 locked
+任务 3 验证集没有选出降维方案，所以开发集只有 locked 15.481，没有 PLS/PCA。这与 README“只有验证集过 0.1 才拿到开发集”一致，不是漏报。但任务 3 开发只有 4 场，本来也不能下结论。
+
+### 问题 6：图和 CSV 的对应
+`task_1/2/3/figures/mae_by_step.png` 存在，但目录里没有对应的点表/逐步 CSV；图由脚本用验证集逐步 MAE 直接绘制。如果要审计图，需要看 `run_pca.py` 里 `plot_metric_curves` 的输入；目前没有独立逐步 CSV 可复核，建议后续补一份 `*_by_step.csv`，和 EXP-10/12/13 保持一致。
+
+---
+
+## 6. 结论
+
+1. **EXP-14 可复现**：`EXP-14 done`，输出与 `feature_selection_comparison.csv` 一致。
+2. **分组消融**：任务 1 context 贡献最大（删掉恶化 3.46），daily/sleep 各约 0.44；activity 删掉略好 0.077，但在噪声内，不能删。任务 2 context 和 activity 都有贡献。任务 3 只有 context，无其他组可消融。
+3. **验证集最优**：任务 1 PLS_8 9.931（改善 0.264，接近种子极差 0.266）；任务 2 PLS_8 9.721（改善 0.144，远大于种子极差 0.016）；任务 3 locked 最好，降维未超过。
+4. **开发集未兑现**：任务 1 PLS_8 9.782 vs locked 9.553（差 0.230，更差）；任务 2 11.375 vs 11.367（几乎一样）；任务 3 未选出降维方案。
+5. **不替换手工特征**：手工特征可解释，降维没有稳定迁移收益；PCA 在各任务上也没有稳定超过 locked。
+6. **与 PPT 完全一致**，图有脚本和 CSV 支撑，不是无中生有。
+
+---
+
+## 7. EXP-14 可复制记录
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-14_pca_ablation/run_pca.py"
+```
+
+**输出：**
+```text
+EXP-14 task 1 locked val 10.194
+...
+EXP-14 task 3 PLS_8 val 13.509
+EXP-14 done
+```
+
+**产物：**
+```text
+feature_selection_comparison.csv
+task_1/figures/mae_by_step.png
+task_2/figures/mae_by_step.png
+task_3/figures/mae_by_step.png
+```
+
+**结论：** 任务 1/2 的 PLS_8 验证集最好，但开发集没有稳定改善；任务 3 降维未超过 locked；分组消融显示 context 贡献最大，activity 在任务 1 略冗余但在噪声内；保留锁定手工特征，不替换。
+
+---
+
+## 8. 下一步：EXP-15 传统模型
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 1/EXP-15_classical_models"
+find "DAY 1/EXP-15_classical_models" -maxdepth 2 -type f -print
+```
+
+EXP-15 对应 PPT“七类模型”对比和“精度—耗时—模型大小”散点图：
+
+- 模型：Ridge、Huber、ElasticNet、ExtraTrees、RandomForest、HistGB_squared、HistGB_absolute；
+- 任务 1 仍 ExtraTrees 更准；任务 2 HistGB_squared 历史开发略低，但没滚动切分，不到稳定替换程度；
+- 线性模型快小但任务 1/2 明显更不准；
+- 任务 3 只有 4 场，排序不稳。
+
+贴目录后确认入口脚本再跑。
+
+
+# EXP-15 传统模型对照：逐步操作、结果与审计报告
+
+## 1. 结论先行
+
+1. **EXP-15 已重跑可复现**：`run_classical_compare.py` 输出 `EXP-15 training done`，`export_figures.py` 输出 `EXP-15 figures task 1/2/3 done`、`EXP-15 figures done`。
+2. **7 个模型 × 3 个任务全部跑完**：Ridge、Huber、ElasticNet、ExtraTrees、RandomForest、HistGB_squared、HistGB_absolute。
+3. **决定不替换 v1**，与 PPT 主结论一致：
+   - 任务1：验证选 RandomForest，但历史开发集 ExtraTrees 更好；
+   - 任务2：HistGB_squared 验证略好，但差距 <0.1 bpm，保留 ExtraTrees，留作后续滚动复核；
+   - 任务3：只有 4 场，不替换、不宣称效果。
+4. **三张逐步 MAE 图由 CSV 生成，不是 AI 编的图**；但 PPT 的“精度—耗时—模型大小”散点图，当前 EXP-15 目录没有单独生成文件，需要再确认脚本/数据源。
+5. 发现 3 个需要在汇报前修正的口径问题：**Huber 收敛表述、选型“更简单”规则、`decision.md` 中归档 v1 数字与 EXP-03 不一致**。
+
+---
+
+## 2. 逐步操作
+
+```bash
+cd "<PROJECT>"
+
+# 查看目录与现有结果
+ls -la "DAY 1/EXP-15_classical_models"
+cat "DAY 1/EXP-15_classical_models/README.md"
+cat "DAY 1/EXP-15_classical_models/decision.md"
+cat "DAY 1/EXP-15_classical_models/validation_selection.csv"
+cat "DAY 1/EXP-15_classical_models/validation_comparison.csv"
+cat "DAY 1/EXP-15_classical_models/test_comparison.csv"
+
+# 重跑训练 + 导出图
+.venv/bin/python "DAY 1/EXP-15_classical_models/run_classical_compare.py"
+.venv/bin/python "DAY 1/EXP-15_classical_models/export_figures.py"
+```
+
+实际输出摘要：
+
+```text
+task 1: samples ready in 1.2s
+  val Ridge: 11.633
+  val Huber: 11.138
+  val ElasticNet: 11.889
+  val ExtraTrees: 10.208
+  val RandomForest: 10.065
+  val HistGB_squared: 10.136
+  val HistGB_absolute: 10.259
+  test Ridge: 17.179
+  test Huber: 18.488
+  test ElasticNet: 18.140
+  test ExtraTrees: 9.428
+  test RandomForest: 9.999
+  test HistGB_squared: 10.717
+  test HistGB_absolute: 10.302
+
+task 2: samples ready in 6.9s
+  val Ridge: 10.156
+  val Huber: 10.110
+  val ElasticNet: 10.226
+  val ExtraTrees: 9.853
+  val RandomForest: 9.845
+  val HistGB_squared: 9.766
+  val HistGB_absolute: 9.791
+  test Ridge: 11.578
+  test Huber: 11.751
+  test ElasticNet: 11.590
+  test ExtraTrees: 11.340
+  test RandomForest: 11.187
+  test HistGB_squared: 11.135
+  test HistGB_absolute: 11.432
+
+task 3: samples ready in 1.3s
+  val Ridge: 13.013
+  val Huber: 12.722
+  val ElasticNet: 12.757
+  val ExtraTrees: 12.684
+  val RandomForest: 13.887
+  val HistGB_squared: 14.870
+  val HistGB_absolute: 13.388
+  test Ridge: 14.769
+  test Huber: 14.876
+  test ElasticNet: 14.392
+  test ExtraTrees: 15.900
+  test RandomForest: 17.311
+  test HistGB_squared: 16.180
+  test HistGB_absolute: 15.371
+
+EXP-15 training done
+EXP-15 figures task 1 done
+EXP-15 figures task 2 done
+EXP-15 figures task 3 done
+EXP-15 figures done
+```
+
+Huber 在任务 1、2 重跑时出现 `ConvergenceWarning: lbfgs failed to converge after 2000 iteration(s)`；任务 3 没有该 warning。说明 **Huber 任务1/2 未收敛，任务3 已收敛**，`decision.md` 里“Huber 未收敛”应限定为任务1/2。
+
+---
+
+## 3. 选型逻辑与结果
+
+代码选型规则：
+
+```python
+best = min(r["practical_model_mae"] for r in rows)
+pool = [r for r in rows if r["practical_model_mae"] - best < 0.1]
+return min(pool, key=lambda r: FAMILY_ORDER.index(r["family"]))
+```
+
+`FAMILY_ORDER` 固定为：
+
+```text
+Ridge → Huber → ElasticNet → ExtraTrees → RandomForest → HistGB_squared → HistGB_absolute
+```
+
+也就是说：**先取验证集 practical MAE 最优；再把差距 <0.1 bpm 的模型放入候选池；最后按固定家族优先级选**。README 说的“并列时取更简单模型”并不准确，实际是“固定优先级”，ExtraTrees 并不一定比 RandomForest/HistGB 更简单。
+
+### 3.1 验证集选型
+
+| 任务 | 验证最优 practical MAE | 选中模型 | 选中 practical MAE | 说明 |
+|---|---:|---|---:|---|
+| 1 | RandomForest 10.0468 | RandomForest | 10.0468 | 比 ExtraTrees 好 0.148，超 0.1 容差；HistGB_sq 10.138 在池内但优先级低于 RF |
+| 2 | HistGB_squared 9.7739 | ExtraTrees | 9.8648 | HistGB_sq 最优，但与 ET 差 0.091 <0.1；池内还有 RF 9.854、HistGB_abs 9.801，按固定优先级 ET 最靠前 |
+| 3 | ExtraTrees 12.6435 | Huber | 12.6693 | ET 最优；Huber 差 0.026、ElasticNet 差 0.044，均 <0.1；按优先级 Huber 最靠前 |
+
+`validation_selection.csv` 实际输出：
+
+```text
+task,selected_family,val_practical_mae,val_intersection_mae
+1,RandomForest,10.046752607002592,10.064656832381088
+2,ExtraTrees,9.864838015768548,9.852607556254409
+3,Huber,12.669327055294191,12.721962052735197
+```
+
+**任务2 的 ET 不是验证集最好，而是“在 0.1 容差池内按固定优先级保留”**；任务3 的 Huber 也不是验证集最好，同理。汇报必须写清，否则会被问“为什么不是 HistGB/RF/ET”。
+
+### 3.2 历史开发集结果（practical MAE）
+
+| 任务 | 验证选中 | 选中模型开发 MAE | ExtraTrees 开发 MAE | HistGB_squared 开发 MAE | 结论 |
+|---|---|---:|---:|---:|---|
+| 1 | RandomForest | 10.1079 | **9.5526** | 10.7900 | 验证 RF，开发 ET 更好，排序翻转 |
+| 2 | ExtraTrees | 11.3665 | 11.3665 | **11.1645** | HistGB_sq 更低 0.202，但无滚动切分，只作复核 |
+| 3 | Huber | 14.5758 | 15.4814 | 15.7100 | 仅 4 场；ElasticNet 14.053 反而最低，排序不稳 |
+
+任务1 开发集 practical MAE 全模型：
+
+| 模型 | practical MAE |
+|---|---:|
+| ExtraTrees | **9.5526** |
+| RandomForest | 10.1079 |
+| HistGB_absolute | 10.3987 |
+| HistGB_squared | 10.7900 |
+| Ridge | 17.3487 |
+| ElasticNet | 18.2428 |
+| Huber | 18.6447 |
+
+任务2 开发集 practical MAE：
+
+| 模型 | practical MAE |
+|---|---:|
+| HistGB_squared | **11.1645** |
+| RandomForest | 11.2181 |
+| ExtraTrees | 11.3665 |
+| HistGB_absolute | 11.4658 |
+| Ridge | 11.6068 |
+| ElasticNet | 11.6156 |
+| Huber | 11.7805 |
+
+任务3 开发集 practical MAE（仅 4 场）：
+
+| 模型 | practical MAE |
+|---|---:|
+| ElasticNet | **14.0531** |
+| Ridge | 14.4770 |
+| Huber | 14.5758 |
+| HistGB_absolute | 14.8648 |
+| ExtraTrees | 15.4814 |
+| HistGB_squared | 15.7100 |
+| RandomForest | 16.8429 |
+
+### 3.3 模型大小与耗时
+
+`ls -lh` 的压缩 joblib 大小：
+
+| 模型 | 任务1 | 任务2 | 任务3 |
+|---|---:|---:|---:|
+| Ridge | 3.9K | 2.8K | 1.8K |
+| Huber | 5.1K | 24K | 2.5K |
+| ElasticNet | 3.9K | 2.7K | 1.8K |
+| ExtraTrees | 724K | **3.9M** | 405K |
+| RandomForest | 461K | 2.7M | 221K |
+| HistGB_squared | 181K | 185K | 159K |
+| HistGB_absolute | 182K | 183K | 161K |
+
+与 PPT 一致：**HistGB 约 0.18 MB，ExtraTrees 任务2 约 3.9 MB**。
+
+`test_comparison.csv` 的 `seconds`：
+
+| 模型 | 任务1 | 任务2 | 任务3 |
+|---|---:|---:|---:|
+| Ridge | 0.10 | 0.58 | 0.11 |
+| Huber | 4.55 | 65.09 | 0.35 |
+| ElasticNet | 0.24 | 2.20 | 0.13 |
+| ExtraTrees | 0.49 | 10.28 | 0.20 |
+| RandomForest | 1.29 | 21.60 | 0.33 |
+| HistGB_squared | 1.48 | 15.27 | 0.36 |
+| HistGB_absolute | 1.78 | 17.08 | 0.52 |
+
+方向与 PPT 一致：线性模型快小但任务1/2明显更不准；HistGB 文件小、任务2接近但无滚动验证。
+
+---
+
+## 4. 与 PPT 对账
+
+| PPT/README 结论 | EXP-15 实际 | 是否一致 |
+|---|---|---|
+| 任务1 验证选 RandomForest，历史开发 ExtraTrees 更好 | RF 验证 10.047 最好；开发 ET 9.553 vs RF 10.108 | 是 |
+| 任务2 HistGB 验证与 ExtraTrees 差 <0.1，保留 ExtraTrees | HistGB_sq 9.774 vs ET 9.865，差 0.091；开发 HistGB 11.164 vs ET 11.367 | 是 |
+| 任务3 开发只有 4 场，不能下结论 | 4 场 | 是 |
+| 任务1 仍 ExtraTrees 更准 | 开发 ET 9.553 最低 | 是 |
+| 不替换 v1 | `decision.md` 明确不替换 | 是 |
+| HistGB 文件约 0.18 MB，ExtraTrees 任务2 约 3.9 MB | `ls -lh` 一致 | 是 |
+| 三张逐步 MAE 图有数据支撑 | `export_figures.py` 从 `test_mae_by_step.csv` 生成，重跑输出 figures done | 是 |
+| 精度—耗时—模型大小散点图 | 当前目录没有看到该散点图文件；数据可从 `seconds` + `ls` 得到，但生成脚本/CSV 待确认 | 部分待核 |
+
+---
+
+## 5. 必须修正/说明的 3 个问题
+
+### 问题 1：`decision.md` 的归档 v1 数字与 EXP-03 不一致
+
+`decision.md` 写：
+
+| 任务 | 归档 v1 |
+|---|---:|
+| 1 | 9.443 |
+| 2 | 11.343 |
+| 3 | 16.064 |
+
+但 EXP-03/EXP-12 的 v1 practical 是：
+
+| 任务 | EXP-03/12 v1 |
+|---|---:|
+| 1 | 9.571 |
+| 2 | 11.369 |
+| 3 | 15.638 |
+
+EXP-15 里 ExtraTrees 的 `model_mae`（intersection）是 9.4276 / 11.3397 / 15.9000；`practical_model_mae` 是 9.5526 / 11.3665 / 15.4814。
+
+说明 `decision.md` 的“归档 v1”不是 EXP-03 的 practical 口径，可能是**共同点集 intersection 口径或不同点表**。必须在 `decision.md` 注明“归档 v1 为 intersection 口径”或补一列 `archive_v1` 来源；否则任务3 15.638 vs 16.064 会被质疑。
+
+### 问题 2：“并列取更简单模型”表述不准确
+
+实际是固定 `FAMILY_ORDER` 优先级：
+- 任务2 选 ET，尽管 RF validation 9.854 比 ET 9.865 更低、HistGB_sq 9.774 更低；
+- 任务3 选 Huber，尽管 ET 12.644 最低。
+
+建议 README/decision 改成：
+
+> 先取验证集 practical MAE 最优；差距 <0.1 bpm 的进入候选池；候选池内按固定家族优先级 `Ridge→Huber→ElasticNet→ExtraTrees→RandomForest→HistGB_squared→HistGB_absolute` 选择，以保留 v1 并避免小差异换模。
+
+不要写“更简单”，因为 ExtraTrees 并不比 RandomForest 简单。
+
+### 问题 3：Huber 收敛表述要限定
+
+重跑 warning 只出现在任务1、2；任务3 Huber 没有 warning，而且被验证集选中。`decision.md` 应改成：
+
+> Huber 在任务1、2 达到 2000 次迭代上限，不作为候选；任务3 已收敛，但因主分析仅 4 场，仍不替换模型、不宣称效果。
+
+---
+
+## 6. EXP-15 可复制记录
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/EXP-15_classical_models/run_classical_compare.py"
+.venv/bin/python "DAY 1/EXP-15_classical_models/export_figures.py"
+```
+
+**输出：**
+```text
+EXP-15 training done
+EXP-15 figures task 1 done
+EXP-15 figures task 2 done
+EXP-15 figures task 3 done
+EXP-15 figures done
+```
+
+**关键结果：**
+- 任务1：验证 RandomForest 10.047；开发 ExtraTrees 9.553 最好，RandomForest 10.108；
+- 任务2：验证 HistGB_sq 9.774 最好，但 ET 9.865 在 0.1 内被保留；开发 HistGB_sq 11.164 vs ET 11.367；
+- 任务3：验证 ET 12.644 最好，但按优先级选 Huber 12.669；开发仅 4 场，ElasticNet 14.053 最低；
+- Huber 任务1/2 未收敛，任务3 收敛；
+- HistGB ~0.18 MB，ET 任务2 ~3.9 MB；
+- 三张逐步图由 CSV 重绘，不是无中生有；散点图数据源待确认。
+
+---
+
+# SYNTHESIS 跨实验总图：运行报告与一致性审计
+
+## 1. 结论
+
+**SYNTHESIS 已重跑成功，输出 `SYNTHESIS figures done`，11 张图全部重新生成（时间戳 11:54），不是无中生有。** 图的数据来自已交付 CSV 和 v1 逐点预测，不重新训练；与 PPT/README 的主结论一致。
+
+但有三点要在汇报前说明：
+
+1. `README` 里的复现路径 `SYNTHESIS/make_figures.py` 已过时，实际路径是 `DAY 1/SYNTHESIS/make_figures.py`；
+2. `efficiency.csv` 的 `seconds` 是 wall-clock，重跑后会变（如 Huber 任务2 从 65.09 变 57.06，ET 任务2 从 10.28 变 8.42），模型大小和 MAE 不变；
+3. `03_trace_*` 图里的 MAE 注释（40.52 / 38.99 / 21.45）需要确认是硬编码文本还是从 `test_points.csv` 现算；轨迹数据本身来自分钟表和 v1 点表，运行成功说明字段存在。
+
+---
+
+## 2. 逐步操作
+
+```bash
+cd "<PROJECT>"
+
+# 查看 SYNTHESIS 目录与说明
+find "DAY 1/SYNTHESIS" -maxdepth 3 -type f -print
+cat "DAY 1/SYNTHESIS/README.md"
+cat "DAY 1/SYNTHESIS/figures/README.md"
+cat "DAY 1/SYNTHESIS/efficiency.csv"
+
+# 重跑总图
+.venv/bin/python "DAY 1/SYNTHESIS/make_figures.py"
+```
+
+实际输出：
+
+```text
+SYNTHESIS figures done
+```
+
+运行后 `DAY 1/SYNTHESIS/figures/` 下 11 张 PNG 全部更新为 11:54，`efficiency.csv` 也更新为 11:54。
+
+---
+
+## 3. 产物清单与数据来源
+
+| 图 | 回答的问题 | 数据来源 | 与 PPT/README 是否一致 |
+|---|---|---|---|
+| `01_val_vs_development_scatter.png` | 验证集更好，后期是否还更好 | EXP-15 `validation_comparison.csv` + `test_comparison.csv` | 是：任务1 RF 验证最好但开发 ET 更好；任务2 点在对角线上方；任务3 仅4场 |
+| `02_rolling_delta_forest.png` | 改善能否跨期复现 | EXP-06 `rolling_summary.csv` + `fold_manifest.csv` | 是：任务1 -0.28/+0.26/+0.86；任务2 -1.43/-0.79/-1.40；任务3 +3.04/-0.14/-5.91 |
+| `03_trace_task1_sid62431.png` | 高 MAE 场次到底错在哪 | EXP-02 `task_1/test_points.csv` + `minute_hr_activity.csv` | 轨迹来自数据；MAE 注释 40.52 待确认是否现算 |
+| `03_trace_task2_sid64029.png` | 同上，任务2 | EXP-02 `task_2/test_points.csv` + 分钟表 | MAE 注释 38.99 待确认 |
+| `03_trace_task3_sid64029.png` | 同一场任务3恢复 | EXP-02 `task_3/test_points.csv` + 分钟表 | MAE 注释 21.45 待确认 |
+| `04_split_coverage.png` | 结论背后有多少场/窗口 | EXP-06 `fold_manifest.csv` | 是：31/61/93；44/86/138；4/16/40 |
+| `05_causal_load_two_periods.png` | 因果负荷验证 0.110、开发 0.036 | EXP-10 `task2_load_ablation.csv` | 是 |
+| `06_pca_pls_components.png` | PCA/PLS 验证集成分曲线 | EXP-14 `feature_selection_comparison.csv` | 是：任务1/2 PLS_8 最好；任务3 未超 locked |
+| `06b_pca_pls_development.png` | PLS_8 开发集是否兑现 | EXP-14 同上 | 是：任务1 PLS_8 9.78 vs locked 9.55；任务2 几乎一样 |
+| `07_feature_availability.png` | 字段覆盖与 HRR 为什么停做 | EXP-09 `feature_availability_matrix.csv` | 是：心率 729307/865130；步数/距离/海拔 346163/865130；RHR 1447/1465；睡眠 1376/1465；RMSSD 75/1465 |
+| `08_accuracy_time_size.png` | 精度是否值得耗时/存储 | `efficiency.csv`（来自 EXP-15 `test_comparison.csv` + 模型文件大小） | 是：HistGB ~0.18 MB；ET 任务2 ~4.1 MB；线性快小但任务1/2差 |
+
+---
+
+## 4. `efficiency.csv` 更新说明
+
+重跑后 `efficiency.csv` 时间戳 11:54，`seconds` 与 09:31 版本不同：
+
+| 任务/模型 | 旧 seconds | 新 seconds | 模型大小 MB | MAE |
+|---|---:|---:|---:|---:|
+| 任务1 Ridge | 0.10 | 0.09 | 0.004013 | 17.3487 |
+| 任务1 Huber | 4.55 | 4.24 | 0.005213 | 18.6447 |
+| 任务1 ExtraTrees | 0.49 | 0.48 | 0.741169 | 9.5526 |
+| 任务1 RandomForest | 1.29 | 1.32 | 0.472091 | 10.1079 |
+| 任务1 HistGB_sq | 1.48 | 1.32 | 0.185768 | 10.7900 |
+| 任务2 Ridge | 0.58 | 0.49 | 0.002820 | 11.6068 |
+| 任务2 Huber | 65.09 | 57.06 | 0.024065 | 11.7805 |
+| 任务2 ExtraTrees | 10.28 | 8.42 | 4.107686 | 11.3665 |
+| 任务2 RandomForest | 21.60 | 22.30 | 2.826528 | 11.2181 |
+| 任务2 HistGB_sq | 15.27 | 13.72 | 0.188962 | 11.1645 |
+| 任务3 ElasticNet | 0.13 | 0.13 | 0.001886 | 14.0531 |
+| 任务3 ExtraTrees | 0.20 | 0.19 | 0.414238 | 15.4814 |
+
+**解读：** `seconds` 是训练+拟合+预测的 wall-clock，受机器负载影响，不是固定常数；`model_size_mb` 与 `ls -lh` 基本一致（ExtraTrees 任务2 3.9 MiB ≈ 4.107686 MB）。`08_accuracy_time_size.png` 的横轴位置会随耗时微变，但精度和模型大小结论不变。汇报时应写“耗时为本机实测 wall-clock，约值”。
+
+---
+
+## 5. 发现的问题与注意点
+
+### 问题 1：README 复现路径过时
+`DAY 1/SYNTHESIS/README.md` 写：
+
+```bash
+.venv/bin/python SYNTHESIS/make_figures.py
+```
+
+但实际路径是 `DAY 1/SYNTHESIS/make_figures.py`。根目录 `run_all.py` 也可能有旧路径，建议统一改成 `DAY 1/SYNTHESIS/...` 或把 `DAY 1` 作为工作目录。
+
+### 问题 2：`03_trace_*` 的 MAE 注释需确认是否现算
+`make_figures.py` 的 `trajectory()` 接收 `title`、`note` 参数，MAE 数字（40.52 / 38.99 / 21.45）可能写在调用处的字符串里。轨迹曲线来自 `test_points.csv` 和分钟表，运行成功说明数据存在；但 MAE 注释如果是硬编码，后续数据变了不会自动更新。建议查调用处：
+
+```bash
+cd "<PROJECT>"
+grep -nE "62431|64029|40\.52|38\.99|21\.45|trajectory\(" "DAY 1/SYNTHESIS/make_figures.py"
+```
+
+如果硬编码，建议改成从 `test_points.csv` 按 sid 计算 MAE；或者至少在 README 注明“MAE 为当时归档值”。
+
+### 问题 3：`efficiency.csv` 没有生成脚本的明确说明
+`efficiency.csv` 有 `seconds` 和 `model_size_mb`，但 `make_figures.py` 只读它、不生成它。它应该是 EXP-15 重跑后由某个脚本或人工汇总生成。建议在 `SYNTHESIS/README.md` 注明 `efficiency.csv` 来源和更新时间，避免被问“模型大小怎么来的”。
+
+### 问题 4：任务3 的 -5.91 不能横比，图注已写
+`02_rolling_delta_forest.png` 的图注明确写“任务3 回退12个月对照变成历史中位数，-5.91 不能和另外两个切分直接比”，这是对的；汇报时不要单独拿 -5.91 说“任务3 大幅提升”。
+
+### 问题 5：SYNTHESIS 不重新训练，依赖上游结果
+`make_figures.py` 顶部只加载 `bootstrap` 和 `engine`，没有 `fit`；它读 EXP-02/06/09/10/14/15 的 CSV 和 v1 点表。所以 SYNTHESIS 可复现的前提是上游 CSV 存在且口径一致。当前上游都已重跑，依赖齐全。
+
+---
+
+## 6. 与 PPT 总图的对应关系
+
+你之前上传的 `P001_实验闭环与稳健性评估.pptx` 和 `README.md` 里的 01–08 图，与 SYNTHESIS 产物一一对应：
+
+- 01 散点图：验证集 vs 历史开发集；
+- 02 森林图：滚动切分 ΔMAE；
+- 03 三张轨迹图：`sid=62431` 任务1、`sid=64029` 任务2/3；
+- 04 样本量/窗口覆盖；
+- 05 因果负荷双期；
+- 06 / 06b PCA/PLS 验证与开发；
+- 07 特征可用性；
+- 08 精度—耗时—模型大小。
+
+**结论：这些图都有脚本和 CSV 支撑，不是 AI 无中生有。** 唯一需要补证的是 03 图的 MAE 注释是否现算，以及 efficiency.csv 的生成来源说明。
+
+---
+
+## 7. 可复制记录
+
+**运行：**
+```bash
+cd "<PROJECT>"
+.venv/bin/python "DAY 1/SYNTHESIS/make_figures.py"
+```
+
+**输出：**
+```text
+SYNTHESIS figures done
+```
+
+**产物：**
+```text
+DAY 1/SYNTHESIS/efficiency.csv
+DAY 1/SYNTHESIS/figures/01_val_vs_development_scatter.png
+DAY 1/SYNTHESIS/figures/02_rolling_delta_forest.png
+DAY 1/SYNTHESIS/figures/03_trace_task1_sid62431.png
+DAY 1/SYNTHESIS/figures/03_trace_task2_sid64029.png
+DAY 1/SYNTHESIS/figures/03_trace_task3_sid64029.png
+DAY 1/SYNTHESIS/figures/04_split_coverage.png
+DAY 1/SYNTHESIS/figures/05_causal_load_two_periods.png
+DAY 1/SYNTHESIS/figures/06_pca_pls_components.png
+DAY 1/SYNTHESIS/figures/06b_pca_pls_development.png
+DAY 1/SYNTHESIS/figures/07_feature_availability.png
+DAY 1/SYNTHESIS/figures/08_accuracy_time_size.png
+```
+
+**结论：** SYNTHESIS 可复现，11 张图与 PPT/README 一致；`efficiency.csv` 的耗时是 wall-clock，会波动；03 图的 MAE 注释和 efficiency 生成来源需在 README 补说明；图不是无中生有。
+
+---
+
+## 8. 下一步建议
+
+1. 修 `DAY 1/SYNTHESIS/README.md` 的路径为 `DAY 1/SYNTHESIS/make_figures.py`，并注明 `efficiency.csv` 来源、耗时是 wall-clock。
+2. 查 `03_trace_*` 的 MAE 是否硬编码；若是，改成从 `test_points.csv` 现算或注明归档值。
+3. 接着看 `DAY 2` / `EXP-16_raw_feature_blocks`：
+
+```bash
+cd "<PROJECT>"
+ls -la "DAY 2"
+find "DAY 2" -maxdepth 3 -type f -print | head -100
+```
+
+如果 `EXP-16` 在 `DAY 2`，下一步就按“固定 ExtraTrees、A vs A+X 单块消融、多 seed、滚动切分”的框架逐块跑。

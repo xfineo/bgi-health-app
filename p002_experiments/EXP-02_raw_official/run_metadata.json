@@ -1,0 +1,21 @@
+{
+  "experiment": "EXP-02_raw_official",
+  "reads_frozen_baseline": "/Users/gracelin/BGI copy/p002_experiments/EXP-01_raw_only/baseline_predictions.csv",
+  "official_supplement_used": true,
+  "official_is_web_metadata_not_user_track": true,
+  "main_label": "certificate net time in seconds; official distance does not rewrite labels",
+  "table_a": "same road full-marathon races, same labels, raw locked predictions vs official-date sensitivity",
+  "table_b": "function coverage for dates, cutoffs, checkpoints, TCX, cutoff buffer, checkpoint ETA",
+  "n_full_marathon_history_changed": 0,
+  "n_m1_predictions_changed": 0,
+  "m3_identifiable": false,
+  "target_split_uses_test_actual_time": false,
+  "target_split_target_source": "EXP-01 frozen M1 predicted net time for 深圳2026",
+  "in_race_mae_recomputed": false,
+  "limitations": [
+    "Official course information is retrieved from public race pages, not the athlete GPS track.",
+    "Function coverage is not an accuracy improvement.",
+    "Cutoff buffer and checkpoint ETA are enabled only as coverage in this experiment.",
+    "Shenzhen 2026 has no matched TCX, so in-race official functions cannot be scored on the final test race."
+  ]
+}

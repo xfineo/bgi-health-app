@@ -1,0 +1,15 @@
+{
+  "experiment": "EXP-20",
+  "status": "stopped_incomplete",
+  "trains_models": true,
+  "completed": false,
+  "exploratory": true,
+  "production_replacement": false,
+  "validation_checkpoints": 39,
+  "validation_checkpoints_by_task": {"1": 32, "2": 7, "3": 0},
+  "rolling_checkpoints": 0,
+  "expected_validation_checkpoints": 96,
+  "tree_count": {"1": 256, "2": 256, "3": 48},
+  "reason": "用户决定停止探索性穷举并归档；部分验证结果不构成组合结论。",
+  "archive": "../ARCHIVE/work_notes/EXP-20_partial_2026-12-24/EXP-20_exhaustive_exploratory"
+}

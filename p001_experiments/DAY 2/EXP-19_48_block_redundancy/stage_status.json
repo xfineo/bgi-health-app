@@ -1,0 +1,6 @@
+{
+  "experiment": "EXP-19_48",
+  "status": "completed",
+  "trains_models": false,
+  "reason": "没有过线块可做冗余诊断；任务 3 按协议不做组合诊断。"
+}

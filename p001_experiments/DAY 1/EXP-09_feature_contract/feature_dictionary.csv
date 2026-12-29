@@ -1,0 +1,336 @@
+﻿task,feature,group,in_locked_v1,as_of_rule,missing_rate_all,missing_rate_train,constant_missing_by_contract
+1,anchor,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,anchor_age,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hour_sin,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hour_cos,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,dow,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,weekend,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,daypart_0,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,daypart_1,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,daypart_2,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,daypart_3,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_mean_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0502092050209205,0.05172413793103448,False
+1,hr_sd_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.2301255230125523,0.22988505747126436,False
+1,hr_range_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0502092050209205,0.05172413793103448,False
+1,hr_coverage_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_slope_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.2301255230125523,0.22988505747126436,False
+1,hr_mean_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.012552301255230125,0.017241379310344827,False
+1,hr_sd_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.08786610878661087,0.08045977011494253,False
+1,hr_range_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.012552301255230125,0.017241379310344827,False
+1,hr_coverage_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_slope_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.08786610878661087,0.08045977011494253,False
+1,hr_mean_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_sd_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.008368200836820083,0.0,False
+1,hr_range_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_coverage_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_slope_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.008368200836820083,0.0,False
+1,hr_mean_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_sd_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_range_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_coverage_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,hr_slope_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+1,sport_code,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,steps_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.04602510460251046,0.04597701149425287,False
+1,steps_coverage_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,exercise_minutes_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,target_minutes_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,steps_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.012552301255230125,0.011494252873563218,False
+1,steps_coverage_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,exercise_minutes_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,target_minutes_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,steps_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,steps_coverage_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,exercise_minutes_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,target_minutes_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,steps_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,steps_coverage_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,exercise_minutes_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,target_minutes_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+1,sport_minutes_prev1d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,sport_minutes_prev1d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,sport_n_events_prev1d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,sport_n_events_prev1d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,steps_actual_prev1d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,steps_actual_prev1d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,active_hours_prev1d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,active_hours_prev1d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,intensity_midhigh_min_prev1d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+1,intensity_midhigh_min_prev1d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,rhr_median_prev1d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+1,rhr_median_prev1d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+1,sport_minutes_prev3d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,sport_minutes_prev3d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,sport_n_events_prev3d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,sport_n_events_prev3d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,steps_actual_prev3d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,steps_actual_prev3d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,active_hours_prev3d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,active_hours_prev3d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,intensity_midhigh_min_prev3d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+1,intensity_midhigh_min_prev3d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,rhr_median_prev3d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+1,rhr_median_prev3d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0041841004184100415,0.0,False
+1,sport_minutes_prev7d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,sport_minutes_prev7d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,sport_n_events_prev7d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,sport_n_events_prev7d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,steps_actual_prev7d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,steps_actual_prev7d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,active_hours_prev7d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,active_hours_prev7d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,intensity_midhigh_min_prev7d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+1,intensity_midhigh_min_prev7d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,rhr_median_prev7d,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+1,rhr_median_prev7d_n,daily,True,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.012552301255230125,0.005747126436781609,False
+1,sleep_dur_last,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_deep_last,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_rem_last,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_wakecnt_last,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_hours_since_wake,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_dur_same,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5062761506276151,0.4540229885057471,False
+1,sleep_deep_same,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5062761506276151,0.4540229885057471,False
+1,sleep_rem_same,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5062761506276151,0.4540229885057471,False
+1,sleep_wakecnt_same,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5062761506276151,0.4540229885057471,False
+1,sleep_dur_prev,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.03765690376569038,0.040229885057471264,False
+1,sleep_deep_prev,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.03765690376569038,0.040229885057471264,False
+1,sleep_rem_prev,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.03765690376569038,0.040229885057471264,False
+1,sleep_wakecnt_prev,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.03765690376569038,0.040229885057471264,False
+1,sleep_dur_mean3,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_deep_mean3,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_rem_mean3,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_dur_mean7,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_deep_mean7,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_rem_mean7,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_q_ok,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_q_rise_mismatch,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_q_fallasleep_mismatch,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_q_bed_mismatch,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+1,sleep_q_multi_device,sleep,True,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,anchor,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,anchor_age,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hour_sin,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hour_cos,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,dow,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,weekend,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,daypart_0,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,daypart_1,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,daypart_2,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,daypart_3,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_mean_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0005592841163310962,0.0004995004995004995,False
+2,hr_sd_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0076435495898583145,0.007742257742257742,False
+2,hr_range_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0005592841163310962,0.0004995004995004995,False
+2,hr_coverage_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_slope_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0076435495898583145,0.007742257742257742,False
+2,hr_mean_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.00018642803877703205,0.0,False
+2,hr_sd_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0014914243102162564,0.0014985014985014985,False
+2,hr_range_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.00018642803877703205,0.0,False
+2,hr_coverage_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_slope_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0014914243102162564,0.0014985014985014985,False
+2,hr_mean_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_sd_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.00018642803877703205,0.0,False
+2,hr_range_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_coverage_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_slope_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.00018642803877703205,0.0,False
+2,hr_mean_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_sd_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_range_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_coverage_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,hr_slope_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+2,sport_code,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,steps_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.015287099179716629,0.016483516483516484,False
+2,steps_coverage_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,exercise_minutes_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,target_minutes_3m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,steps_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.010439970171513796,0.011988011988011988,False
+2,steps_coverage_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,exercise_minutes_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,target_minutes_5m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,steps_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.00633855331841909,0.007242757242757243,False
+2,steps_coverage_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,exercise_minutes_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,target_minutes_10m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,steps_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0037285607755406414,0.004495504495504496,False
+2,steps_coverage_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,exercise_minutes_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,target_minutes_15m,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,elapsed_min,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,observed_same_code_minutes,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,same_hr_n,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+2,same_hr_mean,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.002609992542878449,0.0027472527472527475,False
+2,same_hr_sd,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.07065622669649516,0.07192807192807193,False
+2,same_hr_range,activity,True,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.002609992542878449,0.0027472527472527475,False
+2,sport_minutes_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,sport_minutes_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,sport_n_events_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,sport_n_events_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,steps_actual_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,steps_actual_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,active_hours_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,active_hours_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,intensity_midhigh_min_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+2,intensity_midhigh_min_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,rhr_median_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+2,rhr_median_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0022371364653243847,0.0,False
+2,sport_minutes_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,sport_minutes_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,sport_n_events_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,sport_n_events_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,steps_actual_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,steps_actual_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,active_hours_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,active_hours_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,intensity_midhigh_min_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+2,intensity_midhigh_min_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,rhr_median_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+2,rhr_median_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00727069351230425,0.003996003996003996,False
+2,sport_minutes_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,sport_minutes_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,sport_n_events_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,sport_n_events_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,steps_actual_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,steps_actual_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,active_hours_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,active_hours_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,intensity_midhigh_min_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+2,intensity_midhigh_min_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,rhr_median_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+2,rhr_median_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.01435495898583147,0.00974025974025974,False
+2,sleep_dur_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_deep_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_rem_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_wakecnt_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_hours_since_wake,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_dur_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.48396718866517524,0.4318181818181818,False
+2,sleep_deep_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.48396718866517524,0.4318181818181818,False
+2,sleep_rem_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.48396718866517524,0.4318181818181818,False
+2,sleep_wakecnt_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.48396718866517524,0.4318181818181818,False
+2,sleep_dur_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.05275913497390008,0.03896103896103896,False
+2,sleep_deep_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.05275913497390008,0.03896103896103896,False
+2,sleep_rem_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.05275913497390008,0.03896103896103896,False
+2,sleep_wakecnt_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.05275913497390008,0.03896103896103896,False
+2,sleep_dur_mean3,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_deep_mean3,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_rem_mean3,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_dur_mean7,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_deep_mean7,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_rem_mean7,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_q_ok,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_q_rise_mismatch,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_q_fallasleep_mismatch,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_q_bed_mismatch,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+2,sleep_q_multi_device,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,anchor,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,anchor_age,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hour_sin,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hour_cos,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,dow,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,weekend,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,daypart_0,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,daypart_1,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,daypart_2,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,daypart_3,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_mean_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_sd_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.03431372549019608,0.040268456375838924,False
+3,hr_range_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_coverage_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_slope_3m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.03431372549019608,0.040268456375838924,False
+3,hr_mean_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_sd_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.014705882352941176,0.020134228187919462,False
+3,hr_range_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_coverage_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_slope_5m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.014705882352941176,0.020134228187919462,False
+3,hr_mean_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_sd_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_range_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_coverage_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_slope_10m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_mean_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_sd_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_range_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_coverage_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,hr_slope_15m,context,True,预测时刻的心率锚点、时刻和近 3/5/10/15 分钟心率统计。全部只用 c 及以前的分钟记录。,0.0,0.0,False
+3,sport_code,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,steps_3m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.004901960784313725,0.0,False
+3,steps_coverage_3m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,exercise_minutes_3m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,target_minutes_3m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,steps_5m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.004901960784313725,0.0,False
+3,steps_coverage_5m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,exercise_minutes_5m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,target_minutes_5m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,steps_10m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.004901960784313725,0.0,False
+3,steps_coverage_10m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,exercise_minutes_10m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,target_minutes_10m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,steps_15m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,steps_coverage_15m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,exercise_minutes_15m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,target_minutes_15m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,elapsed_min,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,observed_same_code_minutes,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,same_hr_n,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,same_hr_mean,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,same_hr_sd,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.5441176470588235,0.5100671140939598,False
+3,same_hr_range,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.0,0.0,False
+3,same_hr_tail_slope_5m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.5441176470588235,0.5100671140939598,False
+3,same_hr_tail_change_5m,activity,False,预测时刻的步数、运动分钟、同编码心率和已运动时长。任务 1 不含本场未来负荷。,0.5441176470588235,0.5100671140939598,False
+3,sport_minutes_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,sport_minutes_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,sport_n_events_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,sport_n_events_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,steps_actual_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,steps_actual_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,active_hours_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,active_hours_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,intensity_midhigh_min_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+3,intensity_midhigh_min_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,rhr_median_prev1d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+3,rhr_median_prev1d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.0,0.0,False
+3,sport_minutes_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,sport_minutes_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,sport_n_events_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,sport_n_events_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,steps_actual_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,steps_actual_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,active_hours_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,active_hours_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,intensity_midhigh_min_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+3,intensity_midhigh_min_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,rhr_median_prev3d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+3,rhr_median_prev3d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.00980392156862745,0.006711409395973154,False
+3,sport_minutes_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,sport_minutes_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,sport_n_events_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,sport_n_events_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,steps_actual_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,steps_actual_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,active_hours_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,active_hours_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,intensity_midhigh_min_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+3,intensity_midhigh_min_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,rhr_median_prev7d,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,1.0,1.0,True
+3,rhr_median_prev7d_n,daily,False,预测日前 1/3/7 天的日级背景。不含预测当日尚未结束的日汇总。,0.03431372549019608,0.006711409395973154,False
+3,sleep_dur_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_deep_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_rem_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_wakecnt_last,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_hours_since_wake,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_dur_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5441176470588235,0.5234899328859061,False
+3,sleep_deep_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5441176470588235,0.5234899328859061,False
+3,sleep_rem_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5441176470588235,0.5234899328859061,False
+3,sleep_wakecnt_same,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.5441176470588235,0.5234899328859061,False
+3,sleep_dur_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.04411764705882353,0.04697986577181208,False
+3,sleep_deep_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.04411764705882353,0.04697986577181208,False
+3,sleep_rem_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.04411764705882353,0.04697986577181208,False
+3,sleep_wakecnt_prev,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.04411764705882353,0.04697986577181208,False
+3,sleep_dur_mean3,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_deep_mean3,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_rem_mean3,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_dur_mean7,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_deep_mean7,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_rem_mean7,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_q_ok,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_q_rise_mismatch,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_q_fallasleep_mismatch,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_q_bed_mismatch,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False
+3,sleep_q_multi_device,sleep,False,起床时刻不晚于预测时刻的日表睡眠。共享 sleep_events.csv 不属于 P001，未使用。,0.0,0.0,False

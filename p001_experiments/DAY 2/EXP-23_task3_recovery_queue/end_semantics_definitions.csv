@@ -1,0 +1,5 @@
+﻿item,definition
+device_record_end,最后一次记录到目标运动编码的分钟，是设备推断边界，不是生理恢复完成时刻。
+prediction_cutoff,任务 3 在记录结束后开始预测；特征只能用结束及以前已观测信息。
+main_analysis_queue,test_ok/train_ok 主分析队列；历史开发主分析目前只有 4 场。
+quiet_15m_subgroup,结束后 15 分钟未再检出锻炼是回测亚组，不是主分析入选门槛。

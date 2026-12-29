@@ -1,0 +1,121 @@
+页数: 15
+部件清点: ppt/media/14, ppt/slideLayouts/22, ppt/slideMasters/2, ppt/slides/15
+
+── 第 1 页 ──
+  s1#p0 [TextBox 1]  P001  /  DAY 2 RESULTS & EVIDENCE
+  s1#p2 [TextBox 3]  DAY 2 全图集
+  s1#p3 [TextBox 4]  一页一图｜只收录当前结果图
+  s1#p4 [TextBox 5]  共 14 张当前图。归档旧 EXP-16 图不纳入本轮计数。
+  s1#p5 [TextBox 7]  图片均有对应绘图脚本｜2026-12-23
+
+── 第 2 页 ──
+  s2#p0 [TextBox 1]  全图集｜一页一图
+  s2#p1 [TextBox 2]  task1 curve gate
+  s2#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s2#p5 [TextBox 6]  02 / 15
+  s2#p6 [TextBox 8]  任务 1 原切分与滚动切分相对历史开练曲线。回退后模型不再领先。
+  s2#p7 [TextBox 9]  来源：EXP-22_task1_curve_gate/figures/task1_curve_gate.png
+
+── 第 3 页 ──
+  s3#p0 [TextBox 1]  全图集｜一页一图
+  s3#p1 [TextBox 2]  old task1 vs historical curve
+  s3#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s3#p5 [TextBox 6]  03 / 15
+  s3#p6 [TextBox 8]  归档旧 D 块在回退 12 个月仍差历史曲线 0.42 bpm，不能当成新 D 块证据。
+  s3#p7 [TextBox 9]  来源：EXP-22_task1_curve_gate/figures/old_task1_vs_historical_curve.png
+
+── 第 4 页 ──
+  s4#p0 [TextBox 1]  全图集｜一页一图
+  s4#p1 [TextBox 2]  recovery cohort sessions
+  s4#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s4#p5 [TextBox 6]  04 / 15
+  s4#p6 [TextBox 8]  任务 3 主分析场次为 149／15／4。历史开发主分析不足以支持调参。
+  s4#p7 [TextBox 9]  来源：EXP-23_task3_recovery_queue/figures/recovery_cohort_sessions.png
+
+── 第 5 页 ──
+  s5#p0 [TextBox 1]  全图集｜一页一图
+  s5#p1 [TextBox 2]  recovery end restart share
+  s5#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s5#p5 [TextBox 6]  05 / 15
+  s5#p6 [TextBox 8]  全部保留会话约 58% 在结束后 15 分钟内再次检出锻炼；主分析队列这一比例为 0。
+  s5#p7 [TextBox 9]  来源：EXP-23_task3_recovery_queue/figures/recovery_end_restart_share.png
+
+── 第 6 页 ──
+  s6#p0 [TextBox 1]  全图集｜一页一图
+  s6#p1 [TextBox 2]  block feature counts
+  s6#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s6#p5 [TextBox 6]  06 / 15
+  s6#p6 [TextBox 8]  新 A–E 训练候选列数为 32／37／12／51／133。列数多不等于有预测增量。
+  s6#p7 [TextBox 9]  来源：EXP-16_block_contract/figures/block_feature_counts.png
+
+── 第 7 页 ──
+  s7#p0 [TextBox 1]  全图集｜一页一图
+  s7#p1 [TextBox 2]  block train coverage
+  s7#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s7#p5 [TextBox 6]  07 / 15
+  s7#p6 [TextBox 8]  五块训练集覆盖中位数都很高。覆盖高只说明能构造，不说明值得整块训练。
+  s7#p7 [TextBox 9]  来源：EXP-16_block_contract/figures/block_train_coverage.png
+
+── 第 8 页 ──
+  s8#p0 [TextBox 1]  全图集｜一页一图
+  s8#p1 [TextBox 2]  diagnostic low coverage
+  s8#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s8#p5 [TextBox 6]  08 / 15
+  s8#p6 [TextBox 8]  血氧、压力、血压、体温和夜间 RMSSD 只作诊断，不进训练块。
+  s8#p7 [TextBox 9]  来源：EXP-16_block_contract/figures/diagnostic_low_coverage.png
+
+── 第 9 页 ──
+  s9#p0 [TextBox 1]  全图集｜一页一图
+  s9#p1 [TextBox 2]  block readiness
+  s9#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s9#p5 [TextBox 6]  09 / 15
+  s9#p6 [TextBox 8]  五块都达到至少 5 个训练候选列。契约通过后仍须先做 h=1 审计，再决定是否开训。
+  s9#p7 [TextBox 9]  来源：EXP-16_block_contract/figures/block_readiness.png
+
+── 第 10 页 ──
+  s10#p0 [TextBox 1]  全图集｜一页一图
+  s10#p1 [TextBox 2]  validation mlp comparison
+  s10#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s10#p5 [TextBox 6]  10 / 15
+  s10#p6 [TextBox 8]  验证集 ExtraTrees 9.782，同特征 MLP 10.030，序列 MLP 11.665。
+  s10#p7 [TextBox 9]  来源：EXP-21_sequence_models/figures/validation_mlp_comparison.png
+
+── 第 11 页 ──
+  s11#p0 [TextBox 1]  全图集｜一页一图
+  s11#p1 [TextBox 2]  historical development mlp comparison
+  s11#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s11#p5 [TextBox 6]  11 / 15
+  s11#p6 [TextBox 8]  历史开发 ExtraTrees 11.329，同特征 MLP 11.495，序列 MLP 13.146。
+  s11#p7 [TextBox 9]  来源：EXP-21_sequence_models/figures/historical_development_mlp_comparison.png
+
+── 第 12 页 ──
+  s12#p0 [TextBox 1]  全图集｜一页一图
+  s12#p1 [TextBox 2]  01 task1 curve gate
+  s12#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s12#p5 [TextBox 6]  12 / 15
+  s12#p6 [TextBox 8]  任务 1 仍必须对照历史开练曲线。原切分略好，跨期翻转。
+  s12#p7 [TextBox 9]  来源：SYNTHESIS/figures/01_task1_curve_gate.png
+
+── 第 13 页 ──
+  s13#p0 [TextBox 1]  全图集｜一页一图
+  s13#p1 [TextBox 2]  02 task3 main sessions
+  s13#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s13#p5 [TextBox 6]  13 / 15
+  s13#p6 [TextBox 8]  任务 3 主分析历史开发只有 4 场，不能据此给恢复模型排名。
+  s13#p7 [TextBox 9]  来源：SYNTHESIS/figures/02_task3_main_sessions.png
+
+── 第 14 页 ──
+  s14#p0 [TextBox 1]  全图集｜一页一图
+  s14#p1 [TextBox 2]  03 task2 block counts
+  s14#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s14#p5 [TextBox 6]  14 / 15
+  s14#p6 [TextBox 8]  任务 2 新 A–E 已构造，但还没有任何新块 MAE。
+  s14#p7 [TextBox 9]  来源：SYNTHESIS/figures/03_task2_block_counts.png
+
+── 第 15 页 ──
+  s15#p0 [TextBox 1]  全图集｜一页一图
+  s15#p1 [TextBox 2]  04 mlp negative result
+  s15#p4 [TextBox 5]  P001 DAY 2 图集｜2026-12-23
+  s15#p5 [TextBox 6]  15 / 15
+  s15#p6 [TextBox 8]  MLP 负结果保留。这只说明简单全连接不够，不能外推成所有序列模型无效。
+  s15#p7 [TextBox 9]  来源：SYNTHESIS/figures/04_mlp_negative_result.png

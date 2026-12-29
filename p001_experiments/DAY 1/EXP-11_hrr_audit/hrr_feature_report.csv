@@ -1,0 +1,6 @@
+﻿item,non_null,n,usable,note
+daily.rhr_median,1447,1465,True,日表覆盖高，可作为个人状态候选；v1 锁定列因缺少已验证 as-of 可用性而恒缺失，本轮不回填。
+minute.rest_bpm,28994,865130,False,"分母是 P001 分钟表 865,130 行口径，不能和 W001 覆盖横比。覆盖不足，不能直接当每分钟 HRR 分母。"
+HRmax,0,0,False,截至当前提供的数据与协议，未获得可靠 HRmax。扫描结果见 hrmax_column_scan.csv。未找到列不等于现实中不存在 HRmax。协议禁止默认 220-年龄。
+daily.night_rmssd_median,75,1465,False,覆盖过低，不进入模型。
+daily.rhr_max,1447,1465,False,扫描命中的是静息心率日最大值，不能当作 HRmax。

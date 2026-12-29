@@ -1,0 +1,28 @@
+﻿task,check,passed,detail
+1,daily_prev1d_excludes_current_day,True,matched 239/239 windows
+1,minute_windows_end_at_cutoff,True,"window slices use searchsorted(..., c, side='right')"
+1,no_future_minute_in_cutoff_slice,True,construction never indexes minutes after c
+1,new_features_do_not_reuse_locked_names,True,none
+1,locked_column_count,True,107 locked columns
+1,window_count,True,"239 windows, expected 239"
+1,train_windows_present,True,174 train windows
+2,daily_prev1d_excludes_current_day,True,matched 5364/5364 windows
+2,minute_windows_end_at_cutoff,True,"window slices use searchsorted(..., c, side='right')"
+2,no_future_minute_in_cutoff_slice,True,construction never indexes minutes after c
+2,new_features_do_not_reuse_locked_names,True,none
+2,locked_column_count,True,53 locked columns
+2,window_count,True,"5364 windows, expected 5364"
+2,train_windows_present,True,4004 train windows
+3,daily_prev1d_excludes_current_day,True,matched 204/204 windows
+3,minute_windows_end_at_cutoff,True,"window slices use searchsorted(..., c, side='right')"
+3,no_future_minute_in_cutoff_slice,True,construction never indexes minutes after c
+3,new_features_do_not_reuse_locked_names,True,none
+3,locked_column_count,True,30 locked columns
+3,window_count,True,"204 windows, expected 204"
+3,train_windows_present,True,149 train windows
+0,all_blocks_have_at_least_five_training_features,True,16
+0,asof_audit_all_passed,True,21/21 checks
+0,a_statistics_include_mean_median_sd,True,"distance/speed/stride/cadence/altitude/calorie/duration each include mean, median and sd"
+0,steps_source_frequency_encoded,True,"steps_source uses dominant-source frequency encoding, not raw device IDs"
+0,task3_uses_only_pre_end_5m_and_no_recovery_observations,True,task 3 uses 5m pre-end only; post-end recovery observations are zero at prediction cutoff
+0,no_training_in_this_experiment,True,EXP-16 only constructs and audits features

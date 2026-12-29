@@ -1,0 +1,3 @@
+﻿rule,passed,detail
+task1_new_block_must_beat_historical_curve,False,EXP-17 已训练新 A–E。任务 1 没有任何单块在三折历史开发上都优于历史开练曲线，不能只因为超过锁定 ExtraTrees 就过关。
+do_not_reuse_old_D_as_new_D,True,旧 EXP-16 D 是未用日级背景穷举结果，已归档。

@@ -1,0 +1,9 @@
+﻿event,split,actual_sec,m0_previous_sec,m1_median3_sec,m2_raw_ridge,m3_raw_plus_official_ridge
+九牛牧业·2025太原马拉松赛,initial_history_only,16255.0,15700.0,15700.0,,
+2025度小满西安马拉松赛,initial_history_only,16354.0,16255.0,15977.5,,
+桂林银行·2025桂林马拉松,development_forward,17525.0,16354.0,16255.0,,
+2026中缅瑞丽-木姐跨国马拉松,development_forward,16581.0,17525.0,16354.0,16886.859710434997,
+2026膳美师·宁波马拉松,development_forward,16345.0,16581.0,16581.0,15942.06499758435,
+2026中国银行武汉马拉松,development_forward,16413.0,16345.0,16581.0,15641.355771756007,
+2026烟台马拉松,development_forward,16102.0,16413.0,16413.0,16908.624527275286,
+2026荣耀深圳马拉松,final_forward_test,17521.0,16102.0,16345.0,17334.545178932112,

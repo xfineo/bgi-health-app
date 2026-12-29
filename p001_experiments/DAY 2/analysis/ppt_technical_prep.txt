@@ -1,0 +1,236 @@
+页数: 16
+部件清点: ppt/media/7, ppt/slideLayouts/22, ppt/slideMasters/2, ppt/slides/16
+
+── 第 1 页 ──
+  s1#p0 [TextBox 1]  P001  /  DAY 2 RESULTS & EVIDENCE
+  s1#p2 [TextBox 3]  DAY 2 实验闭环与证据边界
+  s1#p3 [TextBox 4]  设置｜已完成结果｜未训练项｜下一步
+  s1#p4 [TextBox 5]  契约先于训练。旧 A–E 与新 A–E 分开。任务 1／3 门槛先于任何新特征 MAE。
+  s1#p5 [TextBox 7]  EXP-16／21／22／23 已完成；EXP-17～20 未训练｜2026-12-23
+
+── 第 2 页 ──
+  s2#p0 [TextBox 1]  协议
+  s2#p1 [TextBox 2]  第二天必须继续遵守的比较口径
+  s2#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s2#p5 [TextBox 6]  02 / 16
+  s2#p6 {表格}  环节
+  s2#p7 {表格}  规则
+  s2#p8 {表格}  为什么重要
+  s2#p9 {表格}  特征版本
+  s2#p10 {表格}  新块只能加在锁定 X 上；旧 A–E 只作归档
+  s2#p11 {表格}  避免两套定义混读
+  s2#p12 {表格}  契约
+  s2#p13 {表格}  字段、单位、as-of、覆盖审计完才能训练
+  s2#p14 {表格}  防止未审计列进入模型
+  s2#p15 {表格}  任务 1
+  s2#p16 {表格}  必须继续对照历史开练曲线，h=1 也一样
+  s2#p17 {表格}  persistence 对开练前任务太弱
+  s2#p18 {表格}  任务 3
+  s2#p19 {表格}  主分析 4 场只描述，不选型
+  s2#p20 {表格}  队列和结束语义未解决
+  s2#p21 {表格}  指标
+  s2#p22 {表格}  30 步 MAE 之外必须报 h=1 和 h=1～5
+  s2#p23 {表格}  避免只优化平均曲线
+  s2#p24 {表格}  树数量
+  s2#p25 {表格}  任务 1／2 用 256 棵，任务 3 用 48 棵
+  s2#p26 {表格}  不能混用 Day 1 锁定设定
+  s2#p27 [TextBox 8]  来源：DAY 2 README 与 GLOSSARY。
+
+── 第 3 页 ──
+  s3#p0 [TextBox 1]  EXP-22
+  s3#p1 [TextBox 2]  任务 1 历史开练曲线门槛
+  s3#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s3#p5 [TextBox 6]  03 / 16
+  s3#p6 [TextBox 8]  图怎么看
+  s3#p7 [TextBox 9]  读取 Day 1 EXP-12／EXP-06 和归档旧 EXP-16，不重新训练。原切分 ΔMAE −0.28，回退 6／12 个月为 +0.26／+0.86。
+  s3#p9 [TextBox 11]  任务 1 还没有稳定方案。
+  s3#p10 [TextBox 12]  来源：EXP-22_task1_curve_gate
+
+── 第 4 页 ──
+  s4#p0 [TextBox 1]  EXP-23
+  s4#p1 [TextBox 2]  任务 3 恢复队列与结束语义
+  s4#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s4#p5 [TextBox 6]  04 / 16
+  s4#p6 [TextBox 8]  图怎么看
+  s4#p7 [TextBox 9]  主分析 149／15／4 场。设备记录结束是最后一次目标运动编码。历史开发被排除的 6 场全部在 15 分钟内再锻炼。
+  s4#p9 [TextBox 11]  先解决队列，不在 4 场上调参。
+  s4#p10 [TextBox 12]  来源：EXP-23_task3_recovery_queue
+
+── 第 5 页 ──
+  s5#p0 [TextBox 1]  EXP-16
+  s5#p1 [TextBox 2]  新 A–E 构造与 as-of 审计
+  s5#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s5#p5 [TextBox 6]  05 / 16
+  s5#p6 [TextBox 8]  图怎么看
+  s5#p7 [TextBox 9]  日前字段不含当天，分钟窗停在截点 c。rest_bpm 中位年龄约 75–86 分钟，只作诊断。E 块存在大量恒零列。
+  s5#p9 [TextBox 11]  可以准备消融，但还没有任何新块 MAE。
+  s5#p10 [TextBox 12]  来源：EXP-16_block_contract
+
+── 第 6 页 ──
+  s6#p0 [TextBox 1]  EXP-21
+  s6#p1 [TextBox 2]  任务 2 小规模神经基线
+  s6#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s6#p5 [TextBox 6]  06 / 16
+  s6#p6 [TextBox 8]  图怎么看
+  s6#p7 [TextBox 9]  同特征 MLP 和 30 分钟序列 MLP 都没有超过 ExtraTrees。本实验不是 TCN，也不是预训练模型。
+  s6#p9 [TextBox 11]  停止 MLP 扩模，不安装新的深度学习栈。
+  s6#p10 [TextBox 12]  来源：EXP-21_sequence_models
+
+── 第 7 页 ──
+  s7#p0 [TextBox 1]  待训练项
+  s7#p1 [TextBox 2]  EXP-17～20｜目录已建好，结果还没有
+  s7#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s7#p5 [TextBox 6]  07 / 16
+  s7#p6 {表格}  实验
+  s7#p7 {表格}  计划问题
+  s7#p8 {表格}  当前状态
+  s7#p9 {表格}  EXP-17
+  s7#p10 {表格}  单块加到完整 X 上有没有稳定增量
+  s7#p11 {表格}  未训练
+  s7#p12 {表格}  EXP-18
+  s7#p13 {表格}  过线块按验证改善贪心组合
+  s7#p14 {表格}  等待 EXP-17
+  s7#p15 {表格}  EXP-19
+  s7#p16 {表格}  增量是独立贡献还是替代旧特征
+  s7#p17 {表格}  等待 EXP-18；任务 3 不做
+  s7#p18 {表格}  EXP-20
+  s7#p19 {表格}  32 组合只作探索
+  s7#p20 {表格}  默认不跑
+  s7#p21 [TextBox 8]  开训前应先完成 h=1 差距审计，并同时规定任务 1 历史曲线门槛、任务 3 只报告、E 块先处理恒零列。
+  s7#p22 [TextBox 9]  来源：EXP-17～20 stage_status.json。
+
+── 第 8 页 ──
+  s8#p0 [TextBox 1]  归档
+  s8#p1 [TextBox 2]  旧 EXP-16 不能改写成新 A–E 的训练结果
+  s8#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s8#p5 [TextBox 6]  08 / 16
+  s8#p6 [TextBox 7]  旧 A–E 是心率动态、运动码、因果负荷、日背景、生理质量。新 A–E 是运动力学、设备质量、生理扩展、日背景扩展、缺失标记。32 组合穷举没有形成可替换 X 的稳定证据。
+  s8#p7 [TextBox 8]  任务 2 的 AE 验证改善没有在历史开发保住。任务 1 的旧 D 块即使局部更好，回退 12 个月仍差历史曲线。
+  s8#p8 [TextBox 9]  来源：ARCHIVE/EXP-16_old_AE_exhaustive_2026-12-23。
+
+── 第 9 页 ──
+  s9#p0 [TextBox 1]  h=1
+  s9#p1 [TextBox 2]  下一分钟必须从 30 步平均里拆出来
+  s9#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s9#p5 [TextBox 6]  09 / 16
+  s9#p6 {表格}  任务
+  s9#p7 {表格}  practical 模型／persistence
+  s9#p8 {表格}  intersection 模型／persistence
+  s9#p9 {表格}  主对照
+  s9#p10 {表格}  1
+  s9#p11 {表格}  12.66／18.14
+  s9#p12 {表格}  9.67／18.50
+  s9#p13 {表格}  历史开练曲线 11.78
+  s9#p14 {表格}  2
+  s9#p15 {表格}  8.26／8.30
+  s9#p16 {表格}  7.97／7.27
+  s9#p17 {表格}  persistence，同点集比较
+  s9#p18 {表格}  3
+  s9#p19 {表格}  9.73／9.25
+  s9#p20 {表格}  9.73／9.25
+  s9#p21 {表格}  只描述，4 场
+  s9#p22 [TextBox 8]  Day 2 现有实验没有重算这些数字。它们来自 Day 1 锁定预测，用来防止在没有差距证据时继续调参。
+  s9#p23 [TextBox 9]  来源：DAY 1 EXP-02／EXP-03。
+
+── 第 10 页 ──
+  s10#p0 [TextBox 1]  诊断
+  s10#p1 [TextBox 2]  低覆盖生理字段继续不进训练块
+  s10#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s10#p5 [TextBox 6]  10 / 16
+  s10#p6 [TextBox 8]  图怎么看
+  s10#p7 [TextBox 9]  血氧、压力、血压、体温、夜间 RMSSD 覆盖不足或年龄过大。日前 RHR 中位数作为新特征版本接入，不回填 v1 恒缺失列。
+  s10#p9 [TextBox 11]  覆盖不足的字段不能靠填补变成可用特征。
+  s10#p10 [TextBox 12]  来源：EXP-16 diagnostic tables
+
+── 第 11 页 ──
+  s11#p0 [TextBox 1]  综合
+  s11#p1 [TextBox 2]  MLP 负结果进入第二天总图
+  s11#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s11#p5 [TextBox 6]  11 / 16
+  s11#p6 [TextBox 8]  图怎么看
+  s11#p7 [TextBox 9]  综合图只读取已完成的门槛、契约和 MLP 结果。它不会假装 EXP-17～20 已经完成。
+  s11#p9 [TextBox 11]  没有训练结果的实验，不进入精度结论。
+  s11#p10 [TextBox 12]  来源：DAY 2 SYNTHESIS
+
+── 第 12 页 ──
+  s12#p0 [TextBox 1]  结论
+  s12#p1 [TextBox 2]  当前能回答什么，不能回答什么
+  s12#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s12#p5 [TextBox 6]  12 / 16
+  s12#p6 {表格}  问题
+  s12#p7 {表格}  回答
+  s12#p8 {表格}  边界
+  s12#p9 {表格}  新块合法吗？
+  s12#p10 {表格}  能构造
+  s12#p11 {表格}  没有 MAE
+  s12#p12 {表格}  MLP 更好吗？
+  s12#p13 {表格}  没有
+  s12#p14 {表格}  仅 seed=42，任务 2
+  s12#p15 {表格}  任务 1 解决了吗？
+  s12#p16 {表格}  没有
+  s12#p17 {表格}  跨期输给历史曲线
+  s12#p18 {表格}  任务 3 能建模吗？
+  s12#p19 {表格}  不能下结论
+  s12#p20 {表格}  4 场且结束语义未解决
+  s12#p21 {表格}  下一步先做什么？
+  s12#p22 {表格}  h=1 差距审计
+  s12#p23 {表格}  不是直接穷举新块
+  s12#p24 [TextBox 8]  来源：DAY 2 全部已完成实验。
+
+── 第 13 页 ──
+  s13#p0 [TextBox 1]  计划
+  s13#p1 [TextBox 2]  后续实验顺序
+  s13#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s13#p5 [TextBox 6]  13 / 16
+  s13#p6 {表格}  优先级
+  s13#p7 {表格}  实验
+  s13#p8 {表格}  通过条件
+  s13#p9 {表格}  P0
+  s13#p10 {表格}  零训练 h=1 差距表
+  s13#p11 {表格}  同点集、分任务、分切分，同时报 h=1～5 和 30 步
+  s13#p12 {表格}  P1
+  s13#p13 {表格}  EXP-17 单块消融
+  s13#p14 {表格}  验证改善 ≥0.1，多种子和滚动同向，任务 1 过历史曲线
+  s13#p15 {表格}  P2
+  s13#p16 {表格}  EXP-18／19
+  s13#p17 {表格}  只组合过线块，并检查是否替代旧特征
+  s13#p18 {表格}  P3
+  s13#p19 {表格}  小序列模型
+  s13#p20 {表格}  仅在简单方案仍有稳定缺口时进行
+  s13#p21 [TextBox 8]  达不到停止条件就停止，不靠扩大搜索拯救。
+  s13#p22 [TextBox 9]  来源：DAY 2 README 后续实验顺序。
+
+── 第 14 页 ──
+  s14#p0 [TextBox 1]  复现
+  s14#p1 [TextBox 2]  查看结果不需要重跑；默认流程不训练
+  s14#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s14#p5 [TextBox 6]  14 / 16
+  s14#p6 [TextBox 7]  在 p001_experiments/ 下运行： ⏎ .venv/bin/python "DAY 2/run_all.py" ⏎  ⏎ 该流程只做审计、门槛复核、契约构造、已有 MLP 结果核对和综合图。
+  s14#p7 [TextBox 8]  如确需单块消融，必须显式训练，并先满足契约、树数量、历史曲线门槛和 h=1 报告要求。
+  s14#p8 [TextBox 9]  来源：DAY 2/run_all.py。
+
+── 第 15 页 ──
+  s15#p0 [TextBox 1]  文件
+  s15#p1 [TextBox 2]  第二天汇报与结果位置
+  s15#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s15#p5 [TextBox 6]  15 / 16
+  s15#p6 {表格}  文件
+  s15#p7 {表格}  用途
+  s15#p8 {表格}  P001_DAY2_简易汇报.pptx
+  s15#p9 {表格}  给非实现读者看边界和下一步
+  s15#p10 {表格}  P001_DAY2_实验闭环.pptx
+  s15#p11 {表格}  给复核者看设置、口径和未训练项
+  s15#p12 {表格}  P001_DAY2_图集.pptx
+  s15#p13 {表格}  一页一图覆盖当前 14 张结果图
+  s15#p14 {表格}  各 EXP README／CSV／figures
+  s15#p15 {表格}  数字与图片的原始出处
+  s15#p16 [TextBox 8]  来源：DAY 2/REPORT。
+
+── 第 16 页 ──
+  s16#p0 [TextBox 1]  总决策
+  s16#p1 [TextBox 2]  第二天结束时的工程决策
+  s16#p4 [TextBox 5]  P001 DAY 2 实验闭环｜2026-12-23
+  s16#p5 [TextBox 6]  16 / 16
+  s16#p6 [TextBox 7]  主线不变：任务 2 锁定 ExtraTrees。 ⏎ 任务 1 未解决。 ⏎ 任务 3 不可判定。 ⏎ 新特征未证明有效。 ⏎ 神经扩模停止。 ⏎ 下一分钟问题回到 Day 1 逐点表先做审计。
+  s16#p7 [TextBox 8]  Day 2 的价值是把不能说的话说清楚。精度增益要等下一轮有口径的实验。
+  s16#p8 [TextBox 9]  来源：DAY 2 SYNTHESIS。

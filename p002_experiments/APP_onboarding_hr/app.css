@@ -1,0 +1,195 @@
+:root {
+  --bg: #f3efe6;
+  --ink: #1c1915;
+  --muted: #6d655b;
+  --line: #ddd4c6;
+  --card: #fffdf8;
+  --accent: #1f4d3a;
+  --accent-soft: #dce8e1;
+  --warn: #8a3b12;
+  --warn-soft: #f6e4d6;
+  --danger: #8d1f1f;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  background: #e7e0d2;
+  color: var(--ink);
+}
+
+.phone {
+  width: min(430px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.top, .screen, .bottom { padding: 20px 20px 0; }
+.bottom {
+  margin-top: auto;
+  padding: 16px 20px 24px;
+  display: flex;
+  gap: 10px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+h1 { margin: 0; font-size: 26px; line-height: 1.25; }
+h2 { margin: 0 0 8px; font-size: 22px; }
+.sub, .hint, .note { color: var(--muted); line-height: 1.5; }
+.sub { margin: 8px 0 16px; }
+.hint, .note { margin: 8px 0 0; font-size: 13px; }
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.progress span {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line);
+}
+.progress span.on { background: var(--accent); }
+
+.screen { flex: 1; padding-bottom: 12px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip, .sport, .ghost, .primary, .textbtn {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.chip, .sport {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: var(--ink);
+}
+.chip.on, .sport.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.sport { border-radius: 14px; text-align: left; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+}
+.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: 14px;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+label.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+input[type="number"], input[type="text"] {
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  font: inherit;
+  background: #fff;
+}
+
+.wheel-labels,
+.wheels {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr;
+  gap: 8px;
+}
+.wheel-labels {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.wheels {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 8px;
+  position: relative;
+}
+.wheel .item { cursor: pointer; }
+.wheels::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  height: 40px;
+  margin-top: -20px;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.wheel {
+  height: 200px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  position: relative;
+  z-index: 1;
+}
+.wheel::-webkit-scrollbar { display: none; }
+.wheel .pad, .wheel .item {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  color: var(--muted);
+}
+.wheel .item.on { color: var(--ink); font-weight: 650; }
+
+.primary, .ghost {
+  flex: 1;
+  height: 48px;
+  border-radius: 14px;
+}
+.primary { background: var(--accent); color: #fff; }
+.primary:disabled { opacity: 0.4; }
+.ghost { background: transparent; border: 1px solid var(--line); }
+.textbtn {
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  text-align: left;
+}
+
+.live {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th, .table td {
+  text-align: left;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.table th { color: var(--muted); font-weight: 550; }
+.table th.zone, .table td.zone { text-align: center; }
+.sport-list { display: flex; flex-direction: column; gap: 6px; }
+.primary-mark { margin-left: 6px; color: var(--accent); font-size: 12px; }
+.zone-note { display: block; margin-top: 4px; color: var(--muted); font-weight: 450; font-size: 12px; }

@@ -1,0 +1,47 @@
+{
+  "evaluation_status": "placeholder_only",
+  "production_ready": false,
+  "independent_activities": 3,
+  "windows": 123,
+  "metrics_by_activity": [
+    {
+      "activity_id": "placeholder_activity_04",
+      "n_windows": 41,
+      "cumulative_next": 7.555846085590336,
+      "previous_lap_next": 4.796341463414635,
+      "historical_next": 0.16216867033417462,
+      "cumulative_finish": 3.661895002109225,
+      "previous_lap_finish": 2.682576117886183,
+      "historical_finish": 0.10308400334200021
+    },
+    {
+      "activity_id": "placeholder_activity_05",
+      "n_windows": 41,
+      "cumulative_next": 7.555846085590336,
+      "previous_lap_next": 4.796341463414635,
+      "historical_next": 0.16044670010895687,
+      "cumulative_finish": 3.6520657338165416,
+      "previous_lap_finish": 2.6790883130081338,
+      "historical_finish": 0.10197833641590315
+    },
+    {
+      "activity_id": "placeholder_activity_06",
+      "n_windows": 41,
+      "cumulative_next": 7.555846085590336,
+      "previous_lap_next": 4.796341463414635,
+      "historical_next": 0.15876091808953505,
+      "cumulative_finish": 3.642236465523855,
+      "previous_lap_finish": 2.6756005081300818,
+      "historical_finish": 0.10089613803479662
+    }
+  ],
+  "metrics_activity_equal": {
+    "cumulative_next": 7.555846085590336,
+    "cumulative_finish": 3.6520657338165408,
+    "previous_lap_next": 4.796341463414635,
+    "previous_lap_finish": 2.679088313008133,
+    "historical_next": 0.1604587628442222,
+    "historical_finish": 0.10198615926423332
+  },
+  "user_boundary": "仅验证计算和指标链路，不代表真实用户性能、模型有效性或 launch readiness。"
+}

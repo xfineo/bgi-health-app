@@ -1,0 +1,7 @@
+﻿race_id,event_type,date,net_time_sec,distance_km,input_data_status
+placeholder_race_01,full,2025-01-05T07:30:00+00:00,15706.95,42.195,placeholder
+placeholder_race_02,full,2025-03-02T07:30:00+00:00,15874.95,42.195,placeholder
+placeholder_race_03,full,2025-04-27T07:30:00+00:00,16042.95,42.195,placeholder
+placeholder_race_04,full,2025-06-22T07:30:00+00:00,16210.95,42.195,placeholder
+placeholder_race_05,full,2025-08-17T07:30:00+00:00,16378.95,42.195,placeholder
+placeholder_race_06,full,2025-10-12T07:30:00+00:00,16546.95,42.195,placeholder

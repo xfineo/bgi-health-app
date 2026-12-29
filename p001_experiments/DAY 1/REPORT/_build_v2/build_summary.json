@@ -1,0 +1,17 @@
+{
+  "technical": {
+    "pptd": "_v2_technical/P001_实验闭环与稳健性评估_v2.pptd",
+    "pages": 45,
+    "media": 26
+  },
+  "simple": {
+    "pptd": "_v2_simple/P001_简易汇报_v2.pptd",
+    "pages": 28,
+    "media": 26
+  },
+  "atlas": {
+    "pptd": "_figure_atlas/P001_EXP00-15_SYNTHESIS_图集.pptd",
+    "pages": 129,
+    "media": 129
+  }
+}

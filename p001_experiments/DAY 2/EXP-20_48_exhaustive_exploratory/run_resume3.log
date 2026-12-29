@@ -1,0 +1,97 @@
+
+===== resume 2026-12-24 from 51/96 =====
+EXP-20_48 resume task=1 locked
+EXP-20_48 resume task=1 A
+EXP-20_48 resume task=1 B
+EXP-20_48 resume task=1 A+B
+EXP-20_48 resume task=1 C
+EXP-20_48 resume task=1 A+C
+EXP-20_48 resume task=1 B+C
+EXP-20_48 resume task=1 A+B+C
+EXP-20_48 resume task=1 D
+EXP-20_48 resume task=1 A+D
+EXP-20_48 resume task=1 B+D
+EXP-20_48 resume task=1 A+B+D
+EXP-20_48 resume task=1 C+D
+EXP-20_48 resume task=1 A+C+D
+EXP-20_48 resume task=1 B+C+D
+EXP-20_48 resume task=1 A+B+C+D
+EXP-20_48 resume task=1 E
+EXP-20_48 resume task=1 A+E
+EXP-20_48 resume task=1 B+E
+EXP-20_48 resume task=1 A+B+E
+EXP-20_48 resume task=1 C+E
+EXP-20_48 resume task=1 A+C+E
+EXP-20_48 resume task=1 B+C+E
+EXP-20_48 resume task=1 A+B+C+E
+EXP-20_48 resume task=1 D+E
+EXP-20_48 resume task=1 A+D+E
+EXP-20_48 resume task=1 B+D+E
+EXP-20_48 resume task=1 A+B+D+E
+EXP-20_48 resume task=1 C+D+E
+EXP-20_48 resume task=1 A+C+D+E
+EXP-20_48 resume task=1 B+C+D+E
+EXP-20_48 resume task=1 A+B+C+D+E
+EXP-20_48 resume task=2 locked
+EXP-20_48 resume task=2 A
+EXP-20_48 resume task=2 B
+EXP-20_48 resume task=2 A+B
+EXP-20_48 resume task=2 C
+EXP-20_48 resume task=2 A+C
+EXP-20_48 resume task=2 B+C
+EXP-20_48 resume task=2 A+B+C
+EXP-20_48 resume task=2 D
+EXP-20_48 resume task=2 A+D
+EXP-20_48 resume task=2 B+D
+EXP-20_48 resume task=2 A+B+D
+EXP-20_48 resume task=2 C+D
+EXP-20_48 resume task=2 A+C+D
+EXP-20_48 resume task=2 B+C+D
+EXP-20_48 resume task=2 A+B+C+D
+EXP-20_48 resume task=2 E
+EXP-20_48 resume task=2 A+E
+EXP-20_48 resume task=2 B+E
+EXP-20_48 task=2 A+B+E seed=0: 10.091 trees=48
+EXP-20_48 task=2 A+B+E seed=1: 10.052 trees=48
+EXP-20_48 task=2 A+B+E seed=42: 10.027 trees=48
+EXP-20_48 task=2 C+E seed=0: 9.976 trees=48
+EXP-20_48 task=2 C+E seed=1: 10.159 trees=48
+EXP-20_48 task=2 C+E seed=42: 9.983 trees=48
+EXP-20_48 task=2 A+C+E seed=0: 9.919 trees=48
+EXP-20_48 task=2 A+C+E seed=1: 10.053 trees=48
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+===== resume 2026-12-24 after abort, from current checkpoints =====
+EXP-20_48 resume task=1 locked
+EXP-20_48 resume task=1 A
+EXP-20_48 resume task=1 B
+EXP-20_48 resume task=1 A+B
+EXP-20_48 resume task=1 C
+EXP-20_48 resume task=1 A+C
+EXP-20_48 resume task=1 B+C
+EXP-20_48 resume task=1 A+B+C
+EXP-20_48 resume task=1 D
+EXP-20_48 resume task=1 A+D
+EXP-20_48 resume task=1 B+D
+EXP-20_48 resume task=1 A+B+D
+EXP-20_48 resume task=1 C+D
+EXP-20_48 resume task=1 A+C+D
+EXP-20_48 resume task=1 B+C+D
+EXP-20_48 resume task=1 A+B+C+D
+EXP-20_48 resume task=1 E
+EXP-20_48 resume task=1 A+E
+EXP-20_48 resume task=1 B+E
+EXP-20_48 resume task=1 A+B+E
+EXP-20_48 resume task=1 C+E
+EXP-20_48 resume task=1 A+C+E
+EXP-20_48 resume task=1 B+C+E
+EXP-20_48 resume task=1 A+B+C+E
+EXP-20_48 resume task=1 D+E
+EXP-20_48 resume task=1 A+D+E
+EXP-20_48 resume task=1 B+D+E
+EXP-20_48 resume task=1 A+B+D+E
+EXP-20_48 resume task=1 C+D+E
+EXP-20_48 resume task=1 A+C+D+E
+EXP-20_48 resume task=1 B+C+D+E
+EXP-20_48 resume task=1 A+B+C+D+E

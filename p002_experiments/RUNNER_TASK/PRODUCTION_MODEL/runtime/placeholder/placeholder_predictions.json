@@ -1,0 +1,340 @@
+{
+  "input_data_status": "placeholder",
+  "production_ready": false,
+  "examples": {
+    "F01": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F01",
+      "result_status": "ok",
+      "function_status": "BASELINE_READY",
+      "prediction_value": {
+        "previous_same_type_sec": 16378.95,
+        "recent_3_median_sec": 16210.95
+      },
+      "prediction_unit": "sec",
+      "scenario_values": {
+        "selected_candidate": "recent_3_median"
+      },
+      "candidates": [
+        {
+          "candidate_id": "previous_same_type",
+          "value_sec": 16378.95
+        },
+        {
+          "candidate_id": "recent_3_median",
+          "value_sec": 16210.95
+        }
+      ],
+      "selected_candidate": "recent_3_median",
+      "feasibility_status": "not_applicable",
+      "evidence_level": "S1",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "历史同类型净成绩参考，不是普遍精度或完赛保证。"
+    },
+    "F03": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F03",
+      "result_status": "ok",
+      "function_status": "BASELINE_READY",
+      "prediction_value": {
+        "reference_only": true,
+        "target_T_sec": 17100.0,
+        "splits": [
+          {
+            "distance_km": 5.0,
+            "target_elapsed_sec": 2026.3064344116601,
+            "target_interval_sec": 2026.3064344116601
+          },
+          {
+            "distance_km": 10.0,
+            "target_elapsed_sec": 4052.6128688233202,
+            "target_interval_sec": 2026.3064344116601
+          },
+          {
+            "distance_km": 21.0975,
+            "target_elapsed_sec": 8550.0,
+            "target_interval_sec": 4497.38713117668
+          },
+          {
+            "distance_km": 42.195,
+            "target_elapsed_sec": 17100.0,
+            "target_interval_sec": 8550.0
+          }
+        ],
+        "constraints_passed": true
+      },
+      "prediction_unit": "sec",
+      "scenario_values": {},
+      "candidates": [],
+      "selected_candidate": null,
+      "feasibility_status": "feasible",
+      "evidence_level": "S1",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "均匀距离比例的目标分配，不是最优配速或目标可实现证明。"
+    },
+    "F04": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F04",
+      "result_status": "ok",
+      "function_status": "BASELINE_READY",
+      "prediction_value": {
+        "cutoff_lap": 10,
+        "cumulative_pace_sec_km": 383.575,
+        "previous_lap_pace_sec_km": 388.0,
+        "historical_curve_pace_sec_km": 391.82200292884244
+      },
+      "prediction_unit": "sec/km",
+      "scenario_values": {
+        "selected_candidate": "historical_curve"
+      },
+      "candidates": [],
+      "selected_candidate": "historical_curve",
+      "feasibility_status": "not_applicable",
+      "evidence_level": "S1",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "只用当前及过去 Lap 和更早活动，预测下一赛段配速；不使用未来轨迹。"
+    },
+    "F05": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F05",
+      "result_status": "ok",
+      "function_status": "BASELINE_READY",
+      "prediction_value": {
+        "elapsed_sec": 3835.75,
+        "remaining_distance_km": 32.195,
+        "cumulative_finish_sec": 16184.947125,
+        "previous_lap_finish_sec": 16327.41,
+        "historical_finish_sec": 16556.254133661718,
+        "selected_finish_sec": 16556.254133661718,
+        "remaining_time_sec": 12720.504133661718,
+        "plan_buffer_sec": 543.7458663382822,
+        "cutoff_buffer_sec": null
+      },
+      "prediction_unit": "sec",
+      "scenario_values": {
+        "selected_candidate": "historical_curve"
+      },
+      "candidates": [],
+      "selected_candidate": "historical_curve",
+      "feasibility_status": "not_applicable",
+      "evidence_level": "S1",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "基础 ETA 参考；无目标时刻不算计划余量，无官方规则不算关门余量。"
+    },
+    "F12": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F12",
+      "result_status": "ok",
+      "function_status": "BASELINE_READY",
+      "prediction_value": {
+        "suggested_intensity": "historical_reference",
+        "reference_pace_sec_km": 385.975,
+        "reference_hr_bpm": 138.92857142857142,
+        "history_n": 5
+      },
+      "prediction_unit": null,
+      "scenario_values": {},
+      "candidates": [],
+      "selected_candidate": null,
+      "feasibility_status": "not_applicable",
+      "evidence_level": "S1",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "最近同类训练的中位数参考，不是训练处方或医学许可。"
+    },
+    "F09": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F09",
+      "result_status": "ok",
+      "function_status": "BLOCKED",
+      "prediction_value": null,
+      "prediction_unit": null,
+      "scenario_values": {},
+      "candidates": [],
+      "selected_candidate": null,
+      "feasibility_status": "not_applicable",
+      "evidence_level": "S0",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "MISSING_DATA",
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "该模块只保留接口，当前不训练、不输出结果。"
+    },
+    "F08": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F08",
+      "result_status": "ok",
+      "function_status": "BASELINE_READY",
+      "prediction_value": {
+        "next_pace_error_sec_km": {
+          "cumulative_error_sec_km": -6.425000000000011,
+          "previous_lap_error_sec_km": -2.0,
+          "historical_curve_error_sec_km": 1.822002928842437
+        },
+        "finish_error_sec": 556.2541336617178
+      },
+      "prediction_unit": "sec",
+      "scenario_values": {},
+      "candidates": [],
+      "selected_candidate": null,
+      "feasibility_status": "not_applicable",
+      "evidence_level": "S1",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "赛后预测—实际差异，不用于推断疾病、伤病或训练因果。"
+    },
+    "F13": {
+      "request_id": "placeholder-request-001",
+      "function_id": "F13",
+      "result_status": "ok",
+      "function_status": "BASELINE_READY",
+      "prediction_value": {
+        "request_type": "required_pace",
+        "remaining_time_sec": 12720.504133661718,
+        "pred_finish_sec": 16556.254133661718,
+        "time_to_milestone_sec": 12720.504133661718,
+        "remaining_distance_km": 32.195,
+        "required_pace_sec_km": 8.73792336543717
+      },
+      "prediction_unit": "sec",
+      "scenario_values": {},
+      "candidates": [],
+      "selected_candidate": null,
+      "feasibility_status": "feasible",
+      "evidence_level": "S1",
+      "coverage": {},
+      "quality_flags": [],
+      "reason_codes": [
+        "PLACEHOLDER_DATA"
+      ],
+      "model_version": "baseline-v1-placeholder",
+      "feature_version": "feature-v1",
+      "plan_version": 1,
+      "fallback_used": false,
+      "fallback_version": null,
+      "input_data_status": "placeholder",
+      "production_ready": false,
+      "user_boundary": "目标导航基础计算；不等同医学安全、最佳配速或完赛保证。"
+    }
+  },
+  "evaluation": {
+    "evaluation_status": "placeholder_only",
+    "production_ready": false,
+    "independent_activities": 3,
+    "windows": 123,
+    "metrics_by_activity": [
+      {
+        "activity_id": "placeholder_activity_04",
+        "n_windows": 41,
+        "cumulative_next": 7.555846085590336,
+        "previous_lap_next": 4.796341463414635,
+        "historical_next": 0.16216867033417462,
+        "cumulative_finish": 3.661895002109225,
+        "previous_lap_finish": 2.682576117886183,
+        "historical_finish": 0.10308400334200021
+      },
+      {
+        "activity_id": "placeholder_activity_05",
+        "n_windows": 41,
+        "cumulative_next": 7.555846085590336,
+        "previous_lap_next": 4.796341463414635,
+        "historical_next": 0.16044670010895687,
+        "cumulative_finish": 3.6520657338165416,
+        "previous_lap_finish": 2.6790883130081338,
+        "historical_finish": 0.10197833641590315
+      },
+      {
+        "activity_id": "placeholder_activity_06",
+        "n_windows": 41,
+        "cumulative_next": 7.555846085590336,
+        "previous_lap_next": 4.796341463414635,
+        "historical_next": 0.15876091808953505,
+        "cumulative_finish": 3.642236465523855,
+        "previous_lap_finish": 2.6756005081300818,
+        "historical_finish": 0.10089613803479662
+      }
+    ],
+    "metrics_activity_equal": {
+      "cumulative_next": 7.555846085590336,
+      "cumulative_finish": 3.6520657338165408,
+      "previous_lap_next": 4.796341463414635,
+      "previous_lap_finish": 2.679088313008133,
+      "historical_next": 0.1604587628442222,
+      "historical_finish": 0.10198615926423332
+    },
+    "user_boundary": "仅验证计算和指标链路，不代表真实用户性能、模型有效性或 launch readiness。"
+  }
+}

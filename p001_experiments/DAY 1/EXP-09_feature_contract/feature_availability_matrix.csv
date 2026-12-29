@@ -1,0 +1,9 @@
+﻿field,source,non_null,n,as_of,used_in_v1
+minute.hr_bpm,minute_hr_activity.csv,729307,865130,该分钟结束后可得,True
+minute.steps,minute_hr_activity.csv,346163,865130,该分钟结束后可得,True
+minute.distance_m,minute_hr_activity.csv,346163,865130,该分钟结束后可得；v1 未用，EXP-10 只累计到预测截点,False
+minute.altitude_m,minute_hr_activity.csv,346163,865130,该分钟结束后可得；v1 未用,False
+daily.rhr_median,daily_features.csv,1447,1465,日表字段覆盖高；v1 因缺少已验证 as-of 可用性，锁定列 rhr_median_prev* 按契约恒缺失,True
+daily.sleep_duration_min,daily_features.csv,1376,1465,起床时刻之后才可用,True
+daily.night_rmssd_median,daily_features.csv,75,1465,覆盖过低，不进入本轮模型,False
+HRmax,截至当前提供的数据与协议，未获得可靠 HRmax,0,0,禁止默认 220-年龄；EXP-11 扫描当前输入列后仍无可靠来源,False

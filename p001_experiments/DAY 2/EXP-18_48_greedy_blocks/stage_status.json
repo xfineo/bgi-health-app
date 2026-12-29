@@ -1,0 +1,6 @@
+{
+  "experiment": "EXP-18_48",
+  "status": "completed",
+  "trains_models": false,
+  "reason": "EXP-17_48 没有单块通过验证、种子极差、滚动一致性和任务 1 历史曲线门槛，因此不进入组合。"
+}

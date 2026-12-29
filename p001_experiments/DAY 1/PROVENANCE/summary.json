@@ -1,0 +1,110 @@
+{
+  "figure_count": 128,
+  "script_output_count": 128,
+  "needs_review_count": 0,
+  "needs_review": [],
+  "by_experiment": [
+    {
+      "exp": "EXP-00_env_manifest",
+      "count": 1,
+      "<lambda_0>": 1,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-01_sample_audit",
+      "count": 3,
+      "<lambda_0>": 3,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-02_v1_reproduce",
+      "count": 7,
+      "<lambda_0>": 7,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-03_eval_baselines",
+      "count": 13,
+      "<lambda_0>": 13,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-04_seed_stability",
+      "count": 4,
+      "<lambda_0>": 4,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-05_tree_count",
+      "count": 4,
+      "<lambda_0>": 4,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-06_rolling_splits",
+      "count": 4,
+      "<lambda_0>": 4,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-07_strong_baselines",
+      "count": 3,
+      "<lambda_0>": 3,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-08_light_tuning",
+      "count": 12,
+      "<lambda_0>": 12,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-09_feature_contract",
+      "count": 3,
+      "<lambda_0>": 3,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-10_task2_causal_load",
+      "count": 2,
+      "<lambda_0>": 2,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-11_hrr_audit",
+      "count": 2,
+      "<lambda_0>": 2,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-12_task1_curves",
+      "count": 2,
+      "<lambda_0>": 2,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-13_recovery_baselines",
+      "count": 2,
+      "<lambda_0>": 2,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-14_pca_ablation",
+      "count": 5,
+      "<lambda_0>": 5,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "EXP-15_classical_models",
+      "count": 48,
+      "<lambda_0>": 48,
+      "<lambda_1>": 0
+    },
+    {
+      "exp": "SYNTHESIS",
+      "count": 13,
+      "<lambda_0>": 13,
+      "<lambda_1>": 0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+﻿split,model,n,mae_min,bias_min,median_ae_min,max_ae_min
+development_forward,m0_previous_sec,5,9.1,0.84,5.183333333333334,19.516666666666666
+development_forward,m1_median3_sec,5,7.373333333333333,-2.606666666666667,3.933333333333333,21.166666666666668
+development_forward,m2_raw_ridge,4,9.529431118208027,-0.25872913728899977,9.788160255497026,13.443742121254763
+development_forward,m3_raw_plus_official_ridge,0,,,,
+final_forward_test,m0_previous_sec,1,23.65,-23.65,23.65,23.65
+final_forward_test,m1_median3_sec,1,19.6,-19.6,19.6,19.6
+final_forward_test,m2_raw_ridge,1,3.1075803511314612,-3.1075803511314612,3.1075803511314612,3.1075803511314612
+final_forward_test,m3_raw_plus_official_ridge,0,,,,
+development_forward_common,m0_previous_sec,4,6.495833333333334,5.929166666666666,4.558333333333334,15.733333333333333
+development_forward_common,m1_median3_sec,4,3.925,2.033333333333333,3.8583333333333334,5.183333333333334
+development_forward_common,m2_raw_ridge,4,9.529431118208027,-0.25872913728899977,9.788160255497026,13.443742121254763

@@ -1,0 +1,41 @@
+{
+  "experiment": "EXP-01_raw_only",
+  "locked_baseline": true,
+  "official_supplement_used": false,
+  "inputs": [
+    "/Users/gracelin/BGI copy/data/data_p002/处理后数据/P001_赛事完赛成绩-待矫正.xlsx",
+    "/Users/gracelin/BGI copy/p002_experiments/analysis/tcx_activity_summary.csv"
+  ],
+  "main_question": "Using only certificates and TCX, what is the next road full-marathon net time?",
+  "main_cohort": "road_full",
+  "main_label": "certificate net time in seconds",
+  "auxiliary_metric": "pace seconds per kilometre",
+  "cutoff": "T-7d primary; previous full-marathon labels must be dated strictly before this cutoff",
+  "sensitivity_cutoff": "T-28d reported separately and does not replace the locked T-7d baseline",
+  "models": {
+    "M0_previous_full": "previous road full-marathon certificate net time",
+    "M1_median3_full": "median certificate net time of up to 3 previous road full marathons"
+  },
+  "minimum_history_races": 3,
+  "final_forward_test_race_id": "深圳2026",
+  "n_raw_races": 15,
+  "n_road_full": 9,
+  "date_status_counts": {
+    "certificate_exact": 8,
+    "certificate_range": 4,
+    "tcx_inferred": 3
+  },
+  "development_validation_races": 5,
+  "final_forward_test_races": 1,
+  "history_only_races": 3,
+  "half_marathon_role": "link_check_only",
+  "trail_role": "listed in raw labels; excluded from main MAE",
+  "in_race_included": false,
+  "limitations": [
+    "Three road dates are inferred from matched raw TCX files and flagged tcx_inferred.",
+    "Half marathon is link-check only.",
+    "Trail races are not mixed into the main MAE.",
+    "Final forward test is one road full marathon.",
+    "This experiment does not use official web dates, distances, cutoffs, or checkpoints."
+  ]
+}

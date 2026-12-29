@@ -1,0 +1,15 @@
+{
+  "simple": {
+    "file": "P001_简易汇报_v2.pptx",
+    "pages": 30
+  },
+  "technical": {
+    "file": "P001_实验闭环与稳健性评估_v2.pptx",
+    "pages": 47
+  },
+  "atlas": {
+    "file": "P001_EXP00-15_SYNTHESIS_图集.pptx",
+    "pages": 129,
+    "figures": 128
+  }
+}

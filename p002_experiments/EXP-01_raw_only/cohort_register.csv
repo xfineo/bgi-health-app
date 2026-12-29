@@ -1,0 +1,16 @@
+﻿race_id,event,cohort,date,date_status,distance_km,actual_sec,actual_clock,role,history_n,in_main_mae
+杨凌2025,陕西农信·2025杨凌农科城马拉松赛,road_full,2025-04-13,certificate_exact,42.195,15700.0,4:21:40,history_only,0.0,False
+太原2025,九牛牧业·2025太原马拉松赛,road_full,2025-09-21,certificate_exact,42.195,16255.0,4:30:55,history_only,1.0,False
+西安2025,2025度小满西安马拉松赛,road_full,2025-10-19,tcx_inferred,42.195,16354.0,4:32:34,history_only,2.0,False
+桂林2025,桂林银行·2025桂林马拉松,road_full,2025-11-16,certificate_exact,42.195,17525.0,4:52:05,development_forward_validation,3.0,True
+深圳100_2025,2025凯乐石深圳100跑山赛,trail_exploratory,2025-12-26,certificate_range,35.0,33147.0,9:12:27,exploratory_excluded_from_main_mae,,False
+瑞丽2026,2026中缅瑞丽-木姐跨国马拉松,road_full,2026-03-01,tcx_inferred,42.195,16581.0,4:36:21,development_forward_validation,4.0,True
+宁波2026,2026膳美师·宁波马拉松,road_full,2026-03-15,tcx_inferred,42.195,16345.0,4:32:25,development_forward_validation,5.0,True
+武汉2026,2026中国银行武汉马拉松,road_full,2026-03-22,certificate_exact,42.195,16413.0,4:33:33,development_forward_validation,5.0,True
+杨凌半程2026,2026蒙牛·海斯夫杨凌农科城马拉松赛,half_link_check,2026-04-12,certificate_exact,21.0975,7073.0,1:57:53,link_check_only,0.0,False
+北京100_2026,2026凯乐石北京100跑山赛,trail_exploratory,2026-04-24,certificate_range,50.0,50619.0,14:03:39,exploratory_excluded_from_main_mae,,False
+大连100_2026,安踏冠军·大连100越野赛,trail_exploratory,2026-05-22,certificate_range,50.0,48410.0,13:26:50,exploratory_excluded_from_main_mae,,False
+喜马拉雅2026,自然堂「突破极限」喜马拉雅极限越野跑,trail_exploratory,2026-06-07,certificate_exact,35.0,25713.0,7:08:33,exploratory_excluded_from_main_mae,,False
+松花湖2026,凯乐石松花湖东北100跑山赛,trail_exploratory,2026-09-04,certificate_range,55.0,46016.0,12:46:56,exploratory_excluded_from_main_mae,,False
+烟台2026,2026烟台马拉松,road_full,2026-11-01,certificate_exact,42.195,16102.0,4:28:22,development_forward_validation,7.0,True
+深圳2026,2026荣耀深圳马拉松,road_full,2026-12-06,certificate_exact,42.195,17521.0,4:52:01,final_forward_test,8.0,True

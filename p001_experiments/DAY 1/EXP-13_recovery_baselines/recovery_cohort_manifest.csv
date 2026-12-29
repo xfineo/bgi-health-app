@@ -1,0 +1,5 @@
+﻿split,sessions
+train_main,149
+validation_main,15
+development_main,4
+development_base,10

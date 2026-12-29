@@ -1,0 +1,224 @@
+页数: 14
+部件清点: ppt/media/7, ppt/slideLayouts/22, ppt/slideMasters/2, ppt/slides/14
+
+── 第 1 页 ──
+  s1#p0 [TextBox 1]  P001  /  DAY 2 RESULTS & EVIDENCE
+  s1#p2 [TextBox 3]  DAY 2 结果与边界
+  s1#p3 [TextBox 4]  门槛｜契约｜负结果｜下一步
+  s1#p4 [TextBox 5]  新 A–E 已能构造，但还没有训练。任务 1 仍要对照历史曲线；任务 3 仍只有 4 场。
+  s1#p5 [TextBox 7]  只汇报已完成实验，不把未训练消融写成结果｜2026-12-23
+
+── 第 2 页 ──
+  s2#p0 [TextBox 1]  导览
+  s2#p1 [TextBox 2]  先看门槛，再看契约，最后看负结果
+  s2#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s2#p5 [TextBox 6]  02 / 14
+  s2#p6 {表格}  顺序
+  s2#p7 {表格}  实验
+  s2#p8 {表格}  回答的问题
+  s2#p9 {表格}  1
+  s2#p10 {表格}  EXP-22
+  s2#p11 {表格}  任务 1 是否仍必须超过历史开练曲线？
+  s2#p12 {表格}  2
+  s2#p13 {表格}  EXP-23
+  s2#p14 {表格}  任务 3 样本和结束语义是否已经够做特征实验？
+  s2#p15 {表格}  3
+  s2#p16 {表格}  EXP-16
+  s2#p17 {表格}  新 A–E 能否按 as-of 合法构造？
+  s2#p18 {表格}  4
+  s2#p19 {表格}  EXP-21
+  s2#p20 {表格}  MLP 有没有超过锁定 ExtraTrees？
+  s2#p21 {表格}  5
+  s2#p22 {表格}  旧 EXP-16
+  s2#p23 {表格}  旧 A–E 穷举有没有稳定替换证据？
+  s2#p24 {表格}  6
+  s2#p25 {表格}  h=1 口径
+  s2#p26 {表格}  30 步平均之外，下一分钟现在处在什么位置？
+  s2#p27 [TextBox 8]  EXP-17～20 尚未训练。不要从空结果目录开始读。
+  s2#p28 [TextBox 9]  来源：DAY 2 README。
+
+── 第 3 页 ──
+  s3#p0 [TextBox 1]  任务 1 门槛
+  s3#p1 [TextBox 2]  EXP-22｜任务 1 还没有稳定方案
+  s3#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s3#p5 [TextBox 6]  03 / 14
+  s3#p6 [TextBox 8]  图怎么看
+  s3#p7 [TextBox 9]  原切分模型比历史曲线好 0.28 bpm；回退 6 个月和 12 个月后分别差 0.26 和 0.86 bpm。
+  s3#p9 [TextBox 11]  新特征即使验证集更好，也必须再过历史开练曲线这一关。
+  s3#p10 [TextBox 12]  来源：EXP-22 task1_curve_gate.csv
+
+── 第 4 页 ──
+  s4#p0 [TextBox 1]  任务 3 门槛
+  s4#p1 [TextBox 2]  EXP-23｜记录结束不是恢复完成
+  s4#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s4#p5 [TextBox 6]  04 / 14
+  s4#p6 [TextBox 8]  图怎么看
+  s4#p7 [TextBox 9]  全部保留会话约 58% 在 15 分钟内再次检出锻炼。主分析验证和历史开发这一比例为 0，因为这些场次进不了 test_ok。
+  s4#p9 [TextBox 11]  先解决队列和结束语义，不在 4 场上调特征或换模型。
+  s4#p10 [TextBox 12]  来源：EXP-23 recovery_end_semantics.csv
+
+── 第 5 页 ──
+  s5#p0 [TextBox 1]  新特征契约
+  s5#p1 [TextBox 2]  EXP-16｜新 A–E 已能构造，但还没有 MAE
+  s5#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s5#p5 [TextBox 6]  05 / 14
+  s5#p6 [TextBox 8]  图怎么看
+  s5#p7 [TextBox 9]  窗口仍是 239／5364／204，锁定列仍是 107／53／30。五块训练候选列是 32／37／12／51／133。
+  s5#p9 [TextBox 11]  契约通过只说明可以准备消融，不能说明新块已经更好。
+  s5#p10 [TextBox 12]  来源：EXP-16 contract_checks.csv
+
+── 第 6 页 ──
+  s6#p0 [TextBox 1]  神经对照
+  s6#p1 [TextBox 2]  EXP-21｜MLP 没有超过 ExtraTrees
+  s6#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s6#p5 [TextBox 6]  06 / 14
+  s6#p6 [TextBox 8]  图怎么看
+  s6#p7 [TextBox 9]  验证 MAE：ExtraTrees 9.782，同特征 MLP 10.030，序列 MLP 11.665。多个模型达到 80 轮上限。
+  s6#p9 [TextBox 11]  停止 MLP 扩模。这不能证明所有序列模型无效，但现在不应先上 TCN。
+  s6#p10 [TextBox 12]  来源：EXP-21 mlp_comparison.csv
+
+── 第 7 页 ──
+  s7#p0 [TextBox 1]  旧特征归档
+  s7#p1 [TextBox 2]  旧 EXP-16｜另一套 A–E，不能和新契约混读
+  s7#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s7#p5 [TextBox 6]  07 / 14
+  s7#p6 {表格}  任务
+  s7#p7 {表格}  验证最优
+  s7#p8 {表格}  历史开发
+  s7#p9 {表格}  滚动结论
+  s7#p10 {表格}  1
+  s7#p11 {表格}  D，验证改善 0.33
+  s7#p12 {表格}  D 仍低于锁定特征
+  s7#p13 {表格}  回退 12 个月仍差历史曲线 0.42
+  s7#p14 {表格}  2
+  s7#p15 {表格}  AE，验证改善 0.21
+  s7#p16 {表格}  AE 11.42 vs 锁定 11.37
+  s7#p17 {表格}  单块改善只有 0.02～0.07
+  s7#p18 {表格}  3
+  s7#p19 {表格}  AC，验证改善 0.72
+  s7#p20 {表格}  AC 没有优于锁定特征
+  s7#p21 {表格}  仅 4 场，只作观察
+  s7#p22 [TextBox 8]  验证集上能找到更好组合，但没有一块同时满足开发集不回吐、滚动同向、幅度超过 0.1 bpm。锁定特征保持不变。
+  s7#p23 [TextBox 9]  来源：ARCHIVE/EXP-16_old_AE_exhaustive_2026-12-23。
+
+── 第 8 页 ──
+  s8#p0 [TextBox 1]  下一分钟口径
+  s8#p1 [TextBox 2]  h=1｜Day 2 现有实验还没有回答这个问题
+  s8#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s8#p5 [TextBox 6]  08 / 14
+  s8#p6 {表格}  任务
+  s8#p7 {表格}  模型 h=1
+  s8#p8 {表格}  persistence h=1
+  s8#p9 {表格}  历史曲线 h=1
+  s8#p10 {表格}  模型 30 步
+  s8#p11 {表格}  1
+  s8#p12 {表格}  12.66
+  s8#p13 {表格}  18.14
+  s8#p14 {表格}  11.78
+  s8#p15 {表格}  9.57
+  s8#p16 {表格}  2
+  s8#p17 {表格}  8.26
+  s8#p18 {表格}  8.30
+  s8#p19 {表格}  12.47
+  s8#p20 {表格}  11.37
+  s8#p21 {表格}  3
+  s8#p22 {表格}  9.73
+  s8#p23 {表格}  9.25
+  s8#p24 {表格}  23.00
+  s8#p25 {表格}  15.64
+  s8#p26 [TextBox 8]  这些数字来自 Day 1 锁定预测，不是 Day 2 新训练。任务 2 的 30 步优势不能代替下一分钟结论。任务 2 同点集上模型 7.97、persistence 7.27。下一步先做零训练差距审计。
+  s8#p27 [TextBox 9]  来源：DAY 1 EXP-02／EXP-03 历史开发结果。
+
+── 第 9 页 ──
+  s9#p0 [TextBox 1]  当前能说与不能说
+  s9#p1 [TextBox 2]  Day 2 推进的是边界，不是新的精度增益
+  s9#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s9#p5 [TextBox 6]  09 / 14
+  s9#p6 {表格}  能说
+  s9#p7 {表格}  不能说
+  s9#p8 {表格}  锁定 ExtraTrees 继续作为主线
+  s9#p9 {表格}  新 A–E 已经降低 MAE
+  s9#p10 {表格}  新块已按 as-of 构造
+  s9#p11 {表格}  可以替换锁定特征
+  s9#p12 {表格}  MLP 没有超过 ExtraTrees
+  s9#p13 {表格}  所有序列模型都无效
+  s9#p14 {表格}  任务 1 仍要对照历史曲线
+  s9#p15 {表格}  任务 1 已经解决
+  s9#p16 {表格}  任务 3 主分析只有 4 场
+  s9#p17 {表格}  可以在 4 场上选型
+  s9#p18 [TextBox 8]  E 块 133 列里有不少恒零或近乎恒零列。整块训练前应先处理这些列。
+  s9#p19 [TextBox 9]  来源：DAY 2 SYNTHESIS 与 EXP-16 覆盖表。
+
+── 第 10 页 ──
+  s10#p0 [TextBox 1]  综合图
+  s10#p1 [TextBox 2]  任务 3 主分析场次仍然太少
+  s10#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s10#p5 [TextBox 6]  10 / 14
+  s10#p6 [TextBox 8]  图怎么看
+  s10#p7 [TextBox 9]  训练／验证／历史开发主分析为 149／15／4。基础队列历史开发有 10 场，但仍不是同一评估口径。
+  s10#p9 [TextBox 11]  任务 3 当前不可判定。
+  s10#p10 [TextBox 12]  来源：EXP-23 recovery_cohort_counts.csv
+
+── 第 11 页 ──
+  s11#p0 [TextBox 1]  综合图
+  s11#p1 [TextBox 2]  新块列数已经登记，训练还没有开始
+  s11#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s11#p5 [TextBox 6]  11 / 14
+  s11#p6 [TextBox 8]  图怎么看
+  s11#p7 [TextBox 9]  任务 2 新 A–E 训练候选列已经构造完成。EXP-17 目录目前只有状态文件。
+  s11#p9 [TextBox 11]  没有 MAE 表，就不能讨论哪一块更好。
+  s11#p10 [TextBox 12]  来源：EXP-16 block_feature_counts.csv
+
+── 第 12 页 ──
+  s12#p0 [TextBox 1]  下一步
+  s12#p1 [TextBox 2]  先做 h=1 审计，再决定是否开 EXP-17
+  s12#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s12#p5 [TextBox 6]  12 / 14
+  s12#p6 {表格}  顺序
+  s12#p7 {表格}  行动
+  s12#p8 {表格}  停止条件
+  s12#p9 {表格}  1
+  s12#p10 {表格}  零训练 h=1 差距审计
+  s12#p11 {表格}  说不清差距来源，就不开始新特征训练
+  s12#p12 {表格}  2
+  s12#p13 {表格}  若开 EXP-17，同时报告 h=1 和历史曲线
+  s12#p14 {表格}  验证改善不到 0.1 或不能跨期，不进入组合
+  s12#p15 {表格}  3
+  s12#p16 {表格}  任务 3 继续只描述
+  s12#p17 {表格}  不在 4 场上选特征
+  s12#p18 {表格}  4
+  s12#p19 {表格}  简单方案通过后再考虑序列模型
+  s12#p20 {表格}  不能超过强基线就记录负结果
+  s12#p21 [TextBox 8]  不要以全面打败 previous_minute 为目标。h=2～30 的 previous_minute 只作事后参照。
+  s12#p22 [TextBox 9]  来源：当前 Day 2 边界与 Day 1 h=1 口径。
+
+── 第 13 页 ──
+  s13#p0 [TextBox 1]  阅读入口
+  s13#p1 [TextBox 2]  结果以 README、CSV 和本汇报为准
+  s13#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s13#p5 [TextBox 6]  13 / 14
+  s13#p6 {表格}  先看
+  s13#p7 {表格}  路径
+  s13#p8 {表格}  总入口
+  s13#p9 {表格}  DAY 2/README.md
+  s13#p10 {表格}  任务 1 门槛
+  s13#p11 {表格}  EXP-22_task1_curve_gate/
+  s13#p12 {表格}  任务 3 队列
+  s13#p13 {表格}  EXP-23_task3_recovery_queue/
+  s13#p14 {表格}  新 A–E 契约
+  s13#p15 {表格}  EXP-16_block_contract/
+  s13#p16 {表格}  MLP 负结果
+  s13#p17 {表格}  EXP-21_sequence_models/
+  s13#p18 {表格}  旧穷举归档
+  s13#p19 {表格}  ARCHIVE/EXP-16_old_AE_exhaustive_2026-12-23/
+  s13#p20 [TextBox 8]  默认 run_all.py 不训练 EXP-17～20，也不重训 MLP。
+  s13#p21 [TextBox 9]  来源：DAY 2/run_all.py。
+
+── 第 14 页 ──
+  s14#p0 [TextBox 1]  总决策
+  s14#p1 [TextBox 2]  保留主线，停止无证据扩展
+  s14#p4 [TextBox 5]  P001 DAY 2 简易汇报｜2026-12-23
+  s14#p5 [TextBox 6]  14 / 14
+  s14#p6 [TextBox 7]  任务 2 继续保留锁定 ExtraTrees。 ⏎ 任务 1 继续以历史开练曲线为强基线。 ⏎ 任务 3 标记为不可判定。 ⏎ 新 A–E 先停在契约，等 h=1 审计后再决定是否开训。 ⏎ MLP 负结果保留，不继续扩模。
+  s14#p7 [TextBox 8]  没有跨期证据就不换生产模型；没有恢复语义就不做恢复调参；没有 h=1 证据就不宣称下一分钟已经跟上。
+  s14#p8 [TextBox 9]  来源：DAY 1 与 DAY 2 当前结论。

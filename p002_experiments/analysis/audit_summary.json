@@ -1,0 +1,36 @@
+{
+  "tcx_files": 393,
+  "sports": {
+    "Running": 334,
+    "Other": 57,
+    "Biking": 2
+  },
+  "tcx_start_utc": "2024-11-07 00:46:25+00:00",
+  "tcx_end_utc": "2026-12-27 10:07:55+00:00",
+  "race_counts": {
+    "road": 10,
+    "trail": 5
+  },
+  "road_event_types": {
+    "全程": 9,
+    "半程": 1
+  },
+  "race_date_precision": {
+    "day": 8,
+    "range": 4,
+    "year": 2,
+    "month": 1
+  },
+  "race_time_range_seconds_by_family": {
+    "road": [
+      7073.0,
+      17525.0
+    ],
+    "trail": [
+      25713.0,
+      50619.0
+    ]
+  },
+  "daily_rows": 745,
+  "note": "TCX summaries are for cohort and linkage audit, not yet model-ready features."
+}

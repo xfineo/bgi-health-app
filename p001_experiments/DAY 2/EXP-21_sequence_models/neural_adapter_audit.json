@@ -1,0 +1,36 @@
+{
+  "task": 2,
+  "seed": 42,
+  "windows_total": 5364,
+  "validation_windows": 746,
+  "development_windows": 614,
+  "development_sessions": 44,
+  "expected_development_windows": 614,
+  "development_windows_match": true,
+  "sequence_shape": [
+    5364,
+    30,
+    6
+  ],
+  "sequence_rule": "grid c-29..c; only current-session minutes <= c; missing minutes have explicit masks",
+  "label_rule": "one MLP per horizon; missing labels are not imputed",
+  "weight_rule": "same session/window and valid-label-count normalization as ExtraTrees",
+  "mlp": {
+    "hidden_layer_sizes": [
+      32,
+      16
+    ],
+    "alpha": 0.001,
+    "max_iter": 80,
+    "early_stopping": false,
+    "framework": "sklearn MLPRegressor"
+  },
+  "baseline": {
+    "family": "ExtraTrees",
+    "n_estimators": 256,
+    "max_depth": 13,
+    "min_samples_leaf": 12,
+    "max_features": 0.8,
+    "seed": 42
+  }
+}

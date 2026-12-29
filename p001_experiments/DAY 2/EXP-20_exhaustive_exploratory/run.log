@@ -1,0 +1,198 @@
+EXP-20 task=1 locked seed=0: 10.201 trees=256
+EXP-20 task=1 locked seed=1: 10.092 trees=256
+EXP-20 task=1 locked seed=42: 10.119 trees=256
+EXP-20 task=1 A seed=0: 10.221 trees=256
+EXP-20 task=1 A seed=1: 10.325 trees=256
+EXP-20 task=1 A seed=42: 10.301 trees=256
+EXP-20 task=1 B seed=0: 10.133 trees=256
+EXP-20 task=1 B seed=1: 10.159 trees=256
+EXP-20 task=1 B seed=42: 10.166 trees=256
+EXP-20 task=1 A+B seed=0: 10.276 trees=256
+EXP-20 task=1 A+B seed=1: 10.262 trees=256
+EXP-20 task=1 A+B seed=42: 10.272 trees=256
+EXP-20 task=1 C seed=0: 9.966 trees=256
+EXP-20 task=1 C seed=1: 9.901 trees=256
+EXP-20 task=1 C seed=42: 10.036 trees=256
+EXP-20 task=1 A+C seed=0: 10.140 trees=256
+EXP-20 task=1 A+C seed=1: 10.257 trees=256
+EXP-20 task=1 A+C seed=42: 10.175 trees=256
+EXP-20 task=1 B+C seed=0: 10.020 trees=256
+EXP-20 task=1 B+C seed=1: 9.974 trees=256
+EXP-20 task=1 B+C seed=42: 10.044 trees=256
+EXP-20 task=1 A+B+C seed=0: 10.100 trees=256
+EXP-20 task=1 A+B+C seed=1: 10.253 trees=256
+EXP-20 task=1 A+B+C seed=42: 10.185 trees=256
+EXP-20 task=1 D seed=0: 9.990 trees=256
+EXP-20 task=1 D seed=1: 9.914 trees=256
+EXP-20 task=1 D seed=42: 9.996 trees=256
+EXP-20 task=1 A+D seed=0: 10.100 trees=256
+EXP-20 task=1 A+D seed=1: 10.069 trees=256
+EXP-20 task=1 A+D seed=42: 10.014 trees=256
+EXP-20 task=1 B+D seed=0: 10.050 trees=256
+EXP-20 task=1 B+D seed=1: 10.030 trees=256
+EXP-20 task=1 B+D seed=42: 10.008 trees=256
+EXP-20 task=1 A+B+D seed=0: 10.124 trees=256
+EXP-20 task=1 A+B+D seed=1: 10.102 trees=256
+EXP-20 task=1 A+B+D seed=42: 10.279 trees=256
+EXP-20 task=1 C+D seed=0: 9.933 trees=256
+EXP-20 task=1 C+D seed=1: 9.942 trees=256
+EXP-20 task=1 C+D seed=42: 10.110 trees=256
+EXP-20 task=1 A+C+D seed=0: 10.107 trees=256
+EXP-20 task=1 A+C+D seed=1: 10.093 trees=256
+EXP-20 task=1 A+C+D seed=42: 9.977 trees=256
+EXP-20 task=1 B+C+D seed=0: 9.905 trees=256
+EXP-20 task=1 B+C+D seed=1: 9.904 trees=256
+EXP-20 task=1 B+C+D seed=42: 10.072 trees=256
+EXP-20 task=1 A+B+C+D seed=0: 10.103 trees=256
+EXP-20 task=1 A+B+C+D seed=1: 10.113 trees=256
+EXP-20 task=1 A+B+C+D seed=42: 10.020 trees=256
+EXP-20 task=1 E seed=0: 10.273 trees=256
+EXP-20 task=1 E seed=1: 10.245 trees=256
+EXP-20 task=1 E seed=42: 10.329 trees=256
+EXP-20 task=1 A+E seed=0: 10.262 trees=256
+EXP-20 task=1 A+E seed=1: 10.313 trees=256
+EXP-20 task=1 A+E seed=42: 10.345 trees=256
+EXP-20 task=1 B+E seed=0: 10.198 trees=256
+EXP-20 task=1 B+E seed=1: 10.215 trees=256
+EXP-20 task=1 B+E seed=42: 10.198 trees=256
+EXP-20 task=1 A+B+E seed=0: 10.272 trees=256
+EXP-20 task=1 A+B+E seed=1: 10.238 trees=256
+EXP-20 task=1 A+B+E seed=42: 10.337 trees=256
+EXP-20 task=1 C+E seed=0: 10.090 trees=256
+EXP-20 task=1 C+E seed=1: 10.046 trees=256
+EXP-20 task=1 C+E seed=42: 10.002 trees=256
+EXP-20 task=1 A+C+E seed=0: 10.216 trees=256
+EXP-20 task=1 A+C+E seed=1: 10.203 trees=256
+EXP-20 task=1 A+C+E seed=42: 10.267 trees=256
+EXP-20 task=1 B+C+E seed=0: 10.050 trees=256
+EXP-20 task=1 B+C+E seed=1: 10.005 trees=256
+EXP-20 task=1 B+C+E seed=42: 10.078 trees=256
+EXP-20 task=1 A+B+C+E seed=0: 10.111 trees=256
+EXP-20 task=1 A+B+C+E seed=1: 10.107 trees=256
+EXP-20 task=1 A+B+C+E seed=42: 10.176 trees=256
+EXP-20 task=1 D+E seed=0: 10.111 trees=256
+EXP-20 task=1 D+E seed=1: 10.082 trees=256
+EXP-20 task=1 D+E seed=42: 10.077 trees=256
+EXP-20 task=1 A+D+E seed=0: 10.237 trees=256
+EXP-20 task=1 A+D+E seed=1: 10.090 trees=256
+EXP-20 task=1 A+D+E seed=42: 10.266 trees=256
+EXP-20 task=1 B+D+E seed=0: 10.113 trees=256
+EXP-20 task=1 B+D+E seed=1: 10.074 trees=256
+EXP-20 task=1 B+D+E seed=42: 10.125 trees=256
+EXP-20 task=1 A+B+D+E seed=0: 10.323 trees=256
+EXP-20 task=1 A+B+D+E seed=1: 10.184 trees=256
+EXP-20 task=1 A+B+D+E seed=42: 10.239 trees=256
+EXP-20 task=1 C+D+E seed=0: 9.967 trees=256
+EXP-20 task=1 C+D+E seed=1: 9.994 trees=256
+EXP-20 task=1 C+D+E seed=42: 9.883 trees=256
+EXP-20 task=1 A+C+D+E seed=0: 10.047 trees=256
+EXP-20 task=1 A+C+D+E seed=1: 10.128 trees=256
+EXP-20 task=1 A+C+D+E seed=42: 10.259 trees=256
+EXP-20 task=1 B+C+D+E seed=0: 9.936 trees=256
+EXP-20 task=1 B+C+D+E seed=1: 9.960 trees=256
+EXP-20 task=1 B+C+D+E seed=42: 10.155 trees=256
+EXP-20 task=1 A+B+C+D+E seed=0: 10.041 trees=256
+EXP-20 task=1 A+B+C+D+E seed=1: 10.170 trees=256
+EXP-20 task=1 A+B+C+D+E seed=42: 10.139 trees=256
+EXP-20 task=2 locked seed=0: 9.785 trees=256
+EXP-20 task=2 locked seed=1: 9.771 trees=256
+EXP-20 task=2 locked seed=42: 9.782 trees=256
+EXP-20 task=2 A seed=0: 9.705 trees=256
+EXP-20 task=2 A seed=1: 9.704 trees=256
+EXP-20 task=2 A seed=42: 9.698 trees=256
+EXP-20 task=2 B seed=0: 9.824 trees=256
+EXP-20 task=2 B seed=1: 9.823 trees=256
+EXP-20 task=2 B seed=42: 9.817 trees=256
+EXP-20 task=2 A+B seed=0: 9.714 trees=256
+EXP-20 task=2 A+B seed=1: 9.696 trees=256
+EXP-20 task=2 A+B seed=42: 9.696 trees=256
+EXP-20 task=2 C seed=0: 9.798 trees=256
+EXP-20 task=2 C seed=1: 9.784 trees=256
+EXP-20 task=2 C seed=42: 9.828 trees=256
+EXP-20 task=2 A+C seed=0: 9.772 trees=256
+EXP-20 task=2 A+C seed=1: 9.738 trees=256
+EXP-20 task=2 A+C seed=42: 9.753 trees=256
+EXP-20 task=2 B+C seed=0: 9.883 trees=256
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+===== resume 2026-12-24 from 38/96 =====
+EXP-20 resume task=1 locked
+EXP-20 resume task=1 A
+EXP-20 resume task=1 B
+EXP-20 resume task=1 A+B
+EXP-20 resume task=1 C
+EXP-20 resume task=1 A+C
+EXP-20 resume task=1 B+C
+EXP-20 resume task=1 A+B+C
+EXP-20 resume task=1 D
+EXP-20 resume task=1 A+D
+EXP-20 resume task=1 B+D
+EXP-20 resume task=1 A+B+D
+EXP-20 resume task=1 C+D
+EXP-20 resume task=1 A+C+D
+EXP-20 resume task=1 B+C+D
+EXP-20 resume task=1 A+B+C+D
+EXP-20 resume task=1 E
+EXP-20 resume task=1 A+E
+EXP-20 resume task=1 B+E
+EXP-20 resume task=1 A+B+E
+EXP-20 resume task=1 C+E
+EXP-20 resume task=1 A+C+E
+EXP-20 resume task=1 B+C+E
+EXP-20 resume task=1 A+B+C+E
+EXP-20 resume task=1 D+E
+EXP-20 resume task=1 A+D+E
+EXP-20 resume task=1 B+D+E
+EXP-20 resume task=1 A+B+D+E
+EXP-20 resume task=1 C+D+E
+EXP-20 resume task=1 A+C+D+E
+EXP-20 resume task=1 B+C+D+E
+EXP-20 resume task=1 A+B+C+D+E
+EXP-20 resume task=2 locked
+EXP-20 resume task=2 A
+EXP-20 resume task=2 B
+EXP-20 resume task=2 A+B
+EXP-20 resume task=2 C
+EXP-20 resume task=2 A+C
+EXP-20 task=2 B+C seed=0: 9.883 trees=256
+EXP-20 task=2 B+C seed=1: 9.860 trees=256
+EXP-20 task=2 B+C seed=42: 9.841 trees=256
+EXP-20 task=2 A+B+C seed=0: 9.804 trees=256
+EXP-20 task=2 A+B+C seed=1: 9.808 trees=256
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+===== resume 2026-12-24 after abort, from current checkpoints =====
+EXP-20 resume task=1 locked
+EXP-20 resume task=1 A
+EXP-20 resume task=1 B
+EXP-20 resume task=1 A+B
+EXP-20 resume task=1 C
+EXP-20 resume task=1 A+C
+EXP-20 resume task=1 B+C
+EXP-20 resume task=1 A+B+C
+EXP-20 resume task=1 D
+EXP-20 resume task=1 A+D
+EXP-20 resume task=1 B+D
+EXP-20 resume task=1 A+B+D
+EXP-20 resume task=1 C+D
+EXP-20 resume task=1 A+C+D
+EXP-20 resume task=1 B+C+D
+EXP-20 resume task=1 A+B+C+D
+EXP-20 resume task=1 E
+EXP-20 resume task=1 A+E
+EXP-20 resume task=1 B+E
+EXP-20 resume task=1 A+B+E
+EXP-20 resume task=1 C+E
+EXP-20 resume task=1 A+C+E
+EXP-20 resume task=1 B+C+E
+EXP-20 resume task=1 A+B+C+E
+EXP-20 resume task=1 D+E
+EXP-20 resume task=1 A+D+E
+EXP-20 resume task=1 B+D+E
+EXP-20 resume task=1 A+B+D+E
+EXP-20 resume task=1 C+D+E
+EXP-20 resume task=1 A+C+D+E
+EXP-20 resume task=1 B+C+D+E
+EXP-20 resume task=1 A+B+C+D+E
