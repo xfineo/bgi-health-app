@@ -5,7 +5,9 @@
   let map = null;
   let marker = null;
   let polyline = null;
+  let checkpointMarkers = [];
   let loading = null;
+  let mapType = "normal";
   let lastData = { lastPos: null, points: [] };
 
   function hasAmapKeys() {
@@ -18,16 +20,38 @@
   }
 
   function placeholderText(data) {
-    if (data && data.lastPos) {
-      return `当前位置 ${data.lastPos.lat.toFixed(4)}, ${data.lastPos.lng.toFixed(4)}`;
-    }
-    return "等待定位";
+    const lines = [];
+    if (data && data.lastPos) lines.push(`当前位置 ${data.lastPos.lat.toFixed(4)}, ${data.lastPos.lng.toFixed(4)}`);
+    else lines.push("等待定位");
+    (data && data.checkpoints ? data.checkpoints : []).forEach((checkpoint) => {
+      lines.push(`${checkpoint.label}：${checkpoint.lat.toFixed(4)}, ${checkpoint.lng.toFixed(4)}`);
+    });
+    return lines.join("\n");
   }
 
   function renderPlaceholder(data) {
     if (!container) return;
     container.classList.remove("amap-on");
     container.textContent = placeholderText(data);
+  }
+
+  function clearCheckpointMarkers() {
+    checkpointMarkers.forEach((marker) => {
+      if (marker && typeof marker.setMap === "function") marker.setMap(null);
+    });
+    checkpointMarkers = [];
+  }
+
+  function drawCheckpointMarkers(data) {
+    if (!map || !window.AMap) return;
+    clearCheckpointMarkers();
+    const checkpoints = data && data.checkpoints ? data.checkpoints : [];
+    checkpointMarkers = checkpoints.map((checkpoint) => new window.AMap.Marker({
+      map,
+      position: [checkpoint.lng, checkpoint.lat],
+      title: checkpoint.label,
+      label: { content: checkpoint.label, direction: "top" },
+    }));
   }
 
   function loadAmap() {
@@ -86,10 +110,12 @@
         strokeWeight: 5,
         strokeOpacity: 0.9,
       });
+      drawCheckpointMarkers(data);
       return;
     }
     marker.setPosition(center);
     polyline.setPath(path);
+    drawCheckpointMarkers(data);
     map.setCenter(center);
   }
 
@@ -106,12 +132,46 @@
   }
 
   function destroyAmap() {
+    clearCheckpointMarkers();
     if (map) {
       map.destroy();
       map = null;
     }
     marker = null;
     polyline = null;
+    mapType = "normal";
+  }
+
+  function centerOnUser() {
+    if (!lastData.lastPos) return false;
+    if (map) map.setCenter([lastData.lastPos.lng, lastData.lastPos.lat]);
+    else renderPlaceholder(lastData);
+    return true;
+  }
+
+  function zoomIn() {
+    if (!map) return false;
+    map.zoomIn();
+    return true;
+  }
+
+  function zoomOut() {
+    if (!map) return false;
+    map.zoomOut();
+    return true;
+  }
+
+  function fitView() {
+    if (!map) return false;
+    map.setFitView();
+    return true;
+  }
+
+  function toggleMapType() {
+    if (!map) return null;
+    mapType = mapType === "normal" ? "darkblue" : "normal";
+    map.setMapStyle(mapType === "darkblue" ? "amap://styles/darkblue" : "amap://styles/normal");
+    return mapType;
   }
 
   window.LiveMap = {
@@ -136,6 +196,15 @@
       if (provider === "amap") return;
       renderPlaceholder(lastData);
     },
+    setCheckpoints(checkpoints) {
+      lastData.checkpoints = checkpoints || [];
+      if (!container) return;
+      if (provider === "amap" && map) {
+        drawCheckpointMarkers(lastData);
+        return;
+      }
+      if (provider === "placeholder") renderPlaceholder(lastData);
+    },
     destroy() {
       destroyAmap();
       container = null;
@@ -145,5 +214,10 @@
     activeProvider() {
       return provider;
     },
+    centerOnUser,
+    zoomIn,
+    zoomOut,
+    fitView,
+    toggleMapType,
   };
 })();

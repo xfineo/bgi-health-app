@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 120 12% 97%;
+    --foreground: 165 24% 15%;
+    --border: 150 10% 88%;
+    --input: 150 10% 88%;
+    --ring: 163 45% 48%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: oklch(0.89 0.018 155);
+  }
+
+  html {
+    min-width: 320px;
+    background: oklch(0.975 0.008 145);
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+}

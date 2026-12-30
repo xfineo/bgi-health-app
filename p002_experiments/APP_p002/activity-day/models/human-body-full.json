@@ -1,0 +1,117 @@
+{
+  "slug": "human-body-full",
+  "name": {
+    "en": "Human Body",
+    "de": "Ganzkörper-Lehrfigur",
+    "es": "Cuerpo humano"
+  },
+  "summary": "Life size human body teaching figure as a neutral jointed mannequin with peach body parts, mint ball joints and a faceless head on a round base.",
+  "category": "anatomy",
+  "categoryName": "Anatomy & Science",
+  "tier": "lightweight",
+  "style": "stylized",
+  "kit": {
+    "slug": "cozy-hospital-medical",
+    "name": "Cozy Hospital & Medical Kit",
+    "page": "https://grab3d.com/kits/cozy-hospital-medical/"
+  },
+  "tags": [
+    "human body",
+    "full body",
+    "mannequin",
+    "jointed figure",
+    "posing reference",
+    "teaching model",
+    "stylized"
+  ],
+  "license": "CC0-1.0",
+  "origin": {
+    "method": "procedural",
+    "aiContent": false,
+    "aiAssistedCode": true,
+    "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+    "licenseUrl": "https://grab3d.com/dl/human-body-full/LICENSE.txt",
+    "manifestUrl": "https://grab3d.com/dl/human-body-full/manifest.json"
+  },
+  "created": "2026-10-25",
+  "specs": {
+    "triangles": 23096,
+    "trianglesLight": 11548,
+    "texturePx": 2048,
+    "texturePxLight": 1024,
+    "maps": [
+      "baseColor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "dimensionsMeters": [
+      0.6,
+      0.6,
+      1.803
+    ],
+    "movingParts": []
+  },
+  "media": {
+    "thumbnail": "https://grab3d.com/m/human-body-full/human-body-full-3d-model.webp",
+    "thumbnailSmall": "https://grab3d.com/m/human-body-full/thumb-400.webp",
+    "og": "https://grab3d.com/m/human-body-full/og.jpg",
+    "previewGlb": "https://grab3d.com/m/human-body-full/preview.glb",
+    "turntableWebm": "https://grab3d.com/m/human-body-full/turntable.webm",
+    "turntableMp4": "https://grab3d.com/m/human-body-full/turntable.mp4"
+  },
+  "files": [
+    {
+      "format": "glb",
+      "variant": "full",
+      "file": "human-body-full.glb",
+      "bytes": 1055124,
+      "url": "https://grab3d.com/dl/human-body-full/human-body-full.glb"
+    },
+    {
+      "format": "fbx",
+      "variant": "full",
+      "file": "human-body-full.fbx",
+      "bytes": 2286748,
+      "url": "https://grab3d.com/dl/human-body-full/human-body-full.fbx"
+    },
+    {
+      "format": "blend",
+      "variant": "full",
+      "file": "human-body-full.blend",
+      "bytes": 1159665,
+      "url": "https://grab3d.com/dl/human-body-full/human-body-full.blend"
+    },
+    {
+      "format": "usdz",
+      "variant": "full",
+      "file": "human-body-full.usdz",
+      "bytes": 1891299,
+      "url": "https://grab3d.com/dl/human-body-full/human-body-full.usdz"
+    },
+    {
+      "format": "obj-zip",
+      "variant": "full",
+      "file": "human-body-full-obj.zip",
+      "bytes": 1045432,
+      "url": "https://grab3d.com/dl/human-body-full/human-body-full-obj.zip"
+    },
+    {
+      "format": "glb",
+      "variant": "light",
+      "file": "human-body-full-light.glb",
+      "bytes": 490216,
+      "url": "https://grab3d.com/dl/human-body-full/human-body-full-light.glb"
+    },
+    {
+      "format": "fbx",
+      "variant": "light",
+      "file": "human-body-full-light.fbx",
+      "bytes": 1139052,
+      "url": "https://grab3d.com/dl/human-body-full/human-body-full-light.fbx"
+    }
+  ],
+  "rigged": null,
+  "relatedVariant": null,
+  "page": "https://grab3d.com/models/anatomy/human-body-full/"
+}

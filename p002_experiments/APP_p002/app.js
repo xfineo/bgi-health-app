@@ -102,11 +102,24 @@ const state = {
   lastSpokenAt: 0,
   alertMuted: false,
   alertPaused: false,
+  voiceAlerts: true,
+  vibrationAlerts: true,
+  systemNotifications: false,
+  checkpointAlerts: true,
+  notificationPermission: typeof Notification !== "undefined" ? Notification.permission : "unsupported",
+  mapExpanded: false,
+  routeDockCollapsed: false,
+  tempCheckpoints: [],
   hrQualityBad: false,
   monitorNote: "",
   view: "home",
   runView: "pre",
   raceView: "pre",
+  runMode: "free_run",
+  runPlanVersion: 1,
+  runTargetDistanceKm: 5,
+  runTargetTimeMin: 35,
+  predictionLog: [],
   homeTab: "status",
   mePage: "archive",
   reportTab: "metrics",
@@ -296,7 +309,7 @@ function resetAlertClock() {
 }
 
 function speakAlert(text) {
-  if (state.alertMuted || !text || !window.speechSynthesis) return;
+  if (state.alertMuted || !state.voiceAlerts || !text || !window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = "zh-CN";
@@ -304,10 +317,56 @@ function speakAlert(text) {
 }
 
 function buzzAlert(level) {
-  if (state.alertMuted || !navigator.vibrate) return;
+  if (state.alertMuted || !state.vibrationAlerts || !navigator.vibrate) return;
   if (level === "red") navigator.vibrate([180, 80, 180, 80, 240]);
   else if (level === "orange") navigator.vibrate([160, 70, 160]);
   else navigator.vibrate(80);
+}
+
+function showLiveToast(text) {
+  const phone = document.querySelector(".phone");
+  if (!phone || !text) return;
+  const old = phone.querySelector(".live-toast");
+  if (old) old.remove();
+  const toast = document.createElement("div");
+  toast.className = "live-toast";
+  toast.setAttribute("role", "status");
+  toast.textContent = text;
+  phone.appendChild(toast);
+  window.setTimeout(() => toast.remove(), 3600);
+}
+
+async function requestSystemNotifications() {
+  if (typeof Notification === "undefined") {
+    state.notificationPermission = "unsupported";
+    state.systemNotifications = false;
+    showLiveToast("当前浏览器不支持系统通知栏，继续使用页面内提醒。");
+    render();
+    return;
+  }
+  if (Notification.permission === "default") {
+    try {
+      state.notificationPermission = await Notification.requestPermission();
+    } catch {
+      state.notificationPermission = "unsupported";
+    }
+  } else {
+    state.notificationPermission = Notification.permission;
+  }
+  state.systemNotifications = state.notificationPermission === "granted";
+  showLiveToast(state.systemNotifications ? "系统通知栏已开启。" : "未获得系统通知权限，继续使用页面内提醒。");
+  render();
+}
+
+function systemAlert(level, text) {
+  if (!state.systemNotifications || state.notificationPermission !== "granted" || typeof Notification === "undefined" || !text) return;
+  try {
+    const title = level === "checkpoint" ? "路线检查点提醒" : level === "red" ? "心率超限提醒" : "运动状态提醒";
+    new Notification(title, { body: text, tag: `bgi-${level}`, silent: !state.vibrationAlerts });
+  } catch {
+    state.systemNotifications = false;
+    showLiveToast("系统通知调用失败，已回退到页面内提醒。");
+  }
 }
 
 function maybeAnnounce(level, text) {
@@ -320,6 +379,7 @@ function maybeAnnounce(level, text) {
   state.lastSpokenAt = now;
   speakAlert(text);
   buzzAlert(level);
+  systemAlert(level, text);
 }
 
 function activeMonitorSport() {
@@ -1224,6 +1284,7 @@ function liveMapData() {
   return {
     lastPos: state.live ? state.live.lastPos : null,
     points: state.live && state.live.points ? state.live.points : [],
+    checkpoints: state.tempCheckpoints,
   };
 }
 
@@ -1232,14 +1293,20 @@ function stopLiveTracks() {
   if (state.tickId != null) clearInterval(state.tickId);
   state.watchId = null;
   state.tickId = null;
+  state.mapExpanded = false;
   if (window.LiveMap) window.LiveMap.destroy();
 }
 
 function startLiveSession(kind, sport) {
   stopLiveTracks();
+  const sessionMode = kind === "race" ? "race" : state.runMode;
+  const sessionPlan = currentRunPlan(sessionMode);
   state.live = {
     kind,
     sport,
+    sessionMode,
+    sessionPlan,
+    checkpointNotifiedIds: ["start"],
     startedAt: Date.now(),
     tickAt: Date.now(),
     pausedAt: 0,
@@ -1309,6 +1376,8 @@ function finishLiveSession() {
     id: `live-${Date.now()}`,
     kind: state.live.kind,
     sport: state.live.sport,
+    sessionMode: state.live.sessionMode,
+    planVersion: state.live.sessionPlan ? state.live.sessionPlan.plan_version : 1,
     distanceKm,
     durationMin: elapsedMs / 60000,
     paceSec: distanceKm > 0.02 ? elapsedMs / 1000 / distanceKm : null,
@@ -2434,6 +2503,16 @@ function dashCard(title, body, onClick) {
   return btn;
 }
 
+function createActivityDayChannel() {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "card activity-day-channel";
+  btn.innerHTML = `<span class="activity-day-icon" aria-hidden="true">↗</span><span class="activity-day-copy"><strong>连续活动</strong><span>目标、委托与游戏化陪伴</span></span><i>›</i>`;
+  btn.setAttribute("aria-label", "打开连续活动游戏页面");
+  btn.addEventListener("click", () => { window.location.href = "/activity-day/index.html"; });
+  return btn;
+}
+
 function renderHome() {
   ensureWeightLog();
   const wrap = document.createElement("div");
@@ -2496,6 +2575,7 @@ function renderHome() {
     });
   });
   wrap.appendChild(heat);
+  wrap.appendChild(createActivityDayChannel());
 
   const grid = document.createElement("div");
   grid.className = "dash-grid";
@@ -2574,6 +2654,7 @@ function renderAccountSettings() {
   `;
   wrap.querySelector("#backHome").addEventListener("click", () => { state.homeTab = "status"; render(); });
   wrap.querySelector("#openProfileEdit").addEventListener("click", () => { state.homeTab = "edit"; render(); });
+  wrap.appendChild(renderNotificationSettings());
   return wrap;
 }
 
@@ -4051,6 +4132,107 @@ function preAdvice(kind, sport, stats) {
   return `${pace ? `可以按过去 ${stats.n} 场的平均配速 ${pace} 来跑，感觉吃力就放慢。` : `可以按过去 ${stats.n} 场的感觉来安排今天，吃力就放慢。`}${hrNote}`;
 }
 
+function currentRunPlan(modeId) {
+  return window.RunnerModes.createSessionPlan(modeId, {
+    plan_version: state.runPlanVersion,
+    target_distance_m: Math.round(Number(state.runTargetDistanceKm || 5) * 1000),
+    target_finish_elapsed_sec: Math.round(Number(state.runTargetTimeMin || 35) * 60),
+    race_id: `unassigned-${state.raceSport || "race"}`,
+  });
+}
+
+function renderRunModeSelector() {
+  const section = document.createElement("section");
+  section.className = "run-mode-selector";
+  section.setAttribute("aria-label", "选择今天怎么跑");
+  section.innerHTML = `<div class="run-mode-heading"><div><p class="eyebrow">今天怎么跑</p><h3>先选择本次训练方式</h3></div></div><div class="run-mode-grid"></div><div class="run-mode-config"></div>`;
+  const grid = section.querySelector(".run-mode-grid");
+  window.RunnerModes.MODES.forEach((mode) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "run-mode-card" + (state.runMode === mode.id ? " selected" : "");
+    btn.setAttribute("aria-pressed", state.runMode === mode.id ? "true" : "false");
+    btn.innerHTML = `<strong>${mode.title}</strong><span>${mode.subtitle}</span><small>${mode.description}</small>`;
+    btn.addEventListener("click", () => {
+      if (state.runMode !== mode.id) state.runPlanVersion += 1;
+      state.runMode = mode.id;
+      render();
+    });
+    grid.appendChild(btn);
+  });
+  const mode = window.RunnerModes.getMode(state.runMode);
+  const config = section.querySelector(".run-mode-config");
+  if (mode.id === "planned_route") {
+    config.innerHTML = `
+      <div class="run-plan-fields">
+        <label>演示路线距离（公里）<input id="runTargetDistance" type="number" min="1" max="50" step="0.5" value="${state.runTargetDistanceKm}"></label>
+        <label>参考时间（分钟）<input id="runTargetTime" type="number" min="5" max="600" step="5" value="${state.runTargetTimeMin}"></label>
+      </div>
+      <p class="note">本地 5 km 路线结构可调整；不是官方赛道，不作为验证后的路线模型。</p>`;
+    const distance = config.querySelector("#runTargetDistance");
+    const time = config.querySelector("#runTargetTime");
+    const update = () => {
+      state.runTargetDistanceKm = Math.min(50, Math.max(1, Number(distance.value) || 5));
+      state.runTargetTimeMin = Math.min(600, Math.max(5, Number(time.value) || 35));
+      state.runPlanVersion += 1;
+      render();
+    };
+    distance.addEventListener("change", update);
+    time.addEventListener("change", update);
+  } else if (mode.id === "race") {
+    config.innerHTML = `<label class="run-race-select">比赛项目<select id="runRaceSport">${RUNNER_SPORTS.filter((item) => item !== "跑步").map((item) => `<option ${state.raceSport === item ? "selected" : ""}>${item}</option>`).join("")}</select></label><p class="note">开始后将进入现有比赛通道。未选择具体赛事文件时，官方功能保持 S0。</p>`;
+    config.querySelector("#runRaceSport").addEventListener("change", (event) => {
+      state.raceSport = event.target.value;
+      state.runPlanVersion += 1;
+      render();
+    });
+  }
+  const note = document.createElement("p");
+  note.className = "note run-mode-note";
+  note.textContent = mode.preNote;
+  config.appendChild(note);
+  return section;
+}
+
+function runnerModePanelHtml(modeId) {
+  const mode = window.RunnerModes.getMode(modeId);
+  if (mode.id === "planned_route") {
+    const plan = currentRunPlan(mode.id);
+    const progress = window.RunnerModes.routeProgress(state.live ? state.live.distanceM : 0, plan.target_distance_m);
+    return `<section class="run-live-panel route-dock${state.routeDockCollapsed ? " collapsed" : ""}" id="runnerModePanel" role="button" tabindex="0" aria-label="${state.routeDockCollapsed ? "展开路线进度" : "收起路线进度"}">
+      <div class="run-live-panel-head"><strong>路线进度</strong><span>${mode.evidenceLabel}</span><button type="button" id="routeDockToggle" aria-label="${state.routeDockCollapsed ? "展开路线进度" : "收起路线进度"}">${state.routeDockCollapsed ? "展开" : "收起"}</button></div>
+      <div class="route-progress-track"><span id="runRouteProgress" style="width:${progress.percent}%"></span></div>
+      <div class="route-progress-copy"><strong id="runRouteNext">下一检查点：${progress.next.label}</strong><span id="runRouteRemaining">剩余 ${(progress.remainingM / 1000).toFixed(2)} km</span></div>
+      <div class="checkpoint-list">${progress.checkpoints.map((checkpoint) => `<span>${checkpoint.label}<small>${(checkpoint.distanceM / 1000).toFixed(1)} km</small></span>`).join("")}</div>
+      <p class="note">F03 REFERENCE_ONLY · F05 COVERAGE_ONLY。参考时间 ${state.runTargetTimeMin} 分钟，不代表预测精度。</p>
+    </section>`;
+  }
+  if (mode.id === "race") {
+    const stats = historyStats(state.raceSport);
+    return `<section class="run-live-panel" id="runnerModePanel">
+      <div class="run-live-panel-head"><strong>赛事数据门控</strong><span>S0 官方规则缺失</span></div>
+      <p class="note">当前项目有 ${stats.n} 场历史记录，可作 F01 历史参考；但本次尚未绑定具体 race_id、官方 GPX、检查点与关门规则。</p>
+      <p class="note">因此不显示官方 ETA、通过率或关门余量。心率与实际轨迹仍正常记录。</p>
+    </section>`;
+  }
+  return `<section class="run-live-panel" id="runnerModePanel">
+    <div class="run-live-panel-head"><strong>今日自由跑</strong><span>${mode.evidenceLabel}</span></div>
+    <p class="note">没有固定路线时，不生成检查点 ETA。当前只展示实际距离、时间与心率，历史建议不等于个人预测模型。</p>
+  </section>`;
+}
+
+function updateRunnerModePanel(modeId) {
+  if (modeId !== "planned_route") return;
+  const plan = currentRunPlan(modeId);
+  const progress = window.RunnerModes.routeProgress(state.live ? state.live.distanceM : 0, plan.target_distance_m);
+  const bar = document.getElementById("runRouteProgress");
+  const next = document.getElementById("runRouteNext");
+  const remaining = document.getElementById("runRouteRemaining");
+  if (bar) bar.style.width = `${progress.percent}%`;
+  if (next) next.textContent = `下一检查点：${progress.next.label}`;
+  if (remaining) remaining.textContent = `剩余 ${(progress.remainingM / 1000).toFixed(2)} km`;
+}
+
 function renderPreHome(kind, sport) {
   const wrap = document.createElement("div");
   wrap.className = "stack pre-page";
@@ -4074,6 +4256,8 @@ function renderPreHome(kind, sport) {
     state.raceDetail = "";
     showSportDay();
   });
+
+  if (kind === "train") wrap.appendChild(renderRunModeSelector());
 
   const historyBtn = document.createElement("button");
   historyBtn.type = "button";
@@ -4123,12 +4307,17 @@ function renderPreHome(kind, sport) {
 
   const start = document.createElement("button");
   start.type = "button";
-  start.className = "start-session";
-  start.textContent = "开始这次运动";
+  start.className = "start-session pre-start-session";
+  start.textContent = kind === "train" ? `开始${window.RunnerModes.getMode(state.runMode).title}` : "开始这次运动";
   start.addEventListener("click", () => {
-    if (kind === "race") state.raceView = "live";
-    else state.runView = "live";
-    startLiveSession(kind === "race" ? "race" : "train", sport);
+    if (kind === "race" || state.runMode === "race") {
+      state.view = "race";
+      state.raceView = "live";
+      startLiveSession("race", state.raceSport || "公路全马");
+      return;
+    }
+    state.runView = "live";
+    startLiveSession("train", sport);
   });
   wrap.appendChild(start);
   return wrap;
@@ -4261,9 +4450,126 @@ function fillLiveHrCard(hrCard, sport) {
   }
 }
 
+function renderNotificationSettings() {
+  const section = document.createElement("section");
+  section.className = "live-settings";
+  section.id = "liveSettingsPanel";
+  section.setAttribute("aria-label", "提醒设置");
+  section.innerHTML = `<div class="run-live-panel-head"><strong>提醒设置</strong><span>页面内提醒始终保留</span></div>`;
+  const options = document.createElement("div");
+  options.className = "notification-options";
+  [
+    ["voiceAlerts", "语音播报", "心率与检查点使用系统语音"],
+    ["vibrationAlerts", "震动提醒", "设备支持时震动"],
+    ["checkpointAlerts", "检查点提醒", "到达临时或路线检查点时提示"],
+  ].forEach(([key, label, description]) => {
+    const labelEl = document.createElement("label");
+    labelEl.innerHTML = `<input type="checkbox" ${state[key] ? "checked" : ""}><span><strong>${label}</strong><small>${description}</small></span>`;
+    labelEl.querySelector("input").addEventListener("change", (event) => {
+      state[key] = event.target.checked;
+      if (key === "voiceAlerts" && !state.voiceAlerts && window.speechSynthesis) window.speechSynthesis.cancel();
+      render();
+    });
+    options.appendChild(labelEl);
+  });
+  section.appendChild(options);
+  const permission = document.createElement("button");
+  permission.type = "button";
+  permission.className = "notification-permission";
+  const permissionText = state.notificationPermission === "granted" && state.systemNotifications ? "系统通知栏已开启" : "开启系统通知栏";
+  permission.textContent = `${permissionText}（${state.notificationPermission}）`;
+  permission.addEventListener("click", requestSystemNotifications);
+  section.appendChild(permission);
+  const checkpoints = document.createElement("div");
+  checkpoints.className = "temp-checkpoint-list";
+  checkpoints.innerHTML = `<strong>临时检查点</strong><p class="note">只使用有效 GPS 位置创建；无定位时不伪造坐标。</p>`;
+  state.tempCheckpoints.forEach((checkpoint) => {
+    const row = document.createElement("div");
+    row.className = "temp-checkpoint-row";
+    row.innerHTML = `<span>${checkpoint.label}<small>${checkpoint.lat.toFixed(4)}, ${checkpoint.lng.toFixed(4)}</small></span><button type="button" aria-label="删除${checkpoint.label}">删除</button>`;
+    row.querySelector("button").addEventListener("click", () => removeTemporaryCheckpoint(checkpoint.id));
+    checkpoints.appendChild(row);
+  });
+  section.appendChild(checkpoints);
+  return section;
+}
+
+function syncLiveMapCheckpoints() {
+  if (window.LiveMap && window.LiveMap.setCheckpoints) window.LiveMap.setCheckpoints(state.tempCheckpoints);
+}
+
+function addTemporaryCheckpoint() {
+  const position = state.live && state.live.lastPos;
+  if (!position || !Number.isFinite(position.lat) || !Number.isFinite(position.lng)) {
+    showLiveToast("当前没有有效 GPS 位置，无法标记临时检查点。");
+    return;
+  }
+  const checkpoint = {
+    id: `checkpoint-${Date.now()}`,
+    label: `临时点 ${state.tempCheckpoints.length + 1}`,
+    lat: position.lat,
+    lng: position.lng,
+    temporary: true,
+  };
+  state.tempCheckpoints.push(checkpoint);
+  syncLiveMapCheckpoints();
+  showLiveToast(`${checkpoint.label}已标记在地图上。`);
+  systemAlert("checkpoint", `${checkpoint.label}已保存。`);
+  render();
+}
+
+function removeTemporaryCheckpoint(id) {
+  state.tempCheckpoints = state.tempCheckpoints.filter((checkpoint) => checkpoint.id !== id);
+  syncLiveMapCheckpoints();
+  render();
+}
+
+function toggleMapExpanded() {
+  state.mapExpanded = !state.mapExpanded;
+  render();
+}
+
+function checkRouteCheckpoint() {
+  if (!state.live || state.live.sessionMode !== "planned_route" || state.live.paused) return;
+  const plan = state.live.sessionPlan || currentRunPlan("planned_route");
+  const distanceM = state.live.distanceM || 0;
+  if (distanceM <= 0) return;
+  const progress = window.RunnerModes.routeProgress(distanceM, plan.target_distance_m);
+  const reached = window.RunnerModes.reachedCheckpoint(distanceM, plan.target_distance_m);
+  if (!reached) return;
+  const notified = state.live.checkpointNotifiedIds || ["start"];
+  if (notified.includes(reached.id)) return;
+  notified.push(reached.id);
+  state.live.checkpointNotifiedIds = notified;
+  const text = `已到达${reached.label}，剩余 ${(progress.remainingM / 1000).toFixed(2)} km。`;
+  showLiveToast(text);
+  if (state.checkpointAlerts) {
+    speakAlert(text);
+    buzzAlert("yellow");
+    systemAlert("checkpoint", text);
+  }
+}
+
 function updateLivePage(kind, sport) {
   const page = document.getElementById("livePage");
   if (!page) return false;
+  page.classList.toggle("map-expanded", state.mapExpanded);
+  const routeDock = document.getElementById("runnerModePanel");
+  if (routeDock) {
+    routeDock.classList.toggle("collapsed", state.routeDockCollapsed);
+    routeDock.setAttribute("aria-label", state.routeDockCollapsed ? "展开路线进度" : "收起路线进度");
+    const toggle = routeDock.querySelector("#routeDockToggle");
+    if (toggle) {
+      toggle.textContent = state.routeDockCollapsed ? "展开" : "收起";
+      toggle.setAttribute("aria-label", state.routeDockCollapsed ? "展开路线进度" : "收起路线进度");
+    }
+  }
+  const expandButton = document.getElementById("mapExpandIcon");
+  if (expandButton) {
+    expandButton.innerHTML = mapIcon(state.mapExpanded ? "close" : "expand");
+    expandButton.setAttribute("aria-label", state.mapExpanded ? "收起地图" : "展开地图");
+    expandButton.title = state.mapExpanded ? "收起地图" : "展开地图";
+  }
   const elapsed = liveElapsed();
   const distanceKm = state.live ? state.live.distanceM / 1000 : 0;
   const kcal = state.live ? estimateKcal(state.live.distanceM) : null;
@@ -4278,9 +4584,17 @@ function updateLivePage(kind, sport) {
   if (distance) distance.innerHTML = `${distanceKm.toFixed(2)} <small>公里</small>`;
   if (speedEl) speedEl.textContent = speed.toFixed(2);
   if (clock) clock.textContent = formatClock(elapsed);
+  const trip = liveTripContent(kind);
+  const tripPrimary = document.getElementById("liveTripPrimary");
+  const tripSecondary = document.getElementById("liveTripSecondary");
+  if (tripPrimary) tripPrimary.textContent = trip.primary;
+  if (tripSecondary) tripSecondary.textContent = trip.secondary;
   if (kcalEl) kcalEl.textContent = kcal == null ? "--" : String(Math.round(kcal));
   if (hrEl) hrEl.textContent = state.liveHr == null ? "--" : String(state.liveHr);
   if (window.LiveMap) window.LiveMap.update(liveMapData());
+  updateRunnerModePanel(state.live && state.live.sessionMode ? state.live.sessionMode : kind === "race" ? "race" : "free_run");
+  checkRouteCheckpoint();
+  updateExpandedDashboard(kind, sport);
   const hrCard = document.getElementById("liveHrCard");
   if (hrCard) fillLiveHrCard(hrCard, sport);
   const oldAlert = document.getElementById("liveAlert");
@@ -4312,15 +4626,102 @@ function updateLivePage(kind, sport) {
   return true;
 }
 
+function handleMapAction(action) {
+  if (action === "center") {
+    if (!window.LiveMap.centerOnUser()) showLiveToast("当前没有可居中显示的有效位置。");
+    return;
+  }
+  if (action === "zoomIn" || action === "zoomOut") {
+    const supported = action === "zoomIn" ? window.LiveMap.zoomIn() : window.LiveMap.zoomOut();
+    if (!supported) showLiveToast("本地占位地图不支持缩放，接入高德后可用。");
+    return;
+  }
+  if (action === "fit") {
+    if (!window.LiveMap.fitView()) showLiveToast("本地占位地图不支持路线全览，接入高德后可用。");
+    return;
+  }
+  if (action === "layer") {
+    const type = window.LiveMap.toggleMapType();
+    showLiveToast(type ? `已切换为${type === "darkblue" ? "深色" : "标准"}图层。` : "本地占位地图不支持图层切换，接入高德后可用。");
+  }
+}
+
+function mapIcon(name) {
+  if (name === "close") return `<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function expandedDashboardHtml(sessionMode, sport) {
+  return `<section class="map-top-capsule" id="mapExpandedDashboard" aria-label="实时训练胶囊">
+    <div class="top-metric-row">
+      <div class="top-metric-circle hr"><strong id="mapDashHr">--</strong><span>bpm</span></div>
+      <div class="top-metric-value"><strong id="mapDashSpeed">0.00</strong><span>速度 km/h</span></div>
+      <div class="top-metric-value"><strong id="mapDashClock">00:00:00</strong><span>已用时</span></div>
+      <div class="top-metric-circle kcal"><strong id="mapDashKcal">--</strong><span>大卡</span></div>
+    </div>
+    <div class="top-route-row" id="mapDashRouteRow"${sessionMode === "planned_route" ? "" : " hidden"}>
+      <div class="top-route-labels"><span id="mapDashDistance">0.00 km</span><span id="mapDashRouteText">剩余 5.00 km</span></div>
+      <div class="top-route-track"><span id="mapDashRouteBar"></span></div>
+    </div>
+  </section>`;
+}
+
+function updateExpandedDashboard(kind, sport) {
+  const elapsed = liveElapsed();
+  const distanceKm = state.live ? state.live.distanceM / 1000 : 0;
+  const speed = elapsed > 0 ? distanceKm / (elapsed / 3600000) : 0;
+  const kcal = state.live ? estimateKcal(state.live.distanceM) : null;
+  const set = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
+  set("mapDashDistance", `${distanceKm.toFixed(2)} km`);
+  set("mapDashSpeed", speed.toFixed(2));
+  set("mapDashClock", formatClock(elapsed));
+  set("mapDashKcal", kcal == null ? "--" : String(Math.round(kcal)));
+  set("mapDashHr", state.liveHr == null ? "--" : String(state.liveHr));
+  const mode = state.live && state.live.sessionMode ? state.live.sessionMode : kind === "race" ? "race" : "free_run";
+  if (mode === "planned_route") {
+    const plan = state.live.sessionPlan || currentRunPlan(mode);
+    const progress = window.RunnerModes.routeProgress(state.live.distanceM, plan.target_distance_m);
+    set("mapDashRouteText", `剩余 ${(progress.remainingM / 1000).toFixed(2)} km`);
+    const bar = document.getElementById("mapDashRouteBar");
+    if (bar) bar.style.width = `${progress.percent}%`;
+  }
+  const zone = maxSafeZone(sport);
+  const percent = zone && state.liveHr != null ? Math.min(100, Math.max(0, state.liveHr / zone.hi * 100)) : 0;
+  const hrBar = document.getElementById("mapDashHrBar");
+  if (hrBar) hrBar.style.width = `${percent}%`;
+  set("mapDashHrText", zone ? state.liveHr == null ? `上限 ${zone.hi} bpm · 等待心率` : `${state.liveHr} / ${zone.hi} bpm` : "未启用");
+}
+
+function liveTripContent(kind) {
+  const mode = state.live && state.live.sessionMode ? state.live.sessionMode : kind === "race" ? "race" : "free_run";
+  if (mode === "planned_route" && state.live) {
+    const plan = state.live.sessionPlan || currentRunPlan(mode);
+    const progress = window.RunnerModes.routeProgress(state.live.distanceM, plan.target_distance_m);
+    const arrival = new Date(state.live.startedAt + plan.target_finish_elapsed_sec * 1000);
+    return {
+      primary: `${(progress.remainingM / 1000).toFixed(2)} 公里 · ${Math.round(plan.target_finish_elapsed_sec / 60)} 分钟`,
+      secondary: `${arrival.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })} 参考到达`,
+    };
+  }
+  const distanceKm = state.live ? state.live.distanceM / 1000 : 0;
+  return { primary: `${distanceKm.toFixed(2)} 公里 · ${formatClock(liveElapsed())}`, secondary: "实际运动记录" };
+}
+
 function renderLive(kind, sport) {
   const wrap = document.createElement("div");
-  wrap.className = "live-page";
+  wrap.className = `live-page mode-${state.live && state.live.sessionMode ? state.live.sessionMode.replace("_", "-") : kind === "race" ? "race" : "free-run"}${state.mapExpanded ? " map-expanded" : ""}`;
   wrap.id = "livePage";
   const elapsed = liveElapsed();
   const distanceKm = state.live ? state.live.distanceM / 1000 : 0;
   const kcal = state.live ? estimateKcal(state.live.distanceM) : null;
   const speed = elapsed > 0 ? distanceKm / (elapsed / 3600000) : 0;
+  const sessionMode = state.live && state.live.sessionMode ? state.live.sessionMode : kind === "race" ? "race" : "free_run";
+  const sessionModeInfo = window.RunnerModes.getMode(sessionMode);
   wrap.innerHTML = `
+    <div class="run-live-heading"><strong>${sessionModeInfo.liveTitle}</strong></div>
     <div class="gps-bar">
       <span class="gps-pill">GPS</span>
       <span id="liveGpsNote">${state.gpsNote || "定位中"}</span>
@@ -4334,8 +4735,49 @@ function renderLive(kind, sport) {
         <div><strong id="liveHr">${state.liveHr == null ? "--" : state.liveHr}</strong><span>心率</span></div>
       </div>
     </div>
-    <div class="map-slot tall" id="liveMap"></div>
+    ${runnerModePanelHtml(sessionMode)}
+    <div class="map-shell">
+      <button type="button" class="map-expand-icon" id="mapExpandIcon" aria-label="${state.mapExpanded ? "收起地图" : "展开地图"}" title="${state.mapExpanded ? "收起地图" : "展开地图"}">${mapIcon(state.mapExpanded ? "close" : "expand")}</button>
+      <button type="button" class="map-checkpoint-button" id="mapCheckpointBtn">＋ 临时检查点</button>
+      <div class="map-tool-rail" aria-label="地图功能栏">
+        <button type="button" id="mapCenterBtn" aria-label="定位到当前位置" title="定位">⌖</button>
+        <button type="button" id="mapZoomInBtn" aria-label="放大地图" title="放大">＋</button>
+        <button type="button" id="mapZoomOutBtn" aria-label="缩小地图" title="缩小">−</button>
+        <button type="button" id="mapFitBtn" aria-label="查看完整路线" title="全览">全览</button>
+        <button type="button" id="mapLayerBtn" aria-label="切换地图图层" title="图层">图层</button>
+      </div>
+      ${expandedDashboardHtml(sessionMode, sport)}
+      <div class="map-slot tall" id="liveMap"></div>
+    </div>
   `;
+  wrap.querySelector("#mapExpandIcon").addEventListener("click", toggleMapExpanded);
+  wrap.querySelector("#mapCheckpointBtn").addEventListener("click", addTemporaryCheckpoint);
+  wrap.querySelector("#mapCenterBtn").addEventListener("click", () => handleMapAction("center"));
+  wrap.querySelector("#mapZoomInBtn").addEventListener("click", () => handleMapAction("zoomIn"));
+  wrap.querySelector("#mapZoomOutBtn").addEventListener("click", () => handleMapAction("zoomOut"));
+  wrap.querySelector("#mapFitBtn").addEventListener("click", () => handleMapAction("fit"));
+  wrap.querySelector("#mapLayerBtn").addEventListener("click", () => handleMapAction("layer"));
+  const routeToggle = wrap.querySelector("#routeDockToggle");
+  if (routeToggle) routeToggle.addEventListener("click", () => {
+    state.routeDockCollapsed = !state.routeDockCollapsed;
+    render();
+  });
+  const routePanel = wrap.querySelector("#runnerModePanel");
+  if (routePanel) {
+    const toggle = () => {
+      state.routeDockCollapsed = !state.routeDockCollapsed;
+      render();
+    };
+    routePanel.addEventListener("click", (event) => {
+      if (state.routeDockCollapsed || event.target.id === "routeDockToggle") toggle();
+    });
+    routePanel.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggle();
+      }
+    });
+  }
   const hrCard = document.createElement("div");
   hrCard.className = "hr-live-card";
   hrCard.id = "liveHrCard";
@@ -4361,12 +4803,16 @@ function renderLive(kind, sport) {
     if (state.live && state.live.paused) resumeLiveSession();
     else pauseLiveSession();
   });
+  const trip = liveTripContent(kind);
+  const center = document.createElement("div");
+  center.className = "live-trip-center";
+  center.innerHTML = `<strong id="liveTripPrimary">${trip.primary}</strong><span id="liveTripSecondary">${trip.secondary}</span>`;
   const stop = document.createElement("button");
   stop.type = "button";
   stop.className = "stop";
   stop.textContent = "结束";
   stop.addEventListener("click", finishLiveSession);
-  controls.append(pause, stop);
+  controls.append(pause, center, stop);
   wrap.appendChild(controls);
   if (state.live && state.live.paused) {
     const paused = document.createElement("p");
@@ -4943,6 +5389,7 @@ function renderSportPick() {
     grid.appendChild(btn);
   });
   wrap.appendChild(grid);
+  wrap.appendChild(createActivityDayChannel());
   return wrap;
 }
 
@@ -5688,6 +6135,7 @@ function renderSportDay() {
       } else startSportFromRecord(sportName);
     });
   });
+  wrap.appendChild(createActivityDayChannel());
   const todayRows = viewSessions();
   const list = document.createElement("div");
   list.className = "card";

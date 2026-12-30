@@ -1,0 +1,26 @@
+.language-switch {
+  position: fixed;
+  z-index: 90;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  min-width: 50px;
+  height: 36px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(47, 111, 237, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #245bb8;
+  box-shadow: 0 3px 12px rgba(34, 66, 110, 0.1);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  font: 700 13px/1 "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.language-switch:hover { background: #f0f5ff; border-color: rgba(47, 111, 237, 0.42); }
+.language-switch:active { transform: scale(0.96); }
+.language-switch:focus-visible { outline: 3px solid rgba(47, 111, 237, 0.28); outline-offset: 2px; }
+.language-switch span { min-width: 20px; text-align: center; }
